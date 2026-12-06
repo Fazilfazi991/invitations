@@ -1,4 +1,4 @@
-export const invitationUrl = "https://invitations-mu.vercel.app/farhan-fathima";
+export const invitationUrl = "https://occazn.com/farhan-fathima";
 export const assets = "/invitations/farhan-fathima";
 export const nikkahStart = "2026-12-20T11:00:00+05:30";
 
