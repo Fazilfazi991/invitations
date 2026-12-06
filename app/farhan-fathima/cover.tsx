@@ -1,123 +1,70 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import "./cover.css";
 
-const settle = [0.23, 1, 0.32, 1] as const;
-const subscribe = () => () => {};
-const getClientSnapshot = () => true;
-const getServerSnapshot = () => false;
-
-function Sprig({ className }: { className: string }) {
-  return (
-    <span aria-hidden="true" className={`stationery-sprig ${className}`}>
-      <i className="stationery-stem" />
-      <i /><i /><i /><i /><i /><i /><i />
-    </span>
-  );
-}
-
-export default function Cover({ onOpen }: { onOpen: () => void }) {
-  const hydrated = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
-  const reducedMotion = useReducedMotion();
-  const [opening, setOpening] = useState(false);
+export default function Cover({ onOpen, pending }: { onOpen: () => void; pending: boolean }) {
+  const stage = useRef<HTMLElement>(null);
+  const reset = useRef<(() => void) | undefined>(undefined);
+  const timeout = useRef<number | undefined>(undefined);
+  const started = useRef(false);
   const finished = useRef(false);
-  const completionTimer = useRef<number | undefined>(undefined);
+  const [opening, setOpening] = useState(false);
 
-  useEffect(() => () => window.clearTimeout(completionTimer.current), []);
+  useEffect(() => () => {
+    window.clearTimeout(timeout.current);
+    reset.current?.();
+  }, []);
 
   function finish() {
     if (finished.current) return;
     finished.current = true;
-    window.clearTimeout(completionTimer.current);
+    window.clearTimeout(timeout.current);
     onOpen();
   }
 
-  function open() {
-    if (opening || finished.current) return;
-    if (reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  async function open() {
+    if (started.current) return;
+    started.current = true;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       finish();
       return;
     }
 
     setOpening(true);
-    completionTimer.current = window.setTimeout(finish, 1550);
+    timeout.current = window.setTimeout(finish, 3250);
+
+    try {
+      const { gsap } = await import("gsap");
+      if (finished.current || !stage.current) return;
+
+      const context = gsap.context(() => {
+        gsap.timeline({ defaults: { ease: "power2.inOut" }, onComplete: finish })
+          .to(".ff-gate-button", { scale: 1.08, y: -13, opacity: 0, duration: 0.35, ease: "power2.in" })
+          .fromTo(".ff-gate-glimmer", { opacity: 0 }, { opacity: 1, duration: 0.58 }, 0.18)
+          .to(".ff-gate-door-left", { xPercent: -105, rotateY: -52, duration: 1.28 }, 0.28)
+          .to(".ff-gate-door-right", { xPercent: 105, rotateY: 52, duration: 1.28 }, 0.28)
+          .to(".ff-gate-curtain-left", { xPercent: -105, scaleX: 0.72, skewY: -4, duration: 1.47, ease: "power3.inOut" }, 0.9)
+          .to(".ff-gate-curtain-right", { xPercent: 105, scaleX: 0.72, skewY: 4, duration: 1.47, ease: "power3.inOut" }, 0.9)
+          .to(".ff-gate-glimmer", { opacity: 0, duration: 1.13, ease: "power2.out" }, 1.1);
+      }, stage);
+      reset.current = () => context.revert();
+    } catch {
+      finish();
+    }
   }
 
-  if (!hydrated) return null;
-
   return (
-    <motion.section
-      aria-label="Wedding invitation envelope"
-      className="stationery-cover"
-      initial={false}
-      animate={{ opacity: opening ? 0 : 1 }}
-      transition={{ duration: 0.38, delay: opening ? 1.03 : 0, ease: "easeInOut" }}
-      onAnimationComplete={() => { if (opening) finish(); }}
-    >
-      <div className="stationery-border" aria-hidden="true">
-        <span /><span /><span /><span />
-      </div>
-      <Sprig className="stationery-field-sprig stationery-field-left" />
-      <Sprig className="stationery-field-sprig stationery-field-right" />
-      <div className="stationery-content">
-        <div className="stationery-masthead">
-          <p className="stationery-kicker">The Wedding of</p>
-          <p className="stationery-names">Farhan <em>&amp;</em> Fathima</p>
-        </div>
-        <button
-          className="stationery-open"
-          type="button"
-          aria-disabled={opening}
-          onClick={open}
-        >
-          <span className="stationery-envelope" aria-hidden="true">
-            <span className="stationery-envelope-back" />
-            <motion.span
-              className="stationery-card"
-              initial={false}
-              animate={opening ? { y: "-55%", rotate: -4 } : { y: "0%", rotate: 0 }}
-              transition={{ duration: 0.68, delay: 0.33, ease: settle }}
-            >
-              <span className="stationery-card-kicker">Together with our families</span>
-              <span className="stationery-card-names">Farhan &amp; Fathima</span>
-              <span className="stationery-card-rule">✦</span>
-            </motion.span>
-            <span className="stationery-envelope-front">
-              <span className="stationery-fold-left" />
-              <span className="stationery-fold-right" />
-              <span className="stationery-fold-bottom" />
-              <Sprig className="stationery-envelope-sprig" />
-            </span>
-            <motion.span
-              className="stationery-flap"
-              initial={false}
-              animate={opening ? { rotateX: -171, zIndex: [4, 4, 1, 1] } : { rotateX: 0, zIndex: 4 }}
-              transition={{
-                rotateX: { duration: 0.54, delay: 0.13, ease: [0.45, 0, 0.2, 1] },
-                zIndex: { duration: 0.54, delay: 0.13, times: [0, 0.52, 0.53, 1] },
-              }}
-            >
-              <span />
-            </motion.span>
-            <motion.span
-              className="stationery-seal"
-              initial={false}
-              animate={opening ? { y: 10, rotate: -18, scale: 0.78, opacity: 0 } : { y: 0, rotate: -7, scale: 1, opacity: 1 }}
-              transition={{ duration: 0.26, ease: settle }}
-            >
-              <span>F<small>&amp;</small>F</span>
-            </motion.span>
-          </span>
-          <span className="stationery-prompt">
-            <span aria-hidden="true" />
-            Tap to Open
-            <span aria-hidden="true" />
-          </span>
-        </button>
-        <p className="stationery-date"><time dateTime="2026-12-20">20 December 2026</time></p>
-      </div>
-    </motion.section>
+    <section ref={stage} className="ff-gate" data-ff-pending={pending} aria-label="Wedding invitation opening">
+      <div className="ff-gate-curtain ff-gate-curtain-left" aria-hidden="true" />
+      <div className="ff-gate-curtain ff-gate-curtain-right" aria-hidden="true" />
+      <div className="ff-gate-glimmer" aria-hidden="true" />
+      <div className="ff-gate-door ff-gate-door-left" aria-hidden="true" />
+      <div className="ff-gate-door ff-gate-door-right" aria-hidden="true" />
+      <button className="ff-gate-button" type="button" aria-disabled={opening} onClick={open}>
+        <span className="ff-gate-seal" aria-hidden="true">F<span>&amp;</span>F</span>
+        <span className="ff-gate-prompt">Tap to Open</span>
+      </button>
+    </section>
   );
 }

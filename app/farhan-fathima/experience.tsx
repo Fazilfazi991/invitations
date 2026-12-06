@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link2, MessageCircle, Volume2, VolumeX } from "lucide-react";
 import Cover from "./cover";
+import { useInvitationStory } from "./story";
 import { assets, invitationUrl, nikkahStart } from "./details";
 
 const target = Date.parse(nikkahStart);
@@ -24,7 +25,8 @@ export function Countdown() {
   ];
 
   return (
-    <section className="ff-countdown" aria-labelledby="ff-countdown-title">
+    <section className="ff-countdown ff-scene" data-ff-scene aria-labelledby="ff-countdown-title">
+      <span className="ff-scene-art ff-clock-art" data-ff-parallax aria-hidden="true" />
       <div className="ff-wrap">
         <h2 id="ff-countdown-title" data-ff-reveal>Countdown to the Nikkah</h2>
         <div className="ff-count-items">
@@ -70,40 +72,30 @@ export function ShareInvitation() {
 }
 
 export function InvitationExperience({ children }: { children: ReactNode }) {
-  const [cover, setCover] = useState(false);
+  const [cover, setCover] = useState(true);
+  const [mounted, setMounted] = useState(false);
+  const [opened, setOpened] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [audioError, setAudioError] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
   const main = useRef<HTMLElement>(null);
   const audioRequest = useRef(0);
+  useInvitationStory(main, opened);
 
   useEffect(() => {
-    setCover(true);
+    setMounted(true);
   }, []);
 
   useEffect(() => {
-    if (!cover) return;
+    if (!cover || !mounted) return;
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => { document.body.style.overflow = originalOverflow; };
-  }, [cover]);
-
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (cover || preference.matches || !window.IntersectionObserver) return;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(({ isIntersecting, target }) => {
-        if (!isIntersecting) return;
-        target.classList.add("ff-revealed");
-        observer.unobserve(target);
-      });
-    }, { threshold: 0.15 });
-    main.current?.querySelectorAll("[data-ff-reveal]").forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
-  }, [cover]);
+  }, [cover, mounted]);
 
   function open() {
     setCover(false);
+    setOpened(true);
     requestAnimationFrame(() => document.getElementById("ff-title")?.focus({ preventScroll: true }));
   }
 
@@ -126,7 +118,7 @@ export function InvitationExperience({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <main ref={main} className="ff-site" inert={cover}>
+      <main ref={main} className="ff-site" inert={cover && mounted}>
         {children}
         <audio ref={audio} src={assets + "/garden-prelude.mp3"} preload="none" loop onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => { setPlaying(false); setAudioError(true); }} />
         <div className="ff-player">
@@ -136,7 +128,8 @@ export function InvitationExperience({ children }: { children: ReactNode }) {
           </button>
         </div>
       </main>
-      {cover && <Cover onOpen={open} />}
+      {cover && <Cover onOpen={open} pending={!mounted} />}
+      <noscript><style>{".ff-gate { display: none; }"}</style></noscript>
     </>
   );
 }
