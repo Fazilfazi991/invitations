@@ -6,6 +6,6 @@ The invitation attachment sets the material palette: ivory cotton paper, champag
 
 The envelope motion is original and uses a single Framer Motion sequence. Reduced-motion visitors can open immediately. The invitation content and links are rendered on the server and remain readable without JavaScript. Instrumental audio starts only when the music button is pressed.
 
-The botanical image is original generated artwork inspired by the provided invitation; the sharing thumbnail typesets the route title over the same artwork. Garden Prelude is an original synthesized eight-bar instrumental with no third-party samples.
+The botanical image is original generated artwork inspired by the provided invitation; the sharing thumbnail pairs the ivory floral artwork with the same dark olive envelope and F & F seal. Garden Prelude is an original synthesized eight-bar instrumental with no third-party samples.
 
 The reception uses the supplied pin for Hajmus Convention Centre. The Nikkah location goes to a search for the supplied address. Its calendar entry starts at 11:00 AM IST; the reception is a date-only calendar event.
