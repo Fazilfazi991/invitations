@@ -12,14 +12,15 @@ import "../farhan-fathima/invitation.css";
 const url = invitationUrl + "-video";
 const title = "Farhan & Fathima | A Pearl-Bound Promise";
 const description = "A cinematic invitation to the wedding celebrations of Farhan and Fathima, 20 and 21 December 2026.";
-const image = new URL("/invitations/farhan-fathima-video/royal-share.jpg", url).href;
+const image = new URL("/invitations/farhan-fathima-video/royal-cover-share.jpg", url).href;
+const imageAlt = "An F & F pearl clasp on ivory silk, framed by ivory roses and jasmine.";
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: url },
-  openGraph: { type: "website", url, title, description, images: [{ url: image, width: 1200, height: 630 }] },
-  twitter: { card: "summary_large_image", title, description, images: [image] },
+  openGraph: { type: "website", url, title, description, images: [{ url: image, width: 1200, height: 630, alt: imageAlt }] },
+  twitter: { card: "summary_large_image", title, description, images: [{ url: image, alt: imageAlt }] },
   robots: { index: false, follow: false },
 };
 
