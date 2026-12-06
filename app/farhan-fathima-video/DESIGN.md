@@ -1,7 +1,7 @@
-# An Invitation in Bloom
+# A Pearl-Bound Promise
 
-Option 2 at /farhan-fathima-video is a daylight garden invitation. Warm ivory, blush and antique gold replace the former evening palette. A framed portrait film sits beside live Pinyon Script and Cormorant typography on desktop and above an ivory text block on mobile. The ceremony programme is presented as one stationery sheet, followed by a short botanical interlude, the live countdown, the family folio and a dua.
+Option 2 is an independent cinematic invitation. Pearl clasps, directional champagne light, ivory silk, antique gold linework, jasmine, and roses set the material vocabulary. The opening reads like a silk-bound object, and the subsequent scenes alternate full-height moving images with quiet pages of stationery. The couple art depicts fictional figures.
 
-The first film opens on a floral courtyard. The second is a closer view of the flowers unfolding. Each scene displays a still from its own opening frame and only mounts a video when it is the most visible scene. The old scene releases its media source before the next scene attaches a source. Video is muted, inline and pauses out of view. Reduced motion, data saver, very slow connections and playback errors leave the still image in place. A single pause button applies to both scenes.
+The illuminated verse, date slip, unfolded letter, ceremony programme, and closing dua are real HTML. The envelope and letter use native disclosures and remain keyboard-accessible and usable without animation. The artwork carries the film’s motion while the names and guest details stay legible. A pause control applies to the decorative films, and reduced-motion and slow-connection guests get a matching still.
 
-The two pages share confirmed wedding details, direct directions, calendar downloads, and background music. This route has its own canonical link and preview image. See [FLOW.md](./FLOW.md) for the exact prompts, source and encoding details.
+Option 2 shares the confirmed venue facts and a stable original invitation link structure. The reception time stays unspecified for this version until it is confirmed. Option 2 has its own metadata, soundtrack, and assets. See the storyboard and Flow production notes for the three films, their matching posters, and their prompts.
