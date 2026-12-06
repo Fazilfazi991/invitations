@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link2, MessageCircle } from "lucide-react";
 import Cover from "./cover";
-import { InvitationMusic } from "./music";
+import { InteractiveMusic } from "./interactive-music";
 import { useInvitationStory } from "./story";
 import { invitationUrl, nikkahStart } from "./details";
 
@@ -98,11 +98,11 @@ export function InvitationExperience({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <main ref={main} className="ff-site ff-interactive" inert={cover && mounted}>
+      <main ref={main} className="ff-site" inert={cover && mounted}>
         {children}
       </main>
       {cover && <Cover onOpen={open} pending={!mounted} contentRoot={main} />}
-      <InvitationMusic />
+      <InteractiveMusic />
       <noscript><style>{".ff-gate { display: none; }"}</style></noscript>
     </>
   );
