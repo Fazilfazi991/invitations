@@ -53,7 +53,7 @@ export function InteractiveMusic() {
 
   return (
     <div className="ff-player">
-      <audio ref={audio} src={assets + "/ivory-garden-prelude.mp3"} preload="none" loop
+      <audio ref={audio} src={assets + "/reel-wedding-audio.mp3"} preload="none" loop
         onPlaying={() => { setPlaying(true); setFailed(false); }}
         onPause={() => setPlaying(false)}
         onError={() => { setPlaying(false); setFailed(true); }}
