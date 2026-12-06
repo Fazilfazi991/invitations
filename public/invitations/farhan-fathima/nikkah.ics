@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Farhan and Fathima//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:farhan-fathima-nikkah@invitations-mu.vercel.app
+DTSTAMP:20261206T000000Z
+DTSTART:20261220T053000Z
+SUMMARY:Farhan & Fathima - Nikkah
+LOCATION:Bride's Residence\, Fathima Mahal\, Padne
+URL:https://invitations-mu.vercel.app/farhan-fathima
+END:VEVENT
+END:VCALENDAR

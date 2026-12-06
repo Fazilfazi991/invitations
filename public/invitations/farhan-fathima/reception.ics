@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Farhan and Fathima//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:farhan-fathima-reception@invitations-mu.vercel.app
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261221
+SUMMARY:Farhan & Fathima - Reception
+LOCATION:Hajmus Auditorium\, Thaliparamba
+URL:https://invitations-mu.vercel.app/farhan-fathima
+END:VEVENT
+END:VCALENDAR
