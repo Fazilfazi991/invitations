@@ -7,11 +7,11 @@ import "./playback.css";
 
 const royalAssets = "/invitations/farhan-fathima-video";
 const soundtrack = "/invitations/farhan-fathima/reel-wedding-audio.mp3";
-const openingFilm = royalAssets + "/royal-opening.mp4";
 const openingPoster = royalAssets + "/royal-opening-poster.webp";
+const heroPoster = royalAssets + "/royal-hero-poster.webp";
 const reduceMotion = "(prefers-reduced-motion: reduce)";
 
-type Scene = "couple" | "finale";
+type Scene = "finale";
 type GateState = "closed" | "loading" | "playing" | "revealing" | "open";
 type Network = EventTarget & { saveData?: boolean; effectiveType?: string; downlink?: number };
 type FilmSettings = { active: Scene | null; paused: boolean; toggle: () => void };
@@ -25,12 +25,32 @@ function mayPlayVideo() {
   const network = connection();
   return !window.matchMedia(reduceMotion).matches
     && !network?.saveData
-    && !["slow-2g", "2g", "3g"].includes(network?.effectiveType ?? "")
-    && !(network?.downlink !== undefined && network.downlink > 0 && network.downlink < 1);
+    && !["slow-2g", "2g"].includes(network?.effectiveType ?? "");
 }
 
-function filmAsset(scene: Scene, suffix: ".mp4" | "-poster.webp") {
-  return royalAssets + "/royal-" + scene + suffix;
+function videoSource(scene: "opening" | Scene) {
+  const network = connection();
+  const constrained = network?.effectiveType === "3g"
+    || (network?.downlink !== undefined && network.downlink > 0 && network.downlink < 1);
+  return `${royalAssets}/royal-${scene}${constrained ? "-mobile" : ""}.mp4`;
+}
+
+function nextPaint() {
+  return new Promise<void>((resolve) => {
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => resolve()));
+  });
+}
+
+export function HeroArtwork() {
+  return (
+    <div className="ff-cinema-stage ff-cinema-reel ff-cinema-hero-art" aria-hidden="true">
+      <canvas className="ff-cinema-frame" data-film-held-frame hidden />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="ff-cinema-frame" src={heroPoster} alt="" width={720} height={1280}
+        fetchPriority="low" decoding="async" data-film-hero-poster />
+      <div className="ff-cinema-edge" />
+    </div>
+  );
 }
 
 function useSoundtrack() {
@@ -79,16 +99,14 @@ function useSoundtrack() {
 
 export function CinematicInvitation({ children }: { children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
-  const gate = useRef<HTMLElement>(null);
   const openingVideo = useRef<HTMLVideoElement>(null);
   const watchdog = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const motion = useRef<Promise<typeof import("gsap")> | null>(null);
   const life = useRef(false);
   const started = useRef(false);
   const revealing = useRef(false);
   const framePresented = useRef(false);
-  const cleanupMotion = useRef<(() => void) | undefined>(undefined);
   const [gateState, setGateState] = useState<GateState>("closed");
+  const [animateIntroduction, setAnimateIntroduction] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const [hasOpeningFrame, setHasOpeningFrame] = useState(false);
   const [supported, setSupported] = useState(false);
@@ -111,11 +129,12 @@ export function CinematicInvitation({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const reveal = useCallback(async (instant = false) => {
+  const reveal = useCallback(async (instant = false, completed = false) => {
     if (revealing.current || !life.current) return;
     revealing.current = true;
     clearWatchdog();
-    openingVideo.current?.pause();
+    const player = openingVideo.current;
+    player?.pause();
 
     if (instant || window.matchMedia(reduceMotion).matches) {
       finish();
@@ -123,31 +142,38 @@ export function CinematicInvitation({ children }: { children: ReactNode }) {
     }
 
     setGateState("revealing");
-    // A network or animation failure must not trap the invitation behind an inert cover.
-    watchdog.current = setTimeout(finish, 1050);
-    try {
-      const { gsap } = await (motion.current ?? import("gsap"));
-      if (!life.current || !gate.current || !root.current) return;
-      const overlay = gate.current;
-      const introduction = [...root.current.querySelectorAll<HTMLElement>("[data-film-intro]")];
-      if (introduction.length) gsap.set(introduction, { opacity: 0, y: 9 });
-      cleanupMotion.current = () => {
-        animation.kill();
-        gsap.set(introduction, { clearProps: "opacity,transform" });
-      };
-      const animation = gsap.timeline({
-        onComplete: () => {
-          clearWatchdog();
-          gsap.set(introduction, { clearProps: "opacity,transform" });
-          finish();
-        },
-      });
-      animation.to(overlay, { opacity: 0, duration: 0.53, ease: "sine.inOut" });
-      if (introduction.length) {
-        animation.to(introduction, { opacity: 1, y: 0, duration: 0.44, ease: "power2.out", stagger: 0.075 }, 0.14);
-      }
-    } catch {
+    const artwork = root.current?.querySelector<HTMLImageElement>("[data-film-hero-poster]");
+    const heldFrame = root.current?.querySelector<HTMLCanvasElement>("[data-film-held-frame]");
+    const release = (posterReady: boolean) => {
+      if (!life.current) return;
       clearWatchdog();
+      if (!posterReady && completed && player?.videoWidth && heldFrame) {
+        heldFrame.width = player.videoWidth;
+        heldFrame.height = player.videoHeight;
+        const context = heldFrame.getContext("2d");
+        if (context) {
+          context.drawImage(player, 0, 0);
+          heldFrame.hidden = false;
+        }
+        if (artwork && !artwork.naturalWidth) artwork.hidden = true;
+      }
+      setAnimateIntroduction(true);
+      finish();
+    };
+
+    // The paused film stays fully visible until its matching still has decoded and painted.
+    // If that image cannot load, the last decoded video frame can carry the same composition.
+    const timeout = new Promise<boolean>((resolve) => {
+      watchdog.current = setTimeout(() => resolve(false), 1100);
+    });
+    const decode = typeof artwork?.decode === "function"
+      ? artwork.decode().then(nextPaint).then(() => true).catch(() => false)
+      : Promise.resolve(Boolean(artwork?.complete && artwork.naturalWidth));
+    const ready = await Promise.race([decode, timeout]);
+    try {
+      release(ready);
+    } catch {
+      // A browser without a drawable video frame can still show the complete invitation.
       finish();
     }
   }, [clearWatchdog, finish]);
@@ -168,10 +194,6 @@ export function CinematicInvitation({ children }: { children: ReactNode }) {
     const update = () => {
       const playable = mayPlayVideo();
       setSupported(playable);
-      if (!preference.matches && !motion.current) {
-        motion.current = import("gsap");
-        void motion.current.catch(() => {});
-      }
       if (!playable && started.current && !revealing.current) void reveal(preference.matches);
     };
     update();
@@ -180,7 +202,6 @@ export function CinematicInvitation({ children }: { children: ReactNode }) {
     return () => {
       life.current = false;
       clearWatchdog();
-      cleanupMotion.current?.();
       window.removeEventListener("hashchange", skipOnHash);
       preference.removeEventListener("change", update);
       network?.removeEventListener("change", update);
@@ -217,9 +238,10 @@ export function CinematicInvitation({ children }: { children: ReactNode }) {
       return;
     }
     setGateState("loading");
-    watchdog.current = setTimeout(() => void reveal(), 2500);
+    const source = videoSource("opening");
+    watchdog.current = setTimeout(() => void reveal(), source.endsWith("-mobile.mp4") ? 4000 : 2500);
     player.muted = true;
-    player.src = openingFilm;
+    player.src = source;
     void player.play().catch(() => void reveal());
   }
 
@@ -250,7 +272,7 @@ export function CinematicInvitation({ children }: { children: ReactNode }) {
       if (!document.hidden) {
         for (const [pane, ratio] of visible) {
           const name = pane.dataset.filmScene;
-          if ((name === "couple" || name === "finale") && ratio >= mostVisible) {
+          if (name === "finale" && ratio >= mostVisible) {
             selected = name;
             mostVisible = ratio;
           }
@@ -276,20 +298,21 @@ export function CinematicInvitation({ children }: { children: ReactNode }) {
   return (
     <>
       <Film.Provider value={settings}>
-        <main ref={root} className="ff-site ff-film ff-fairytale" inert={hydrated && !opened} data-film-open={opened}>
+        <main ref={root} className="ff-site ff-film ff-fairytale" inert={hydrated && !opened}
+          data-film-open={opened} data-film-intro-motion={animateIntroduction}>
           {children}
         </main>
       </Film.Provider>
       {!opened && (
-        <section ref={gate} className="ff-cinema-gate" aria-label="Wedding invitation opening"
+        <section className="ff-cinema-stage ff-cinema-gate" aria-label="Wedding invitation opening"
           aria-busy={gateState === "loading"} data-state={gateState} data-frame={hasOpeningFrame}>
           <div className="ff-cinema-reel">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="ff-cinema-still" src={openingPoster} alt="" width={480} height={854}
+            <img className="ff-cinema-frame" src={openingPoster} alt="" width={720} height={1280}
               fetchPriority="high" decoding="sync" />
-            <video className="ff-cinema-opening-video" ref={openingVideo} muted playsInline preload="none"
+            <video className="ff-cinema-frame ff-cinema-opening-video" ref={openingVideo} muted playsInline preload="none"
               aria-hidden="true" tabIndex={-1} onPlaying={openingStarted}
-              onEnded={() => void reveal()} onError={() => { if (started.current) void reveal(); }} />
+              onEnded={() => void reveal(false, true)} onError={() => { if (started.current) void reveal(); }} />
             <div className="ff-cinema-edge" aria-hidden="true" />
             {(gateState === "closed" || gateState === "loading") && (
               <button className="ff-cinema-clasp" type="button" disabled={!hydrated || gateState === "loading"} onClick={() => open()}>
@@ -324,7 +347,7 @@ function ScenePlayer({ scene, onFailure }: { scene: Scene; onFailure: () => void
     const player = video.current;
     if (!player) return;
     player.muted = true;
-    player.src = filmAsset(scene, ".mp4");
+    player.src = videoSource(scene);
     void player.play().catch(() => {});
     return () => {
       player.pause();
@@ -335,7 +358,7 @@ function ScenePlayer({ scene, onFailure }: { scene: Scene; onFailure: () => void
 
   return (
     <video className="ff-film-video" data-playing={playing} ref={video} aria-hidden="true" tabIndex={-1}
-      muted loop playsInline preload="none" poster={filmAsset(scene, "-poster.webp")}
+      muted loop playsInline preload="none" poster={`${royalAssets}/royal-${scene}-poster.webp`}
       onPlaying={() => {
         const player = video.current;
         if (player && typeof player.requestVideoFrameCallback === "function") {
@@ -355,7 +378,7 @@ export function FilmScene({ scene, className, eager = false }: { scene: Scene; c
   return (
     <div className={["ff-film-scene", className].filter(Boolean).join(" ")} data-film-scene={scene}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="ff-film-poster" src={filmAsset(scene, "-poster.webp")} alt="" width={480} height={854}
+      <img className="ff-film-poster" src={`${royalAssets}/royal-${scene}-poster.webp`} alt="" width={720} height={1280}
         decoding="async" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "low" : "auto"} />
       {visible && !film.paused && !failed && <ScenePlayer scene={scene} onFailure={() => setFailed(true)} />}
       {visible && !failed && (
