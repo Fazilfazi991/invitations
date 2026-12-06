@@ -61,22 +61,30 @@ html:has(.ff-fairytale) { scrollbar-gutter: stable; }
   pointer-events: none;
 }
 
+.ff-cinema-gate:is([data-state="closed"], [data-state="loading"]) .ff-cinema-edge {
+  mask-image: linear-gradient(#000 75%, #0008 94%, #0004);
+}
+
 .ff-cinema-clasp {
   position: absolute;
-  top: 47.5%;
+  z-index: 2;
+  top: 47.7%;
   left: 50%;
   translate: -50% -50%;
   display: grid;
-  place-items: center;
-  width: clamp(5.2rem, 17svh, 9.4rem);
+  place-content: center;
+  justify-items: center;
+  gap: clamp(.1rem, .6svh, .35rem);
+  width: min(29svh, 75%);
+  height: 19svh;
   min-height: 44px;
-  aspect-ratio: 1.8;
   padding: 0;
   color: #593d23;
   background: transparent;
   border: 0;
   border-radius: 50%;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .ff-cinema-clasp:disabled { cursor: wait; }
@@ -88,45 +96,48 @@ html:has(.ff-fairytale) { scrollbar-gutter: stable; }
   align-items: baseline;
   justify-content: center;
   color: #61401e;
-  font: 400 clamp(1.9rem, 5.5svh, 3rem)/1 "FF Script", Georgia, serif;
+  font: 400 clamp(1.7rem, 6.2svh, 3.35rem)/.9 "FF Script", Georgia, serif;
   text-shadow: 0 1px 1px #fff8dc, 0 0 5px #fff7df;
 }
 
 .ff-cinema-monogram span { font-family: Georgia, serif; font-size: .43em; margin: 0 .2em; opacity: .85; }
 
 .ff-cinema-prompt {
-  position: absolute;
-  inset: calc(100% + clamp(.85rem, 4.6svh, 2.4rem)) auto auto 50%;
-  translate: -50% 0;
-  display: block;
-  width: max-content;
-  min-width: 8.8rem;
-  padding: .38rem .63rem;
-  border: 1px solid #dabf8d80;
-  background: #fff8e7e6;
-  border-radius: 2rem;
-  box-shadow: 0 .24rem .85rem #6a452528;
-  font: 600 .71rem/1.3 system-ui, sans-serif;
-  letter-spacing: .075em;
+  color: #4d311a;
+  font: 600 clamp(.65rem, 1.4svh, .8rem)/1.15 "FF Serif", Georgia, serif;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px #fff2d9;
 }
 
 .ff-cinema-skip {
   position: absolute;
   z-index: 1;
-  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  bottom: max(calc(env(safe-area-inset-bottom) + .65rem), calc((100% - var(--cinema-height)) / 2 + 3.8svh));
   left: 50%;
   translate: -50% 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
   min-height: 44px;
   padding: 0 .86rem;
-  border-radius: 1.4rem;
-  text-align: center;
+  color: #4d311a;
+  background: radial-gradient(ellipse, #fff4dbc7 2%, #fff4db7a 42%, #fff4db00 71%);
+  font: 600 .81rem/1 "FF Serif", Georgia, serif;
+  letter-spacing: .055em;
   text-decoration: underline;
-  text-underline-offset: .18em;
-  color: #60462b;
-  background: #fff8e9de;
-  font: 500 .72rem/1.3 system-ui, sans-serif;
+  text-underline-offset: .2em;
+  text-decoration-color: #6e4b2d80;
+  white-space: nowrap;
+}
+
+.ff-cinema-skip::before,
+.ff-cinema-skip::after {
+  content: "";
+  width: .55rem;
+  height: 1px;
+  background: #6e4b2d66;
 }
 
 .ff-cinema-gate[data-state="revealing"] .ff-cinema-skip { visibility: hidden; }
@@ -173,6 +184,50 @@ body:has(.ff-fairytale #ff-film-title:target) .ff-cinema-gate {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Light moves across the cover while the poster and film keep the same crop. */
+  .ff-cinema-gate[data-state="closed"] .ff-cinema-reel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 24% 37%, #fff5db52, transparent 55%),
+      radial-gradient(ellipse at 85% 62%, #fff1d64d, transparent 49%);
+    animation: ff-cinema-silk-light 8s ease-in-out infinite alternate;
+  }
+
+  .ff-cinema-gate[data-state="closed"] .ff-cinema-clasp::before {
+    content: "";
+    position: absolute;
+    top: -5%;
+    left: 22%;
+    width: 56%;
+    height: 19%;
+    pointer-events: none;
+    background: radial-gradient(ellipse closest-side, #fff6dc, #fff5dc75 37%, transparent);
+    animation: ff-cinema-pearl-glint 7s ease-in-out .55s infinite both;
+  }
+
+  .ff-cinema-clasp .ff-cinema-monogram {
+    transition: scale .14s ease-out, opacity .14s ease-out;
+  }
+
+  .ff-cinema-clasp:active .ff-cinema-monogram,
+  .ff-cinema-gate[data-state="loading"] .ff-cinema-monogram {
+    scale: .98;
+    opacity: .82;
+  }
+
+  @keyframes ff-cinema-silk-light {
+    from { opacity: .06; }
+    to { opacity: .21; }
+  }
+
+  @keyframes ff-cinema-pearl-glint {
+    0%, 14% { opacity: 0; translate: -14% 0; }
+    27% { opacity: .54; }
+    43%, 100% { opacity: 0; translate: 14% 0; }
+  }
+
   .ff-fairytale[data-film-intro-motion="true"] [data-film-intro] {
     animation: ff-cinema-type-in .62s cubic-bezier(.2, .65, .25, 1) var(--film-intro-delay, 0s) both;
   }
