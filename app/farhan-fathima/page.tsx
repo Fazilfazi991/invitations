@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { preload } from "react-dom";
 import { MapPin, CalendarPlus, ChevronDown } from "lucide-react";
-import { assets, events, invitationUrl } from "./details";
+import { assets, events, families, invitationUrl } from "./details";
 import { InvitationExperience, Countdown, ShareInvitation } from "./experience";
 import { ScratchKeepsake } from "./scratch";
 import "./invitation.css";
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-function Ornament() {
+function Ornament({ opening = false }: { opening?: boolean }) {
   return (
-    <div className="ff-ornament" data-ff-divider aria-hidden="true">
+    <div className="ff-ornament" data-ff-divider data-ff-entrance={opening || undefined} aria-hidden="true">
       <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1">
         <path d="M16 2 20 8 27 5 24 12 30 16 24 20 27 27 20 24 16 30 12 24 5 27 8 20 2 16 8 12 5 5 12 8Z" />
         <path d="M16 9 23 16 16 23 9 16Z" />
@@ -62,10 +62,10 @@ export default function FarhanFathimaInvitation() {
           <p className="ff-arabic" data-ff-entrance lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
           <p className="ff-label" data-ff-entrance>Together with their families</p>
           <h1 id="ff-title" tabIndex={-1} className="ff-names" data-ff-entrance><span>Farhan</span><span className="ff-amp">&amp;</span><span>Fathima</span></h1>
-          <Ornament />
-          <div data-ff-entrance>
-            <time className="ff-hero-date" dateTime="2026-12-20">20 December 2026</time>
-            <p className="ff-welcome">Request the pleasure of your company<br className="hidden sm:block" /> at the celebration of their marriage.</p>
+          <Ornament opening />
+          <div>
+            <time className="ff-hero-date" data-ff-entrance dateTime="2026-12-20">20 December 2026</time>
+            <p className="ff-welcome" data-ff-entrance>Request the pleasure of your company<br className="hidden sm:block" /> at the celebration of their marriage.</p>
           </div>
         </div>
         <a className="ff-scroll" data-ff-entrance href="#ff-families">Explore the invitation <ChevronDown size={17} aria-hidden="true" /></a>
@@ -78,17 +78,14 @@ export default function FarhanFathimaInvitation() {
           <Ornament />
           <h2 data-ff-reveal id="ff-families-title">With their families</h2>
           <div className="ff-family-grid grid md:grid-cols-2">
-            <div className="ff-family-card" data-ff-reveal data-ff-panel>
-              <p className="ff-label">The groom</p>
-              <h3>Farhan KP</h3>
-              <p>Son of Abdul Khayyoom C and Shahida KP</p>
-              <p>Murshida’s Hiltop Road, Thaliparamba</p>
-            </div>
-            <div className="ff-family-card" data-ff-reveal data-ff-panel>
-              <p className="ff-label">The bride</p>
-              <h3>Fathima Salam AV</h3>
-              <p>Daughter of Abdul Salam PV and Fousiya AV</p>
-            </div>
+            {families.map((person) => (
+              <div key={person.name} className="ff-family-card" data-ff-reveal data-ff-panel>
+                <p className="ff-label">{person.role}</p>
+                <h3>{person.name}</h3>
+                <p>{person.parents}</p>
+                {"address" in person && <p>{person.address}</p>}
+              </div>
+            ))}
           </div>
         </div>
       </section>

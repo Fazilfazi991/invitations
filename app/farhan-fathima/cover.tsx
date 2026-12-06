@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import "./cover.css";
 
-export default function Cover({ onOpen, pending }: { onOpen: () => void; pending: boolean }) {
+export default function Cover({ onOpen, pending, contentRoot }: { onOpen: () => void; pending: boolean; contentRoot: RefObject<HTMLElement | null> }) {
   const stage = useRef<HTMLElement>(null);
   const reset = useRef<(() => void) | undefined>(undefined);
   const timeout = useRef<number | undefined>(undefined);
@@ -32,14 +32,16 @@ export default function Cover({ onOpen, pending }: { onOpen: () => void; pending
     }
 
     setOpening(true);
-    timeout.current = window.setTimeout(finish, 3250);
+    timeout.current = window.setTimeout(finish, 5600);
 
     try {
       const { gsap } = await import("gsap");
       if (finished.current || !stage.current) return;
 
       const context = gsap.context(() => {
-        gsap.timeline({ defaults: { ease: "power2.inOut" }, onComplete: finish })
+        const copy = Array.from(contentRoot.current?.querySelectorAll<HTMLElement>("[data-ff-entrance]") ?? []);
+        const scenery = contentRoot.current?.querySelector(".ff-hero-art");
+        const timeline = gsap.timeline({ defaults: { ease: "power2.inOut" }, onComplete: finish })
           .to(".ff-gate-button", { scale: 1.08, y: -13, opacity: 0, duration: 0.35, ease: "power2.in" })
           .fromTo(".ff-gate-glimmer", { opacity: 0 }, { opacity: 1, duration: 0.58 }, 0.18)
           .to(".ff-gate-door-left", { xPercent: -105, rotateY: -52, duration: 1.28 }, 0.28)
@@ -47,6 +49,13 @@ export default function Cover({ onOpen, pending }: { onOpen: () => void; pending
           .to(".ff-gate-curtain-left", { xPercent: -105, scaleX: 0.72, skewY: -4, duration: 1.47, ease: "power3.inOut" }, 0.9)
           .to(".ff-gate-curtain-right", { xPercent: 105, scaleX: 0.72, skewY: 4, duration: 1.47, ease: "power3.inOut" }, 0.9)
           .to(".ff-gate-glimmer", { opacity: 0, duration: 1.13, ease: "power2.out" }, 1.1);
+        if (scenery) timeline.fromTo(scenery, { scale: 1.042 }, { scale: 1, duration: 1.5, ease: "power3.out" }, 0.9);
+        timeline.addLabel("garden-settled", 2.43);
+        copy.forEach((piece, index) => {
+          timeline.fromTo(piece, { autoAlpha: 0, y: index === 2 ? 20 : 10 }, {
+            autoAlpha: 1, y: 0, duration: index === 2 ? 0.45 : 0.23, ease: "power2.out",
+          }, index === 0 ? "garden-settled" : ">");
+        });
       }, stage);
       reset.current = () => context.revert();
     } catch {

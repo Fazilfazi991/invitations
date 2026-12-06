@@ -1,0 +1,149 @@
+.ff-film {
+  --film-dark: #262d25;
+  --film-cream: #fcf0da;
+}
+.ff-film-hero {
+  display: grid;
+  place-items: center;
+  min-height: min(100svh, 68rem);
+  padding: 4.5rem 1.7rem 6.5rem;
+  color: var(--film-cream);
+  background: var(--film-dark);
+}
+.ff-film-backdrop {
+  position: absolute;
+  inset: 0;
+  background: #252d26 url('/invitations/farhan-fathima/dusk-poster.webp') center / cover no-repeat;
+}
+.ff-film-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 47%, #211e1699, #1c211b38 72%),
+    linear-gradient(to top, #19221cdc, transparent 27%, transparent 77%, #171e18a1);
+}
+.ff-film-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .7s ease;
+}
+.ff-film-video[data-started=true] { opacity: 1; }
+.ff-film-frame {
+  position: absolute;
+  inset: clamp(.82rem, 2.6vw, 2rem);
+  border: 1px solid #f1d3a384;
+  pointer-events: none;
+}
+.ff-film-frame::before { content: ""; position: absolute; inset: 5px; border: 1px solid #ecd0a24a; }
+.ff-film-heading { position: relative; width: min(100%, 44rem); text-shadow: 0 2px 16px #1e201b; }
+.ff-film-heading .ff-arabic { color: #f4d7aa; margin: 0 0 1.4rem; }
+.ff-film-heading h1 {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .12em;
+  margin: 1.15rem 0 .2rem;
+  font: 400 clamp(4.25rem, 8.6vw, 8rem)/.97 var(--script);
+}
+.ff-film-amp { color: #f0c995; font-size: .49em; }
+.ff-film-heading time { font-size: 1.45rem; font-weight: 600; }
+.ff-film-intro { max-width: 22rem; margin: .45rem auto 0; font-size: 1.21rem; }
+.ff-film-rule {
+  display: flex;
+  width: 7rem;
+  align-items: center;
+  gap: .6rem;
+  margin: .85rem auto;
+  color: #caa571;
+}
+.ff-film-rule::before, .ff-film-rule::after { content: ""; height: 1px; background: currentColor; flex: 1; }
+.ff-film-rule i { width: 8px; height: 8px; border: 1px solid currentColor; rotate: 45deg; }
+.ff-film-explore {
+  position: absolute;
+  bottom: 2rem;
+  display: grid;
+  gap: .25rem;
+  place-items: center;
+  padding: .45rem 1rem;
+  min-height: 44px;
+}
+.ff-film-motion {
+  position: absolute;
+  z-index: 2;
+  top: max(1.6rem, env(safe-area-inset-top));
+  right: clamp(1.55rem, 4vw, 3rem);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #fff1d7;
+  border: 1px solid #f1d3a38e;
+  background: #20281ebd;
+  border-radius: 50%;
+}
+.ff-film-program, .ff-film-families, .ff-film-finale { padding: clamp(4.5rem, 8vw, 7rem) 0; }
+.ff-film-program { background: #f6ead7; }
+.ff-film-paper-florals { background: url('/invitations/farhan-fathima/pressed-blooms.webp') center / cover no-repeat; opacity: .62; }
+.ff-film-program-grid { max-width: 49rem; margin: 2.5rem auto 0; border-block: 1px solid #b39a72; }
+.ff-film-event {
+  display: grid;
+  grid-template-columns: minmax(5rem, .38fr) 1fr;
+  text-align: left;
+  padding: clamp(1.35rem, 4vw, 2.4rem) clamp(.8rem, 3vw, 2rem);
+  background: #fcf6eaed;
+  gap: clamp(.9rem, 3vw, 2rem);
+}
+.ff-film-event + .ff-film-event { border-top: 1px solid #b39a72; }
+.ff-film-event time { font: 500 clamp(2.65rem, 6vw, 4rem)/.9 'FF Serif', Georgia, serif; color: #7c533e; }
+.ff-film-event time span { display: block; font-size: .39em; margin-top: .35em; }
+.ff-film-event-copy { border-left: 1px solid #b39a72; padding-left: clamp(.8rem, 3vw, 1.8rem); }
+.ff-film-event h3, .ff-film-family-entry h3 { font: 400 clamp(2.65rem, 5vw, 4rem)/1.1 var(--script); color: #694738; }
+.ff-film-event p { margin-top: .4rem; }
+.ff-film-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.ff-film-families { background: #f0e2cc; }
+.ff-film-family-folio { display: grid; grid-template-columns: .85fr 1fr; max-width: 55rem; border: 1px solid #b39a72; box-shadow: 0 14px 28px #52473029; }
+.ff-film-family-art { background: #ede0c9 url('/invitations/farhan-fathima/ivory-relief.webp') center / cover no-repeat; }
+.ff-film-family-copy { padding: 2rem .85rem; background: #fff8eb; }
+.ff-film-family-entry { margin: 1.6rem auto 0; text-wrap: pretty; }
+.ff-film-family-entry h3 { font-size: clamp(2.4rem, 5vw, 3.35rem); margin: .33rem 0; }
+.ff-film-finale { background: var(--film-dark); color: var(--film-cream); }
+.ff-film-finale > .ff-wrap > p { max-width: 23rem; margin: 1rem auto 0; }
+.ff-film-finale .ff-film-signature { font: 400 clamp(2.5rem, 5.5vw, 4.4rem)/1.1 var(--script); color: #f3d5a5; }
+.ff-film-finale .ff-share { margin-top: 1.55rem; }
+
+@media (max-width: 640px) {
+  .ff-film-heading h1 { flex-direction: column; align-items: center; gap: .02em; }
+  .ff-film-intro { max-width: 15rem; text-wrap: balance; }
+  .ff-film-event { grid-template-columns: 1fr; }
+  .ff-film-event time { display: flex; align-items: baseline; gap: .32em; }
+  .ff-film-event-copy { border-left: 0; border-top: 1px solid #c3ae8d; padding: .9rem 0 0; }
+  .ff-film-family-folio { grid-template-columns: 1fr; }
+  .ff-film-family-art { min-height: 9rem; background-position: center 14%; }
+}
+@media (max-height: 680px) and (max-width: 640px) {
+  .ff-film-heading h1 { font-size: clamp(3.5rem, 12vw, 4.4rem); }
+  .ff-film-hero { padding-block: 3.9rem 5.8rem; }
+  .ff-film-heading .ff-arabic { margin-bottom: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ff-film-video { display: none; }
+}
+
+
+@media (min-width: 768px) {
+  .ff-film-backdrop {
+    background: url('/invitations/farhan-fathima/dusk-poster.webp') center / auto 100% no-repeat,
+      #252d26 url('/invitations/farhan-fathima/evening-blooms.webp') center / cover no-repeat;
+  }
+  .ff-film-video {
+    width: min(100%, 67svh);
+    margin-inline: auto;
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+}

@@ -4,7 +4,7 @@ This route uses the existing App Router and intentionally inherits no organizer 
 
 The invitation attachment sets the material palette: ivory cotton paper, champagne foil and dark olive cardstock. The opening scene pairs embossed olive doors with an ivory and antique gold F & F seal. Champagne curtains part to reveal the painted courtyard. The arch and layered botanicals frame the names and Arabic Bismillah. Pinyon Script supplies the lettered names, Cormorant Garamond the printed copy, and Amiri the Arabic. The self-hosted font subsets retain their SIL Open Font License files with the assets.
 
-The door, seal and curtain motion is coordinated in an original GSAP timeline. Reduced-motion visitors can open immediately. The invitation content and links are rendered on the server and remain readable without JavaScript. Instrumental audio starts only when the music button is pressed.
+The seal, doors, curtains, courtyard settle, and hero copy are coordinated in one GSAP timeline. Reduced-motion visitors can open immediately. The invitation content and links are rendered on the server and remain readable without JavaScript. Both routes attempt to start the instrumental by default and retry on the first interaction if autoplay is blocked. An explicit pause is respected.
 
 The botanical image is original generated artwork inspired by the provided invitation; the sharing thumbnail uses the same embossed olive doors, ivory and gold F & F seal, and painted floral courtyard as the opening. Garden Prelude is an original synthesized eight-bar instrumental with no third-party samples.
 

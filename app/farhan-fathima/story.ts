@@ -24,10 +24,6 @@ export function useInvitationStory(root: RefObject<HTMLElement | null>, active: 
       cleanup = () => media.revert();
 
       media.add("(prefers-reduced-motion: no-preference)", () => {
-        const hero = query<HTMLElement>("[data-ff-entrance]");
-        const entrance = gsap.timeline({ defaults: { ease: "power3.out" } });
-        entrance.from(hero, { opacity: 0.42, y: 22, duration: 0.95, stagger: 0.13 });
-
         for (const scene of query<HTMLElement>("[data-ff-scene]")) {
           const pieces = query<HTMLElement>("[data-ff-reveal]", scene);
           for (const [index, piece] of pieces.entries()) {
@@ -36,7 +32,7 @@ export function useInvitationStory(root: RefObject<HTMLElement | null>, active: 
               opacity: panel ? 0.58 : 0.65,
               y: panel ? 32 : 19,
               scale: panel ? 0.977 : 1,
-              delay: panel ? (index % 2) * 0.11 : 0,
+              delay: panel ? ((index + 1) % 2) * 0.14 : 0,
               duration: panel ? 1.05 : 0.78,
               ease: "power3.out",
               immediateRender: false,

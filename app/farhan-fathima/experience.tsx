@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Link2, MessageCircle, Volume2, VolumeX } from "lucide-react";
+import { Link2, MessageCircle } from "lucide-react";
 import Cover from "./cover";
+import { InvitationMusic } from "./music";
 import { useInvitationStory } from "./story";
-import { assets, invitationUrl, nikkahStart } from "./details";
+import { invitationUrl, nikkahStart } from "./details";
 
 const target = Date.parse(nikkahStart);
 const units = ["Days", "Hours", "Minutes", "Seconds"] as const;
@@ -43,14 +44,14 @@ export function Countdown() {
   );
 }
 
-export function ShareInvitation() {
+export function ShareInvitation({ url = invitationUrl }: { url?: string }) {
   const [status, setStatus] = useState("");
   const [manual, setManual] = useState(false);
-  const text = "Together with their families, Farhan & Fathima invite you to celebrate their wedding. " + invitationUrl;
+  const text = "Together with their families, Farhan & Fathima invite you to celebrate their wedding. " + url;
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(invitationUrl);
+      await navigator.clipboard.writeText(url);
       setManual(false);
       setStatus("Invitation link copied.");
     } catch {
@@ -65,7 +66,7 @@ export function ShareInvitation() {
         <a className="ff-button" href={"https://wa.me/?text=" + encodeURIComponent(text)} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden="true" />Share on WhatsApp</a>
         <button className="ff-button" type="button" onClick={copy}><Link2 size={17} aria-hidden="true" />Copy link</button>
       </div>
-      {manual && <input aria-label="Invitation link" readOnly value={invitationUrl} onFocus={(event) => event.currentTarget.select()} />}
+      {manual && <input aria-label="Invitation link" readOnly value={url} onFocus={(event) => event.currentTarget.select()} />}
       <p className="ff-status" role="status">{status}</p>
     </div>
   );
@@ -75,11 +76,7 @@ export function InvitationExperience({ children }: { children: ReactNode }) {
   const [cover, setCover] = useState(true);
   const [mounted, setMounted] = useState(false);
   const [opened, setOpened] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const [audioError, setAudioError] = useState(false);
-  const audio = useRef<HTMLAudioElement>(null);
   const main = useRef<HTMLElement>(null);
-  const audioRequest = useRef(0);
   useInvitationStory(main, opened);
 
   useEffect(() => {
@@ -99,36 +96,13 @@ export function InvitationExperience({ children }: { children: ReactNode }) {
     requestAnimationFrame(() => document.getElementById("ff-title")?.focus({ preventScroll: true }));
   }
 
-  async function toggleAudio() {
-    const player = audio.current;
-    if (!player) return;
-    const request = ++audioRequest.current;
-    if (!player.paused) {
-      player.pause();
-      return;
-    }
-    setAudioError(false);
-    try {
-      player.volume = 0.38;
-      await player.play();
-    } catch {
-      if (request === audioRequest.current) setAudioError(true);
-    }
-  }
-
   return (
     <>
       <main ref={main} className="ff-site" inert={cover && mounted}>
         {children}
-        <audio ref={audio} src={assets + "/garden-prelude.mp3"} preload="none" loop onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => { setPlaying(false); setAudioError(true); }} />
-        <div className="ff-player">
-          {audioError && <span role="status">Music unavailable</span>}
-          <button type="button" aria-label={playing ? "Pause music" : "Play music"} onClick={toggleAudio}>
-            {playing ? <Volume2 size={20} aria-hidden="true" /> : <VolumeX size={20} aria-hidden="true" />}
-          </button>
-        </div>
       </main>
-      {cover && <Cover onOpen={open} pending={!mounted} />}
+      {cover && <Cover onOpen={open} pending={!mounted} contentRoot={main} />}
+      <InvitationMusic />
       <noscript><style>{".ff-gate { display: none; }"}</style></noscript>
     </>
   );

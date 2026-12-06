@@ -26,3 +26,17 @@ export const events = [
     calendar: "reception.ics",
   },
 ] as const;
+
+export const families = [
+  {
+    role: "The groom",
+    name: "Farhan KP",
+    parents: "Son of Abdul Khayyoom C and Shahida\u00a0KP",
+    address: "Murshida’s Hiltop Road, Thaliparamba",
+  },
+  {
+    role: "The bride",
+    name: "Fathima Salam AV",
+    parents: "Daughter of Abdul Salam PV and Fousiya\u00a0AV",
+  },
+] as const;
