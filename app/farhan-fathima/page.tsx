@@ -8,13 +8,13 @@ import "./invitation.css";
 
 const title = "Farhan & Fathima | Wedding Invitation";
 const description = "Together with their families, Farhan and Fathima invite you to celebrate their Nikkah on 20 December and reception on 21 December 2026.";
-const thumbnail = new URL(assets + "/share-olive.jpg", invitationUrl).href;
+const thumbnail = new URL(assets + "/share-courtyard.jpg", invitationUrl).href;
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: invitationUrl },
-  openGraph: { type: "website", title, description, url: invitationUrl, images: [{ url: thumbnail, width: 1200, height: 630, alt: "Farhan and Fathima, 20 December 2026. An olive envelope with an F & F wax seal and an ivory card with embossed flowers." }] },
+  openGraph: { type: "website", title, description, url: invitationUrl, images: [{ url: thumbnail, width: 1200, height: 630, alt: "Farhan and Fathima, 20 December 2026. Embossed olive doors framing a floral courtyard and an ivory and gold F & F seal." }] },
   twitter: { card: "summary_large_image", title, description, images: [thumbnail] },
   robots: { index: false, follow: false },
 };
