@@ -32,7 +32,7 @@ export function Countdown() {
         <h2 id="ff-countdown-title" data-ff-reveal>Countdown to the Nikkah</h2>
         <div className="ff-count-items">
           {units.map((unit, index) => (
-            <div key={unit}>
+            <div key={unit} data-ff-vault>
               <span className="ff-count-value">{remaining[index]?.toString().padStart(2, "0") ?? "–"}</span>
               <span className="ff-label">{unit}</span>
             </div>
@@ -98,7 +98,7 @@ export function InvitationExperience({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <main ref={main} className="ff-site" inert={cover && mounted}>
+      <main ref={main} className="ff-site ff-interactive" inert={cover && mounted}>
         {children}
       </main>
       {cover && <Cover onOpen={open} pending={!mounted} contentRoot={main} />}

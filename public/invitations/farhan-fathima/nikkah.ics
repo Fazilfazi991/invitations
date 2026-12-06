@@ -8,6 +8,7 @@ DTSTAMP:20261206T000000Z
 DTSTART:20261220T053000Z
 SUMMARY:Farhan & Fathima - Nikkah
 LOCATION:Bride's Residence\, Fathima Mahal\, Padne
+GEO:12.186549186706543;75.14653778076172
 URL:https://invitations-mu.vercel.app/farhan-fathima
 END:VEVENT
 END:VCALENDAR

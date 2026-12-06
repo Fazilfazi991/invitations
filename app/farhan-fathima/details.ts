@@ -10,8 +10,8 @@ export const events = [
     time: "11:00 AM IST",
     venue: "Bride’s Residence",
     address: "Fathima Mahal, Padne",
-    map: "https://www.google.com/maps/search/?api=1&query=Fathima%20Mahal%2C%20Padne",
-    mapLabel: "Search address on Google Maps",
+    map: "https://www.google.com/maps?q=12.186549186706543,75.14653778076172&z=17&hl=en",
+    mapLabel: "Get Directions",
     calendar: "nikkah.ics",
   },
   {
@@ -22,7 +22,7 @@ export const events = [
     venue: "Hajmus Auditorium",
     address: "Thaliparamba",
     map: "https://maps.app.goo.gl/x8DjLWghDaLJQGVL8?g_st=iw",
-    mapLabel: "Directions on Google Maps",
+    mapLabel: "Get Directions",
     calendar: "reception.ics",
   },
 ] as const;

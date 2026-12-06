@@ -1,0 +1,339 @@
+/* The interactive route's paper folios intentionally do not style the film route. */
+html:has(.ff-interactive) { scrollbar-gutter: stable; }
+html:has(.ff-interactive + .ff-gate) { background: #394338; }
+
+.ff-interactive .ff-hero-art::after { content: none; }
+.ff-courtyard-media {
+  position: absolute;
+  inset: 0;
+  width: min(100%, 46rem);
+  height: 100%;
+  margin-inline: auto;
+  object-fit: fill;
+  mask-image: linear-gradient(to right, transparent, black 11%, black 89%, transparent);
+}
+.ff-fountain-water {
+  position: absolute;
+  width: clamp(8.8rem, 34vw, 19rem);
+  bottom: 6.65%;
+  left: 50%;
+  translate: -50% 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.ff-water-ring {
+  stroke: #e2f9e7;
+  stroke-width: .7;
+  transform-origin: 80px 23px;
+  animation: ff-water-flow 4.9s ease-out infinite both paused;
+}
+.ff-water-ring-1 { animation-delay: -1.65s; }
+.ff-water-ring-2 { animation-delay: -3.3s; }
+.ff-fountain-water[data-ff-rippling] { opacity: .62; }
+.ff-fountain-water[data-ff-rippling] .ff-water-ring { animation-play-state: running; }
+@keyframes ff-water-flow {
+  0% { opacity: 0; transform: scale(.2); }
+  20% { opacity: .8; }
+  85%, 100% { opacity: 0; transform: scale(1.1); }
+}
+
+.ff-interactive .ff-family-art,
+.ff-interactive .ff-event-art { opacity: .48; }
+.ff-family-folio, .ff-celebration-folio {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.7rem, 5vw, 5.7rem);
+  width: min(100%, 56rem);
+  margin: clamp(1.45rem, 4.5vw, 3.5rem) auto 0;
+}
+.ff-family-folio { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); }
+.ff-couple-vignette {
+  position: relative;
+  width: min(100%, 23rem);
+  margin: auto;
+  padding: .55rem .55rem .7rem;
+  background: #f2e5cf;
+  isolation: isolate;
+  border-radius: 48% 48% 4% 4% / 27% 27% 4% 4%;
+  box-shadow: 0 17px 30px #674d3133;
+}
+.ff-couple-vignette img {
+  width: 100%;
+  aspect-ratio: .86;
+  height: auto;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.ff-stationery-border {
+  position: absolute;
+  inset: .4rem;
+  width: calc(100% - .8rem);
+  height: calc(100% - .8rem);
+  color: #b3985c;
+  stroke: currentColor;
+  stroke-width: .47px;
+  pointer-events: none;
+  z-index: 1;
+}
+.ff-stationery-border path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.ff-interactive .ff-family-grid { display: grid; gap: 0; width: 100%; margin: 0; }
+.ff-interactive .ff-family-card {
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 1.2rem .4rem;
+  text-align: left;
+}
+.ff-interactive .ff-family-card + .ff-family-card { border-top: 1px solid #a0825666; }
+.ff-interactive .ff-family-card::before { display: none; }
+.ff-interactive .ff-family-card h3 { color: #674f38; margin-bottom: .5rem; }
+.ff-interactive .ff-family-card .ff-label { color: var(--soft); letter-spacing: .12em; font-size: .66rem; }
+
+.ff-letter-scene {
+  padding: clamp(3rem, 8vw, 6rem) 0;
+  color: #4a4736;
+  background: #e9ddc9 url('/invitations/farhan-fathima/ivory-relief.webp') center 44% / cover no-repeat;
+  border-block: 1px solid #9c895f66;
+}
+.ff-personal-letter { max-width: 33rem; margin: 1.4rem auto 0; }
+.ff-personal-letter summary { width: min(100%, 22rem); margin-inline: auto; cursor: pointer; list-style: none; font-size: 1.2rem; }
+.ff-personal-letter summary::-webkit-details-marker { display: none; }
+.ff-envelope {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  height: clamp(8.5rem, 34vw, 13rem);
+  margin: 0 auto .65rem;
+  isolation: isolate;
+  background: linear-gradient(146deg,#69725a,#394434);
+  box-shadow: 0 14px 25px #443f2c4d;
+  border: 1px solid #9b8a60;
+}
+.ff-envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url('/invitations/farhan-fathima/ivory-relief.webp') center 58% / cover;
+  mix-blend-mode: soft-light;
+  opacity: .34;
+  pointer-events: none;
+}
+.ff-envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 100%, 52% 36%, 100% 100%);
+  background: linear-gradient(160deg,#697457,#485a45);
+}
+.ff-envelope-flap {
+  position: absolute;
+  inset: 0 0 13%;
+  clip-path: polygon(0 0, 100% 0, 50% 75%);
+  background: linear-gradient(180deg,#839073,#52664e);
+  transform-origin: top center;
+  transition: transform .48s cubic-bezier(.2,.62,.22,1), opacity .48s ease;
+}
+.ff-envelope-wax {
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  width: 3.75rem;
+  aspect-ratio: 1;
+  margin-top: 11%;
+  background: url('/invitations/farhan-fathima/ivory-seal.webp') center / contain no-repeat;
+  color: #634718;
+  font: italic 1rem Georgia, serif;
+  filter: drop-shadow(0 3px 4px #23332375);
+}
+.ff-personal-letter[open] .ff-envelope-wax { opacity: .55; }
+.ff-personal-letter[open] .ff-envelope-flap { transform: rotateX(97deg); opacity: .57; }
+.ff-personal-letter[open] .ff-letter-open, .ff-personal-letter:not([open]) .ff-letter-fold { display: none; }
+.ff-letter-paper {
+  margin: 1.2rem auto 0;
+  max-width: 30rem;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  background: #fff8e8;
+  color: #454735;
+  box-shadow: 0 13px 23px #55472c2b;
+  border-block: 1px solid #a58b5d;
+  text-wrap: pretty;
+  animation: ff-unfold-letter .45s cubic-bezier(.2,.62,.22,1) both;
+}
+.ff-letter-paper p + p { margin: .75rem 0 0; }
+.ff-letter-paper .ff-signature { color: #765638; font-size: clamp(1.8rem, 5vw, 2.9rem); }
+@keyframes ff-unfold-letter { from { opacity: .58; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+.ff-interactive .ff-keepsake { background-position: center 67%; }
+.ff-interactive .ff-keepsake-contents { max-width: 31rem; }
+.ff-interactive .ff-scratch-film {
+  clip-path: polygon(50% 13%, 60% 3%, 68% 0, 81% 0, 94% 8%, 98% 27%, 98% 49%, 85% 69%, 50% 100%, 15% 69%, 2% 49%, 2% 27%, 6% 8%, 19% 0, 32% 0, 40% 3%);
+}
+.ff-interactive .ff-scratch-film[data-ff-ready="false"] { pointer-events: none; }
+.ff-interactive .ff-scratch-message { z-index: -1; }
+.ff-interactive .ff-keepsake-contents > .ff-button {
+  background: transparent;
+  border-color: #957648;
+  color: #604523;
+}
+
+.ff-interactive .ff-count-items > div { position: relative; isolation: isolate; padding-block: .42rem; }
+.ff-interactive .ff-count-items > div + div { border-left: 0; }
+.ff-interactive .ff-count-items > div::before {
+  content: "";
+  position: absolute;
+  inset: -.45rem .22rem -.25rem;
+  z-index: -1;
+  border: 1px solid #ddc2968f;
+  border-radius: 50% 50% 12% 12% / 44% 44% 12% 12%;
+  transform: scale(var(--ff-vault-scale, 1));
+  opacity: var(--ff-vault-opacity, 1);
+}
+.ff-interactive .ff-countdown h2 { text-wrap: balance; }
+.ff-interactive .ff-clock-art { opacity: .60; }
+
+.ff-celebration-folio { grid-template-columns: minmax(0, 1fr) minmax(0, .86fr); align-items: start; }
+.ff-interactive .ff-events { margin: 0; display: grid; gap: 0; }
+.ff-interactive .ff-event {
+  background: none;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  align-items: flex-start;
+  padding: 1.3rem .2rem 1.1rem;
+  text-align: left;
+}
+.ff-interactive .ff-event::before { display: none; }
+.ff-interactive .ff-event + .ff-event { border-top: 1px solid #a0825680; }
+.ff-interactive .ff-event header, .ff-interactive .ff-event .ff-venue { min-height: 0; }
+.ff-interactive .ff-event .ff-venue { margin-top: .4rem; }
+.ff-interactive .ff-event h3 { color: #684b43; }
+.ff-interactive .ff-actions { margin-top: .45rem; width: auto; }
+.ff-stationery-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .42rem;
+  min-height: 44px;
+  color: #604625;
+  text-decoration: underline;
+  text-underline-offset: .28em;
+  font-weight: 600;
+}
+.ff-wedding-calendar {
+  width: 100%;
+  padding: clamp(1.1rem, 3vw, 1.7rem);
+  background: #fff8eaeb;
+  border-block: double 3px #b39054;
+  box-shadow: 0 15px 29px #60462b2b;
+  color: #3c3d30;
+}
+.ff-wedding-calendar h3 { font-size: 2.05rem; }
+.ff-wedding-calendar h3 span { font-size: .65em; }
+.ff-calendar-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); align-items: center; }
+.ff-calendar-days span, .ff-calendar-days button {
+  min-height: 2.52rem;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  font: 500 .78rem/1.2 system-ui, sans-serif;
+}
+.ff-calendar-days .ff-calendar-weekday { color: #6b6046; font-size: .68rem; }
+.ff-calendar-days button {
+  min-height: 44px;
+  position: relative;
+  isolation: isolate;
+  color: #5e4427;
+  cursor: pointer;
+}
+.ff-calendar-days button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border: 1px solid #947242;
+  border-radius: 50%;
+}
+.ff-calendar-days button[aria-pressed="true"] { color: #fff4df; }
+.ff-calendar-days button[aria-pressed="true"]::before { background: #4b5945; border-color: #4b5945; }
+.ff-calendar-note { margin-top: .6rem; border-top: 1px solid #c2a980; padding-top: .65rem; }
+.ff-calendar-note p span { display: block; }
+.ff-calendar-note .ff-stationery-link { justify-content: center; }
+
+.ff-interactive .ff-location { background: #ecdfc6; }
+.ff-interactive .ff-location-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .68fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 5vw, 3.5rem);
+  border: 0;
+  max-width: 50rem;
+  box-shadow: none;
+}
+.ff-interactive .ff-location-art {
+  min-height: 0;
+  width: 100%;
+  aspect-ratio: .77;
+  max-width: 22rem;
+  margin: auto;
+  background: transparent;
+  isolation: isolate;
+  overflow: visible;
+}
+.ff-interactive .ff-location-art::before { display: none; }
+.ff-interactive .ff-location-copy { background: transparent; padding: 0; }
+.ff-interactive .ff-location-row { padding-inline: 1rem; }
+.ff-interactive .ff-location-row .ff-stationery-link { margin-top: .2rem; }
+.ff-bloom-margin { position: absolute; inset: 0; color: #b3985c; width: 100%; height: 100%; }
+.ff-bloom-margin [data-ff-mask] { transform-box: view-box; transform-origin: 50% 100%; }
+
+.ff-lantern-scene {
+  position: absolute;
+  z-index: -1;
+  inset: -3% 0 0;
+  background: url('/invitations/farhan-fathima/lanterns.webp') center / cover no-repeat;
+  pointer-events: none;
+  opacity: .75;
+}
+.ff-interactive .ff-closing-letter {
+  border: 0;
+  padding-top: clamp(3.5rem, 8vw, 6rem);
+  background: radial-gradient(ellipse at 50% 64%,#20291fe8,#232e24b5 72%,transparent);
+  box-shadow: none;
+}
+.ff-interactive .ff-closing-letter::before { display: none; }
+.ff-interactive .ff-closing-letter .ff-stationery-border { color: #dbb97e9a; }
+
+@media (max-width: 767px) {
+  .ff-family-folio, .ff-celebration-folio { grid-template-columns: 1fr; gap: 1.1rem; max-width: 28rem; }
+  .ff-couple-vignette { width: min(80%, 17rem); }
+  .ff-interactive .ff-family-card { text-align: center; }
+  .ff-interactive .ff-event { align-items: center; text-align: center; }
+  .ff-interactive .ff-location-layout { grid-template-columns: 1fr; }
+  .ff-interactive .ff-location-art { width: min(61%, 12.5rem); }
+  .ff-interactive .ff-location-copy { padding-top: 1rem; }
+  .ff-lantern-scene { background: none; }
+  .ff-lantern-scene::before, .ff-lantern-scene::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    height: 48%;
+    background-image: url('/invitations/farhan-fathima/lanterns.webp');
+    background-repeat: no-repeat;
+    background-size: auto 100%;
+  }
+  .ff-lantern-scene::before { top: 0; background-position: left top; mask-image: linear-gradient(black 58%, transparent); }
+  .ff-lantern-scene::after { bottom: 0; background-position: right bottom; mask-image: linear-gradient(transparent, black 42%); }
+}
+@media (max-width: 530px) {
+  .ff-courtyard-media { mask-image: none; }
+  .ff-interactive .ff-family-grid h3 { font-size: clamp(2.05rem, 8.9vw, 3.15rem); }
+  .ff-interactive .ff-hero .ff-label { font: 600 clamp(.89rem, 4vw, 1.18rem)/1.35 'FF Serif', Georgia, serif; text-transform: none; letter-spacing: .02em; }
+  .ff-interactive .ff-hero .ff-welcome { color: #45452e; width: min(100%, 16rem); max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ff-interactive .ff-fountain-water { display: none; }
+}

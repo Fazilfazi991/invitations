@@ -5,6 +5,8 @@ import { nikkahStart, assets } from "./details";
 
 const width = 420;
 const height = 360;
+const sampleWidth = 60;
+const sampleHeight = 52;
 const petals = [
   [-115, -108, -145], [-74, -157, 85], [-28, -127, 135], [29, -151, -21],
   [70, -142, 127], [113, -109, 204], [124, -45, 39], [-122, -36, -210],
@@ -13,6 +15,7 @@ const petals = [
 export function ScratchKeepsake() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const samples = useRef<number[]>([]);
+  const sampleContext = useRef<CanvasRenderingContext2D | null>(null);
   const prior = useRef<{ x: number; y: number } | null>(null);
   const activePointer = useRef<number | null>(null);
   const lastCheck = useRef(0);
@@ -20,8 +23,13 @@ export function ScratchKeepsake() {
   const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
-    const context = canvas.current?.getContext("2d", { willReadFrequently: true });
-    if (!context) return;
+    const context = canvas.current?.getContext("2d");
+    const miniature = document.createElement("canvas");
+    miniature.width = sampleWidth;
+    miniature.height = sampleHeight;
+    const inspection = miniature.getContext("2d", { willReadFrequently: true });
+    if (!context || !inspection) return;
+    sampleContext.current = inspection;
 
     let cancelled = false;
     const art = new Image();
@@ -33,13 +41,11 @@ export function ScratchKeepsake() {
       const imageWidth = art.width * size;
       const imageHeight = art.height * size;
       context.drawImage(art, (width - imageWidth) / 2, (height - imageHeight) / 2, imageWidth, imageHeight);
-      const pixels = context.getImageData(0, 0, width, height).data;
+      inspection.drawImage(context.canvas, 0, 0, sampleWidth, sampleHeight);
+      const pixels = inspection.getImageData(0, 0, sampleWidth, sampleHeight).data;
       const checks = [];
-      for (let y = 0; y < height; y += 7) {
-        for (let x = 0; x < width; x += 7) {
-          const index = (y * width + x) * 4 + 3;
-          if (pixels[index] > 145) checks.push(index);
-        }
+      for (let index = 3; index < pixels.length; index += 4) {
+        if (pixels[index] > 145) checks.push(index);
       }
       samples.current = checks;
       setReady(checks.length > 0);
@@ -55,10 +61,13 @@ export function ScratchKeepsake() {
   }
 
   function testProgress(context: CanvasRenderingContext2D) {
-    if (!samples.current.length) return;
-    const pixels = context.getImageData(0, 0, width, height).data;
+    const inspection = sampleContext.current;
+    if (!inspection || !samples.current.length) return;
+    inspection.clearRect(0, 0, sampleWidth, sampleHeight);
+    inspection.drawImage(context.canvas, 0, 0, sampleWidth, sampleHeight);
+    const pixels = inspection.getImageData(0, 0, sampleWidth, sampleHeight).data;
     const cleared = samples.current.reduce((count, index) => count + Number(pixels[index] < 50), 0);
-    if (cleared / samples.current.length > 0.42) finish();
+    if (cleared / samples.current.length > 0.37) finish();
   }
 
   function scratch(event: PointerEvent<HTMLCanvasElement>, initial = false) {

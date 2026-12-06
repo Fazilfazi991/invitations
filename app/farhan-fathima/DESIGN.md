@@ -8,6 +8,8 @@ The seal, doors, curtains, courtyard settle, and hero copy are coordinated in on
 
 The botanical image is original generated artwork inspired by the provided invitation; the sharing thumbnail uses the same embossed olive doors, ivory and gold F & F seal, and painted floral courtyard as the opening. Garden Prelude is an original synthesized eight-bar instrumental with no third-party samples.
 
-The reception uses the supplied pin for Hajmus Convention Centre. The Nikkah location goes to a search for the supplied address. Its calendar entry starts at 11:00 AM IST; the reception is a date-only calendar event.
+The reception uses the supplied pin for Hajmus Convention Centre. The Nikkah directions use the exact confirmed pin for Fathima Mahal, Padne. Its calendar entry starts at 11:00 AM IST; the reception is a date-only calendar event.
 
 The invitation unfolds in chapters from the courtyard to the family notes, scratchable date keepsake, countdown, arched event cards, venue folio and evening blessing. Original botanical scenes carry burgundy accents on ivory paper and pale cut flowers on dark olive. GSAP ScrollTrigger runs entrance, floral parallax and divider motion after the doors and curtains open. Original generated artwork supplies the garden, doors, curtains, seal, botanical scenes and scratch foil. The scenes remain readable before enhancement and motion is disabled when reduced motion is requested.
+
+The renewed interactive edition uses a painted, symbolic bridal vignette, an opening wax-sealed letter, an event-selectable December spread and a lantern-lit closing. The courtyard and fonts warm before the seal releases so the gate can sequence its copy in one timeline. ScrollTrigger scrubs decorative border ink, botanical masks, architectural apertures and countdown arches; calm fountain rings and petals run only while their scene is visible. Functional information is never dependent on motion.

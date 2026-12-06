@@ -21,7 +21,18 @@ export function useInvitationStory(root: RefObject<HTMLElement | null>, active: 
 
       gsap.registerPlugin(ScrollTrigger);
       const media = gsap.matchMedia();
-      cleanup = () => media.revert();
+      let refreshFrame = 0;
+      const refreshLetter = (event: Event) => {
+        if (!(event.target instanceof HTMLDetailsElement) || !event.target.matches(".ff-personal-letter")) return;
+        window.cancelAnimationFrame(refreshFrame);
+        refreshFrame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+      };
+      element.addEventListener("toggle", refreshLetter, true);
+      cleanup = () => {
+        media.revert();
+        window.cancelAnimationFrame(refreshFrame);
+        element.removeEventListener("toggle", refreshLetter, true);
+      };
 
       media.add("(prefers-reduced-motion: no-preference)", () => {
         for (const scene of query<HTMLElement>("[data-ff-scene]")) {
@@ -39,6 +50,18 @@ export function useInvitationStory(root: RefObject<HTMLElement | null>, active: 
               scrollTrigger: { trigger: piece, start: "top 89%", once: true },
             });
           }
+        }
+
+        for (const verse of query<HTMLElement>("[data-ff-verse]")) {
+          const lines = query<HTMLElement>("[data-ff-verse-line]", verse);
+          if (!lines.length) continue;
+          const reading = gsap.timeline({
+            defaults: { ease: "power2.out" },
+            scrollTrigger: { trigger: verse, start: "top 86%", once: true },
+          });
+          reading.set(lines, { autoAlpha: 0, y: 13 })
+            .to(lines[0], { autoAlpha: 1, y: 0, duration: 0.46 })
+            .to(lines.slice(1), { autoAlpha: 1, y: 0, duration: 0.36, stagger: 0.11 }, ">");
         }
 
         for (const divider of query<HTMLElement>("[data-ff-divider]")) {
@@ -95,6 +118,41 @@ export function useInvitationStory(root: RefObject<HTMLElement | null>, active: 
           });
         }
 
+        for (const reveal of query<HTMLElement>("[data-ff-arch]")) {
+          gsap.fromTo(reveal, { clipPath: "inset(28% 0 0 round 48% 48% 4% 4% / 27% 27% 4% 4%)" }, {
+            clipPath: "inset(0% 0 0 round 48% 48% 4% 4% / 27% 27% 4% 4%)",
+            ease: "none",
+            scrollTrigger: { trigger: reveal, start: "top 96%", end: "center 65%", scrub: 0.4 },
+          });
+        }
+
+        for (const bloom of query<SVGRectElement>("[data-ff-mask]")) {
+          const illustration = bloom.ownerSVGElement;
+          if (!illustration) continue;
+          gsap.fromTo(bloom, { attr: { y: 223, height: 87 } }, {
+            attr: { y: 0, height: 310 },
+            ease: "none",
+            scrollTrigger: { trigger: illustration, start: "top 97%", end: "center 55%", scrub: 0.5 },
+          });
+        }
+
+        const dials = element.classList.contains("ff-interactive") ? query<HTMLElement>("[data-ff-vault]") : [];
+        for (const dial of dials) {
+          gsap.fromTo(dial, { "--ff-vault-scale": 0.76, "--ff-vault-opacity": 0.22 }, {
+            "--ff-vault-scale": 1, "--ff-vault-opacity": 1, ease: "none",
+            scrollTrigger: { trigger: dial, start: "top 97%", end: "top 62%", scrub: 0.45 },
+          });
+        }
+
+        const waters = query<SVGSVGElement>("[data-ff-water]");
+        for (const water of waters) {
+          ScrollTrigger.create({
+            trigger: water.closest(".ff-hero") ?? water,
+            start: "top bottom", end: "bottom top",
+            onToggle: ({ isActive }) => water.toggleAttribute("data-ff-rippling", isActive),
+          });
+        }
+
         const petals = query<HTMLElement>(".ff-petals");
         for (const drift of petals) {
           ScrollTrigger.create({
@@ -105,7 +163,10 @@ export function useInvitationStory(root: RefObject<HTMLElement | null>, active: 
           });
         }
 
-        return () => petals.forEach((drift) => drift.removeAttribute("data-ff-drifting"));
+        return () => {
+          petals.forEach((drift) => drift.removeAttribute("data-ff-drifting"));
+          waters.forEach((water) => water.removeAttribute("data-ff-rippling"));
+        };
       });
     }
 

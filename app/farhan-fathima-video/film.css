@@ -1,149 +1,412 @@
 .ff-film {
-  --film-dark: #262d25;
-  --film-cream: #fcf0da;
+  --film-ink: #4b312b;
+  --film-ink-soft: #624942;
+  --film-rose: #8b514e;
+  --film-gold: #9e7845;
+  --film-rule: #ae87577a;
+  --film-ivory: #fdf7ed;
+  --film-blush: #f4e2d9;
+  color: var(--film-ink);
+  background: var(--film-ivory);
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
 }
+
+.ff-film ::selection { background: #efd3c5; color: var(--film-ink); }
+.ff-film h2 { font-size: clamp(2.65rem, 5.5vw, 4.9rem); line-height: .98; color: var(--film-ink); }
+.ff-film-label {
+  font: 500 clamp(.72rem, 2vw, .83rem)/1.4 system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  color: var(--film-ink-soft);
+}
+
 .ff-film-hero {
   display: grid;
-  place-items: center;
-  min-height: min(100svh, 68rem);
-  padding: 4.5rem 1.7rem 6.5rem;
-  color: var(--film-cream);
-  background: var(--film-dark);
+  align-items: center;
+  min-height: min(100svh, 60rem);
+  padding: clamp(1.25rem, 4vw, 3.5rem) 1.1rem clamp(2.9rem, 5vw, 4rem);
+  background: radial-gradient(ellipse at 76% 25%, #f6e4da, transparent 59%), var(--film-ivory);
 }
-.ff-film-backdrop {
-  position: absolute;
-  inset: 0;
-  background: #252d26 url('/invitations/farhan-fathima/dusk-poster.webp') center / cover no-repeat;
+.ff-film-hero-layout {
+  display: grid;
+  grid-template-columns: .91fr 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 4.5vw, 4.6rem);
+  width: min(100%, 66rem);
+  margin-inline: auto;
 }
-.ff-film-backdrop::after {
+.ff-film-portico {
+  order: 2;
+  position: relative;
+  width: min(100%, 29rem);
+  aspect-ratio: .78;
+  margin: .8rem auto;
+  isolation: isolate;
+}
+.ff-film-portico::before,
+.ff-film-portico::after {
   content: "";
   position: absolute;
-  inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 47%, #211e1699, #1c211b38 72%),
-    linear-gradient(to top, #19221cdc, transparent 27%, transparent 77%, #171e18a1);
+  border: 1px solid var(--film-rule);
+  border-radius: 50% 50% 0 0 / 32% 32% 0 0;
+  inset: -.58rem;
 }
+.ff-film-portico::after { inset: -.94rem; opacity: .52; }
+.ff-film-portico .ff-film-scene {
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 0 0 / 32% 32% 0 0;
+  box-shadow: 0 1.1rem 3rem #81534629;
+}
+.ff-film-scene {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  background: #eee0cd;
+}
+.ff-film-poster,
 .ff-film-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  transition: opacity .7s ease;
 }
-.ff-film-video[data-started=true] { opacity: 1; }
-.ff-film-frame {
-  position: absolute;
-  inset: clamp(.82rem, 2.6vw, 2rem);
-  border: 1px solid #f1d3a384;
-  pointer-events: none;
+.ff-film-portico .ff-film-poster,
+.ff-film-portico .ff-film-video { object-position: 50% 52%; }
+.ff-film-video { opacity: 0; transition: opacity .48s ease; }
+.ff-film-video[data-playing="true"] { opacity: 1; }
+.ff-film-heading {
+  order: 1;
+  position: relative;
+  width: min(100%, 38rem);
+  margin-inline: auto;
 }
-.ff-film-frame::before { content: ""; position: absolute; inset: 5px; border: 1px solid #ecd0a24a; }
-.ff-film-heading { position: relative; width: min(100%, 44rem); text-shadow: 0 2px 16px #1e201b; }
-.ff-film-heading .ff-arabic { color: #f4d7aa; margin: 0 0 1.4rem; }
+.ff-film-heading .ff-arabic { color: #75552e; margin: 0 0 .85rem; }
 .ff-film-heading h1 {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: .12em;
-  margin: 1.15rem 0 .2rem;
-  font: 400 clamp(4.25rem, 8.6vw, 8rem)/.97 var(--script);
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  margin: .35rem 0 .2rem;
+  font: 400 clamp(4rem, 8vw, 7.6rem)/.91 var(--script);
+  color: var(--film-ink);
+  letter-spacing: -.035em;
+  padding-inline: .12em;
 }
-.ff-film-amp { color: #f0c995; font-size: .49em; }
-.ff-film-heading time { font-size: 1.45rem; font-weight: 600; }
-.ff-film-intro { max-width: 22rem; margin: .45rem auto 0; font-size: 1.21rem; }
+.ff-film-amp { color: var(--film-rose); font-size: .43em; line-height: .85; margin: .25rem 0 .15rem; }
+.ff-film-heading time { font-size: clamp(1.28rem, 2.4vw, 1.6rem); font-weight: 600; }
+.ff-film-intro { max-width: 23rem; margin: .45rem auto 0; text-wrap: balance; line-height: 1.3; color: var(--film-ink-soft); }
 .ff-film-rule {
   display: flex;
-  width: 7rem;
+  width: min(7rem, 65%);
   align-items: center;
   gap: .6rem;
   margin: .85rem auto;
-  color: #caa571;
+  color: var(--film-gold);
 }
-.ff-film-rule::before, .ff-film-rule::after { content: ""; height: 1px; background: currentColor; flex: 1; }
-.ff-film-rule i { width: 8px; height: 8px; border: 1px solid currentColor; rotate: 45deg; }
+.ff-film-rule::before, .ff-film-rule::after { content: ""; height: 1px; background: currentColor; flex: 1; opacity: .64; }
+.ff-film-rosette { display: block; width: 1.4rem; height: 1.4rem; flex: 0 0 auto; }
 .ff-film-explore {
-  position: absolute;
-  bottom: 2rem;
-  display: grid;
-  gap: .25rem;
-  place-items: center;
-  padding: .45rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
   min-height: 44px;
+  margin-top: 1rem;
+  padding: .45rem 1rem;
+  color: var(--film-ink);
+  font: 500 .78rem/1.2 system-ui, sans-serif;
+  letter-spacing: .06em;
+  border-bottom: 1px solid var(--film-rule);
 }
+.ff-film-explore:hover { color: var(--film-rose); }
 .ff-film-motion {
   position: absolute;
   z-index: 2;
-  top: max(1.6rem, env(safe-area-inset-top));
-  right: clamp(1.55rem, 4vw, 3rem);
+  bottom: .65rem;
+  right: .65rem;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  color: #fff1d7;
-  border: 1px solid #f1d3a38e;
-  background: #20281ebd;
+  color: var(--film-ink);
+  border: 1px solid #946f5a99;
+  background: #fdf7edeb;
   border-radius: 50%;
+  box-shadow: 0 3px 12px #51372b25;
 }
-.ff-film-program, .ff-film-families, .ff-film-finale { padding: clamp(4.5rem, 8vw, 7rem) 0; }
-.ff-film-program { background: #f6ead7; }
-.ff-film-paper-florals { background: url('/invitations/farhan-fathima/pressed-blooms.webp') center / cover no-repeat; opacity: .62; }
-.ff-film-program-grid { max-width: 49rem; margin: 2.5rem auto 0; border-block: 1px solid #b39a72; }
-.ff-film-event {
-  display: grid;
-  grid-template-columns: minmax(5rem, .38fr) 1fr;
-  text-align: left;
-  padding: clamp(1.35rem, 4vw, 2.4rem) clamp(.8rem, 3vw, 2rem);
-  background: #fcf6eaed;
-  gap: clamp(.9rem, 3vw, 2rem);
-}
-.ff-film-event + .ff-film-event { border-top: 1px solid #b39a72; }
-.ff-film-event time { font: 500 clamp(2.65rem, 6vw, 4rem)/.9 'FF Serif', Georgia, serif; color: #7c533e; }
-.ff-film-event time span { display: block; font-size: .39em; margin-top: .35em; }
-.ff-film-event-copy { border-left: 1px solid #b39a72; padding-left: clamp(.8rem, 3vw, 1.8rem); }
-.ff-film-event h3, .ff-film-family-entry h3 { font: 400 clamp(2.65rem, 5vw, 4rem)/1.1 var(--script); color: #694738; }
-.ff-film-event p { margin-top: .4rem; }
-.ff-film-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
-.ff-film-families { background: #f0e2cc; }
-.ff-film-family-folio { display: grid; grid-template-columns: .85fr 1fr; max-width: 55rem; border: 1px solid #b39a72; box-shadow: 0 14px 28px #52473029; }
-.ff-film-family-art { background: #ede0c9 url('/invitations/farhan-fathima/ivory-relief.webp') center / cover no-repeat; }
-.ff-film-family-copy { padding: 2rem .85rem; background: #fff8eb; }
-.ff-film-family-entry { margin: 1.6rem auto 0; text-wrap: pretty; }
-.ff-film-family-entry h3 { font-size: clamp(2.4rem, 5vw, 3.35rem); margin: .33rem 0; }
-.ff-film-finale { background: var(--film-dark); color: var(--film-cream); }
-.ff-film-finale > .ff-wrap > p { max-width: 23rem; margin: 1rem auto 0; }
-.ff-film-finale .ff-film-signature { font: 400 clamp(2.5rem, 5.5vw, 4.4rem)/1.1 var(--script); color: #f3d5a5; }
-.ff-film-finale .ff-share { margin-top: 1.55rem; }
 
-@media (max-width: 640px) {
-  .ff-film-heading h1 { flex-direction: column; align-items: center; gap: .02em; }
-  .ff-film-intro { max-width: 15rem; text-wrap: balance; }
-  .ff-film-event { grid-template-columns: 1fr; }
-  .ff-film-event time { display: flex; align-items: baseline; gap: .32em; }
-  .ff-film-event-copy { border-left: 0; border-top: 1px solid #c3ae8d; padding: .9rem 0 0; }
-  .ff-film-family-folio { grid-template-columns: 1fr; }
-  .ff-film-family-art { min-height: 9rem; background-position: center 14%; }
+.ff-film-program {
+  padding: clamp(3.5rem, 8vw, 7rem) 1.1rem;
+  background: #f6e7dd;
 }
-@media (max-height: 680px) and (max-width: 640px) {
-  .ff-film-heading h1 { font-size: clamp(3.5rem, 12vw, 4.4rem); }
-  .ff-film-hero { padding-block: 3.9rem 5.8rem; }
-  .ff-film-heading .ff-arabic { margin-bottom: .9rem; }
+.ff-film-vellum {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 59rem);
+  margin-inline: auto;
+  padding: clamp(3.2rem, 7vw, 5.1rem) clamp(.85rem, 5vw, 3.5rem) clamp(1.9rem, 6vw, 3.4rem);
+  background: #fffaf2;
+  border: 1px solid var(--film-rule);
+  border-radius: 50% 50% 0 0 / 10% 10% 0 0;
+  box-shadow: 0 .9rem 2.2rem #674a3721;
+}
+.ff-film-vellum::before {
+  content: "";
+  position: absolute;
+  inset: .4rem;
+  border: 1px solid #ae87573d;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+}
+.ff-film-vellum h2 { margin-top: .75rem; }
+.ff-film-program-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(1rem, 2vw, 1.8rem); align-items: stretch; }
+.ff-film-event {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  min-width: 0;
+  padding: 1.3rem clamp(.2rem, 2vw, 1.5rem) .65rem;
+}
+.ff-film-event::before {
+  content: "";
+  position: absolute;
+  inset: .75rem max(.5rem, calc((100% - 14rem) / 2)) .35rem;
+  border-block-start: 1px solid #ae875745;
+  border-radius: 50% 50% 0 0 / 23% 23% 0 0;
+  z-index: -1;
+}
+.ff-film-event + .ff-film-event { border-inline-start: 1px solid var(--film-rule); }
+.ff-film-day { color: var(--film-rose); font: 500 clamp(3.15rem, 7vw, 5rem)/.95 'FF Serif', Georgia, serif; }
+.ff-film-event h3, .ff-film-family-entry h3 {
+  font: 400 clamp(2.95rem, 6.5vw, 4.4rem)/1.04 var(--script);
+  color: var(--film-rose);
+  margin: .22rem 0 .1rem;
+}
+.ff-film-event time { display: block; font-weight: 600; margin-top: .25rem; color: var(--film-ink); }
+.ff-film-event-time { margin-top: .1rem; }
+.ff-film-address { margin: auto 0 0; padding-top: .68rem; color: var(--film-ink-soft); line-height: 1.35; }
+.ff-film-address strong { font-weight: 600; }
+.ff-film-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 1.05rem; }
+.ff-film .ff-button {
+  min-height: 44px;
+  background: #fffcf5;
+  border: 1px solid #ad8170;
+  border-radius: 99px;
+  color: var(--film-ink);
+  font-size: .77rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  padding-inline: .85rem;
+  text-transform: none;
+}
+.ff-film .ff-button-primary { background: #794c48; color: #fffaf2; border-color: #794c48; }
+.ff-film .ff-button:hover { background: #f4e0d5; color: var(--film-ink); }
+.ff-film .ff-button-primary:hover { background: #62413a; color: #fffaf2; }
+
+.ff-film-interlude {
+  background: radial-gradient(ellipse at 12% 60%, #f5e1df, transparent 65%), var(--film-ivory);
+  padding: clamp(3.6rem, 8vw, 7.3rem) 1.3rem;
+}
+.ff-film-interlude-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.4rem, 6vw, 5rem);
+  max-width: 60rem;
+  margin-inline: auto;
+}
+.ff-film-interlude-arch {
+  position: relative;
+  width: min(100%, 26rem);
+  aspect-ratio: .84;
+  margin-inline: auto;
+}
+.ff-film-interlude-arch::before {
+  content: "";
+  position: absolute;
+  inset: -.48rem;
+  border: 1px solid var(--film-rule);
+  border-radius: 46% 46% 2% 2% / 30% 30% 2% 2%;
+}
+.ff-film-interlude-arch .ff-film-scene {
+  position: absolute;
+  inset: 0;
+  border-radius: 46% 46% 2% 2% / 30% 30% 2% 2%;
+  box-shadow: 0 1rem 2.4rem #875d5133;
+}
+.ff-film-interlude-arch .ff-film-poster,
+.ff-film-interlude-arch .ff-film-video { object-position: 50% 43%; }
+.ff-film-interlude-copy h2 { font-size: clamp(2.1rem, 4.9vw, 4.4rem); line-height: 1.02; font-style: italic; }
+
+.ff-film .ff-countdown {
+  color: var(--film-ink);
+  background: #f3ded4;
+  border-block: 1px solid #ac865758;
+}
+.ff-film .ff-clock-art { display: none; }
+.ff-film .ff-countdown .ff-label { color: var(--film-ink); }
+.ff-film .ff-count-items > div + div { border-color: #a87c6670; }
+.ff-film .ff-countdown p, .ff-film .ff-count-value { color: var(--film-ink); }
+
+.ff-film-families {
+  padding: clamp(4rem, 8vw, 7.1rem) 1.2rem;
+  background: var(--film-ivory);
+}
+.ff-film-family-folio {
+  display: grid;
+  grid-template-columns: .92fr 1fr;
+  align-items: center;
+  gap: clamp(1rem, 6vw, 5rem);
+  max-width: 61rem;
+  margin-inline: auto;
+}
+.ff-film-family-art {
+  width: min(100%, 25rem);
+  aspect-ratio: .78;
+  margin-inline: auto;
+  background: #f5e6d9 url('/invitations/farhan-fathima/ivory-folio.webp') center 48% / cover no-repeat;
+  border-radius: 50% 50% 0 0 / 35% 35% 0 0;
+  border: 1px solid var(--film-rule);
+  outline: 1px solid #ae875755;
+  outline-offset: .4rem;
+}
+.ff-film-family-copy { padding: 1rem .15rem; }
+.ff-film-family-entry { margin: 1.7rem auto 0; color: var(--film-ink-soft); text-wrap: pretty; }
+.ff-film-family-entry + .ff-film-family-entry { border-block-start: 1px solid var(--film-rule); padding-top: 1.35rem; max-width: 23rem; }
+.ff-film-family-entry h3 { font-size: clamp(2.05rem, 4.6vw, 3.08rem); margin-block: .28rem; text-wrap: balance; }
+
+.ff-film-finale {
+  min-height: clamp(28rem, 69svh, 43rem);
+  display: grid;
+  place-items: center;
+  padding: 4rem 1.15rem 6rem;
+  background: #f0ddd0;
+}
+.ff-film-finale-art {
+  position: absolute;
+  z-index: -1;
+  inset: -6% 0;
+  background: #f2e0d3 url('/invitations/farhan-fathima/ivory-folio.webp') center 49% / cover no-repeat;
+  opacity: .56;
+}
+.ff-film-finale-note {
+  position: relative;
+  width: min(100%, 29rem);
+  padding: 2.15rem clamp(.9rem, 4vw, 2.7rem) 2.2rem;
+  border: 1px solid var(--film-rule);
+  border-radius: 50% 50% 0 0 / 14% 14% 0 0;
+  box-shadow: 0 1rem 2.8rem #6f493324;
+  background: #fffbf3ed;
+}
+.ff-film-finale-note > p:not(.ff-film-signature) { max-width: 22rem; margin: .88rem auto 0; line-height: 1.35; text-wrap: pretty; }
+.ff-film-signature { margin-top: 1rem; font: 400 clamp(2.55rem, 5.2vw, 4rem)/1.07 var(--script); color: var(--film-rose); }
+.ff-film-finale .ff-share { margin-top: 1.3rem; }
+.ff-film-finale .ff-share-actions { justify-content: center; }
+
+@media (max-width: 730px) {
+  .ff-film-hero { min-height: min(100svh, 53rem); padding: 1.4rem 1rem 1.7rem; }
+  .ff-film-hero-layout { grid-template-columns: 1fr; gap: 1.2rem; }
+  .ff-film-portico {
+    order: 1;
+    width: min(86%, 23rem);
+    height: clamp(11.5rem, 37svh, 20rem);
+    aspect-ratio: auto;
+    margin: .5rem auto 0;
+  }
+  .ff-film-portico::before { inset: -.32rem; }
+  .ff-film-portico::after { inset: -.57rem; }
+  .ff-film-portico .ff-film-poster, .ff-film-portico .ff-film-video { object-position: 50% 50%; }
+  .ff-film-heading { order: 2; }
+  .ff-film-heading .ff-arabic { margin-bottom: .45rem; font-size: clamp(1.25rem, 4.8vw, 1.55rem); }
+  .ff-film-heading h1 { font-size: clamp(3.72rem, 12vw, 5.8rem); }
+  .ff-film-heading .ff-film-rule { margin-block: .42rem; }
+  .ff-film-intro { max-width: 17rem; }
+  .ff-film-explore { margin-top: .45rem; }
+  .ff-film-interlude-layout, .ff-film-family-folio { grid-template-columns: 1fr; gap: 1.3rem; }
+  .ff-film-interlude-arch { width: min(88%, 22rem); aspect-ratio: 1; }
+  .ff-film-family-art { width: min(85%, 24rem); aspect-ratio: 1.19; }
+}
+@media (max-width: 530px) {
+  .ff-film-program-grid { grid-template-columns: 1fr; margin-top: .8rem; }
+  .ff-film-event + .ff-film-event { margin-top: .85rem; padding-top: 1.85rem; border-inline-start: 0; border-block-start: 1px solid var(--film-rule); }
+  .ff-film-event::before { display: none; }
+  .ff-film-event h3 { font-size: 3.12rem; }
+  .ff-film-vellum { border-radius: 50% 50% 0 0 / 5% 5% 0 0; }
+}
+@media (max-height: 690px) and (max-width: 730px) {
+  .ff-film-portico { height: clamp(10.25rem, 31svh, 16rem); }
+  .ff-film-hero-layout { gap: .95rem; }
+  .ff-film-heading h1 { font-size: clamp(3.26rem, 11.5vw, 4.5rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   .ff-film-video { display: none; }
 }
 
-
-@media (min-width: 768px) {
-  .ff-film-backdrop {
-    background: url('/invitations/farhan-fathima/dusk-poster.webp') center / auto 100% no-repeat,
-      #252d26 url('/invitations/farhan-fathima/evening-blooms.webp') center / cover no-repeat;
-  }
-  .ff-film-video {
-    width: min(100%, 67svh);
-    margin-inline: auto;
-    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+.ff-film-program::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/invitations/farhan-fathima/ivory-folio.webp') center / cover no-repeat;
+  opacity: .44;
+}
+.ff-film-hero-layout { padding-inline: .2rem; }
+main.ff-film ~ .ff-player button {
+  background: #704540;
+  border-color: #bd9374;
+  color: #fff7ec;
+}
+.ff-film-families {
+  padding-inline: 1rem;
+  background: #fcf4ea;
+}
+.ff-film-family-folio {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 63rem);
+  padding: clamp(1.6rem, 5vw, 4rem);
+}
+.ff-film-family-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  aspect-ratio: auto;
+  background-position: center;
+  border-radius: 0;
+  outline: 0;
+  border: 1px solid #ae875750;
+}
+.ff-film-family-copy {
+  padding: clamp(1.2rem, 3vw, 2.15rem) .32rem;
+  background: #fffcf2db;
+}
+.ff-film-family-entries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 1rem auto 0;
+  max-width: 48rem;
+}
+.ff-film-family-entry {
+  margin: 0;
+  padding: 1.25rem .7rem .45rem;
+}
+.ff-film-family-entry + .ff-film-family-entry {
+  max-width: none;
+  border-block-start: 0;
+  border-inline-start: 1px solid var(--film-rule);
+  padding-top: 1.25rem;
+}
+@media (max-width: 730px) {
+  .ff-film-family-entries { grid-template-columns: 1fr; }
+  .ff-film-family-entry + .ff-film-family-entry {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--film-rule);
+    margin-top: .7rem;
   }
 }

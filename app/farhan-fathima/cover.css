@@ -98,7 +98,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ff-gate-button:not([aria-disabled="true"]) .ff-gate-prompt { animation: ff-tap-glow 3s ease-in-out 3; }
+  .ff-gate-button:not(:disabled):not([aria-disabled="true"]) .ff-gate-prompt { animation: ff-tap-glow 3s ease-in-out 3; }
 }
 @keyframes ff-tap-glow { 50% { opacity: .7; transform: translateY(3px); } }
 
@@ -108,3 +108,8 @@
 @keyframes ff-gate-failsafe {
   to { visibility: hidden; }
 }
+
+.ff-gate[data-ff-opening="true"] .ff-gate-door,
+.ff-gate[data-ff-opening="true"] .ff-gate-curtain { will-change: transform; }
+
+.ff-gate-button:disabled { cursor: progress; }
