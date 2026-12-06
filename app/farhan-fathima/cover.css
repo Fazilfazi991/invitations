@@ -120,7 +120,7 @@
   width: 100%;
   aspect-ratio: 1.58;
   perspective: 1500px;
-  filter: drop-shadow(0 22px 27px #59412232) drop-shadow(0 4px 5px #59412233);
+  filter: drop-shadow(0 22px 27px #2c302c3b) drop-shadow(0 4px 5px #2c302c42);
 }
 
 .stationery-envelope > span {
@@ -132,8 +132,8 @@
   z-index: 0;
   inset: 0;
   border-radius: 3px;
-  background: #bcaa87;
-  box-shadow: inset 0 2px 4px #fff3d799;
+  background: #313527;
+  box-shadow: inset 0 2px 4px #b5b58e65;
 }
 
 .stationery-envelope-front {
@@ -162,24 +162,24 @@
 
 .stationery-fold-left {
   clip-path: polygon(0 0, 55% 58%, 0 100%);
-  background: linear-gradient(115deg, #e4d4b7, #d1b892);
+  background: linear-gradient(115deg, #4f5440, #323728);
 }
 
 .stationery-fold-right {
   clip-path: polygon(100% 0, 45% 58%, 100% 100%);
-  background: linear-gradient(265deg, #e5d3b4, #cbb18a);
+  background: linear-gradient(265deg, #484d3b, #292f23);
 }
 
 .stationery-fold-bottom {
   clip-path: polygon(0 100%, 47% 38%, 53% 38%, 100% 100%);
-  background: linear-gradient(168deg, #bca180 0%, #f4e5cb 53%, #e3d0af 100%);
+  background: linear-gradient(168deg, #373d2c 0%, #535945 53%, #454b39 100%);
 }
 
 .stationery-fold-bottom::before {
   position: absolute;
   inset: 0;
   clip-path: polygon(0 100%, 47% 38%, 53% 38%, 100% 100%, 53% 39%, 47% 39%);
-  background: #fff6dc99;
+  background: #b4b4965c;
   content: "";
 }
 
@@ -187,7 +187,7 @@
   inset: 0 0 auto;
   height: 63%;
   transform-origin: center top;
-  filter: drop-shadow(0 3px 3px #694c2d5e);
+  filter: drop-shadow(0 3px 3px #1e211b80);
 }
 
 .stationery-flap > span,
@@ -198,14 +198,14 @@
 }
 
 .stationery-flap > span {
-  background: linear-gradient(155deg, #f2e5ca, #e8d8b9 53%, #d3ba94);
-  border-top: 1px solid #fff1d8;
+  background: linear-gradient(155deg, #626750, #4b503c 53%, #373c2c);
+  border-top: 1px solid #878971;
 }
 
 .stationery-flap > span::before {
   content: "";
   inset: 1px 1px 2px;
-  background: linear-gradient(156deg, #f1e2c7, #dec9a6 66%, #ceb38c);
+  background: linear-gradient(156deg, #626650, #4e543f 66%, #373c2c);
   opacity: .6;
 }
 
@@ -216,7 +216,7 @@
   overflow: hidden;
   border: 1px solid #cbbb9e;
   border-radius: 2px;
-  background: #faf5e8;
+  background: #faf5e8 url('/invitations/farhan-fathima/ivory-relief.webp') center 11% / 100% auto no-repeat;
   box-shadow: 0 6px 19px #412c2439;
 }
 
@@ -360,13 +360,13 @@
 }
 
 .stationery-envelope-sprig {
-  --sprig: #8e7352;
+  --sprig: #b4b28a;
   right: 8%;
   bottom: 7%;
   rotate: 66deg;
   scale: .38;
   opacity: .42;
-  filter: drop-shadow(1px 1px 0 #fff3d9);
+  filter: drop-shadow(1px 1px 0 #20251b);
 }
 
 @media (max-width: 600px) {

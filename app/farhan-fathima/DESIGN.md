@@ -2,7 +2,7 @@
 
 This route uses the existing App Router and intentionally inherits no organizer chrome. Route-specific content, motion, styling, and metadata live here. Static media and calendar files live in public/invitations/farhan-fathima. Add another invitation as a sibling route with its own asset directory.
 
-The invitation attachment sets the material palette: ivory cotton paper, champagne foil and olive ink. The arch and embossed botanicals frame the names and Arabic Bismillah. Great Vibes supplies the lettered names, Bodoni Moda the printed copy, and Amiri the Arabic. The self-hosted font subsets retain their SIL Open Font License files with the assets.
+The invitation attachment sets the material palette: ivory cotton paper, champagne foil and dark olive cardstock. The opening envelope has shaded olive folds around the copper F & F wax seal. An original ivory floral relief appears on the emerging card and continues into the invitation hero. The arch and embossed botanicals frame the names and Arabic Bismillah. Great Vibes supplies the lettered names, Bodoni Moda the printed copy, and Amiri the Arabic. The self-hosted font subsets retain their SIL Open Font License files with the assets.
 
 The envelope motion is original and uses a single Framer Motion sequence. Reduced-motion visitors can open immediately. The invitation content and links are rendered on the server and remain readable without JavaScript. Instrumental audio starts only when the music button is pressed.
 

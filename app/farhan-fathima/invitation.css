@@ -9,7 +9,15 @@
 .ff-wrap{width:min(calc(100% - 2.5rem),68rem);margin-inline:auto;position:relative}
 .ff-hero{position:relative;display:grid;align-items:center;justify-items:center;min-height:100svh;padding:5rem 1.5rem 6.5rem;isolation:isolate}
 .ff-hero-art{position:absolute;inset:0;z-index:-2;background:#f7efe0 url('/invitations/farhan-fathima/botanical.webp') center/cover no-repeat}
-.ff-hero-art::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#fcf7ebd9 2%,#fcf7ebad 32%,transparent 70%)}
+.ff-hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: min(100%, 46rem);
+  margin-inline: auto;
+  background: url('/invitations/farhan-fathima/ivory-relief.webp') center / 100% 100% no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 11%, black 89%, transparent);
+}
 .ff-arch{position:absolute;z-index:-1;inset:clamp(1.35rem,4vw,3rem) 0;width:min(calc(100% - 2.6rem),36rem);margin:auto;border:1px solid #a08355a8;border-radius:50% 50% 0 0 / 28% 28% 0 0;pointer-events:none}
 .ff-arch::after{content:"";position:absolute;inset:6px;border:1px solid #b49a6b51;border-radius:inherit}
 .ff-hero-content{width:min(100%,40rem);position:relative}
@@ -72,7 +80,7 @@
 @keyframes ff-petal{0%,100%{opacity:0;transform:translate(0,-16px) rotate(-45deg)}25%,66%{opacity:.64}96%{transform:translate(45px,100px) rotate(78deg);opacity:0}}
 @media(min-width:768px){.ff-family-grid > div + div{border-top:0;border-inline-start:1px solid var(--rule)}}
 @media(min-width:800px) and (prefers-reduced-motion:no-preference){.ff-hero-art{background-attachment:fixed}}
-@media(max-width:530px){.ff-hero{padding-inline:2rem}.ff-hero-art{background-size:auto 100%}.ff-hero-art::after{background:#fcf7eb54}.ff-names{flex-direction:column;align-items:center;gap:.03em}.ff-amp{font-size:.44em}.ff-welcome{max-width:15rem}}
+@media(max-width:530px){.ff-hero{padding-inline:2rem}.ff-hero-art{background-size:auto 100%}.ff-hero-art::after{mask-image:none}.ff-names{flex-direction:column;align-items:center;gap:.03em}.ff-amp{font-size:.44em}.ff-welcome{max-width:15rem}}
 @media(max-height:680px) and (max-width:530px){.ff-hero{padding-block:3.5rem 5rem}.ff-hero .ff-label{margin-bottom:.95rem}.ff-arabic{margin-bottom:.7rem}.ff-names{font-size:clamp(3.1rem,13vw,4.1rem)}}
 @media(prefers-reduced-motion:reduce){.ff-site *, .ff-site *::before,.ff-site *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
