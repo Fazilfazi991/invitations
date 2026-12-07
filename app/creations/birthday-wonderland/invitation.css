@@ -1,0 +1,59 @@
+.wland{--blue:#203d9d;--red:#af2e2c;--sugar:#ffefd0;--ink:#20285f;--mint:#c8ecd4;background:var(--sugar);color:var(--ink);font-family:system-ui,sans-serif;overflow:clip}
+.wland :focus-visible{outline:3px solid #1d32ad;outline-offset:5px}
+.wland-big-top{text-align:center;position:relative;display:grid;min-height:87svh;background:#ffd779}
+.wland-art{min-height:18rem;height:min(60vh,44rem);background:#f17251;overflow:hidden}
+.wland-art img{width:100%;height:100%;object-fit:cover;object-position:center 53%;display:block;transform:scale(1.035);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.wland-big-top[data-open="true"] img{transform:none}
+.wland-lettering{margin-top:-2.6rem;position:relative;padding:1.25rem 1.3rem 2.3rem;background:#ffd779;border-top:8px dashed #a73537}
+.wland h1,.wland h2{font-family:Georgia,serif;font-weight:900;line-height:.86;letter-spacing:-.075em;margin:0}
+.wland h1{font-size:clamp(2.95rem,11vw,8.5rem);color:#2b3d91}
+.wland h1 em{color:#a82c33;font-style:italic}
+.wland h2{font-size:clamp(2.6rem,8.5vw,7rem)}
+.wland-lettering p{margin:.65rem 0 .2rem;font-size:clamp(1.05rem,3vw,1.5rem);font-weight:700}
+.wland-lettering button,.wland-lettering a,.wland-action,.wland-reset{min-height:46px;padding:.58rem 1rem;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;color:white;background:var(--blue);font-size:.93rem;font-weight:750;border-radius:.4rem}
+.wland-lettering [hidden]{display:none}
+.wland-box{position:relative;width:7.2rem;height:6.2rem;margin:.4rem auto 1rem;isolation:isolate}
+.wland-lid,.wland-base{position:absolute;background:repeating-linear-gradient(105deg,#fc9186 0 8px,#ed604b 8px 16px);border:2px solid #a73537}
+.wland-lid{inset:26% 0 50%;z-index:1;border-radius:6px 6px 2px 2px;transition:transform .65s cubic-bezier(.18,.7,.24,1.2)}
+.wland-lid svg{position:absolute;left:calc(50% - 15px);bottom:65%;width:30px;height:30px;color:#a62932;fill:#fcbaaa;stroke-width:2.5}
+.wland-base{inset:42% 5% 0;border-radius:3px 3px 11px 11px}
+.wland-base:after,.wland-lid:after{content:"";position:absolute;inset:0 auto 0 42%;width:17%;background:#2148a1}
+.wland-big-top[data-open="true"] .wland-lid{transform:translate(36%,-100%) rotate(22deg)}
+.wland-confetti{position:absolute;inset:40% 50% 0;pointer-events:none}
+.wland-confetti i{--turn:36deg;--out:-5rem;position:absolute;width:.6rem;height:1rem;background:#d92d60;opacity:0}
+.wland-confetti i:nth-child(2){--out:-3rem;--turn:88deg;background:#254bab}.wland-confetti i:nth-child(3){--out:-1rem;--turn:-50deg}.wland-confetti i:nth-child(4){--out:2.1rem;--turn:89deg;background:#1b8458}.wland-confetti i:nth-child(5){--out:3.6rem;--turn:-130deg;background:#214bb0}.wland-confetti i:nth-child(6){--out:5rem;--turn:25deg;background:#e75539}
+.wland-big-top[data-open="true"] .wland-confetti i{animation:wland-burst 1.05s ease-out both}
+.wland-field{padding:clamp(4.5rem,8vw,7rem) 1rem;text-align:center;background-color:var(--mint);background-image:radial-gradient(#76ba98 1px,transparent 1px);background-size:16px 16px}
+.wland-field>p,.wland-cake-scene p,.wland-ticket p{font-size:clamp(1.04rem,2.3vw,1.4rem);margin:.85rem auto;line-height:1.5}
+.wland-balloons{display:flex;justify-content:center;gap:.34rem;margin:1rem auto;max-width:41rem}
+.wland-balloon{position:relative;display:grid;place-items:center;width:clamp(48px,17vw,8rem);height:clamp(94px,19vw,13rem);border-radius:50%}
+.wland-balloon svg{width:92%;height:100%;fill:var(--sugar);stroke:#253478;transition:transform .28s cubic-bezier(.2,.65,.2,1.5);animation:wland-float 2.9s ease-in-out infinite}
+.wland-balloon[data-color="Red"] svg{fill:#f1665a}
+.wland-balloon[data-color="Blue"] svg{fill:#7cb4f7;animation-delay:.2s}
+.wland-balloon[data-color="Pink"] svg{fill:#f68ec0;animation-delay:.4s}
+.wland-balloon[data-color="Green"] svg{fill:#73c795;animation-delay:.6s}
+.wland-balloon:active svg{transform:scale(.86)}
+.wland-balloon[data-popped="true"] svg{animation:wland-pop .28s both}
+.wland-balloon[data-popped="true"]:after{content:"";position:absolute;height:2.6rem;width:2.6rem;background:currentColor;clip-path:polygon(50% 0,60% 35%,90% 13%,75% 44%,100% 55%,65% 64%,80% 92%,52% 76%,31% 100%,28% 69%,0 62%,23% 42%,10% 15%,40% 32%);animation:wland-pop .42s reverse both}
+.wland-reset:disabled{opacity:.65;cursor:default}
+.wland-cake-scene{display:grid;justify-items:center;align-items:center;gap:2rem;text-align:center;background:#ffcae4;padding:4rem 1rem}
+.wland-cake{display:grid;justify-items:center;width:min(80vw,17rem);filter:drop-shadow(0 9px 2px #95496e29)}
+.wland-candles{display:flex;gap:clamp(.4rem,2vw,.75rem);align-items:end;height:4.5rem}
+.wland-candles i{width:.7rem;height:2.6rem;position:relative;border-radius:.2rem;background:repeating-linear-gradient(-45deg,#3183aa 0 4px,#f7fafc 4px 7px);transform-origin:bottom}
+.wland-candles i:nth-child(even){rotate:8deg;height:2.9rem}
+.wland-candles i:before{content:"";position:absolute;left:calc(50% - .37rem);bottom:105%;width:.75rem;height:1rem;background:#e16622;border-radius:90% 10% 75% 60%;rotate:-44deg;box-shadow:0 0 11px #fff488;animation:wland-flicker .7s ease-in-out infinite alternate}
+.wland-cake[data-lit="false"] .wland-candles i:before{opacity:0;animation:none}
+.wland-frosting{width:91%;height:2.4rem;border-radius:17px 17px 8px 13px;background:radial-gradient(circle,#e7497b 0 2px,transparent 2.5px) center/18px 16px,#fff3d3}
+.wland-sponge{width:89%;height:3.5rem;border-radius:0 0 12px 12px;background:linear-gradient(#bc3c70 0 7%,#eac292 7% 29%,#fff5d8 29% 42%,#eac292 42% 73%,#fff5d8 73% 85%,#dfaa7c 85%)}
+.wland-cake-stand{width:100%;height:1.35rem;border-radius:50% 50% 15% 15%;background:#4b78c1}
+.wland-wish{min-height:1.6em}
+.wland-ticket{text-align:center;padding:4.5rem 1rem;background:#fff1d3;border-block:10px dashed #bb442e}
+.wland-ticket small{display:block;margin-top:1.6rem}
+@media(min-width:780px){.wland-big-top{grid-template-columns:1fr 1fr;min-height:82vh}.wland-art{height:100%}.wland-lettering{align-content:center;margin:0;border-top:0;border-left:8px dashed #a73537;padding-inline:1.5rem}.wland h1{font-size:clamp(3.3rem,7vw,8rem)}.wland-cake-scene{grid-template-columns:1fr 1fr;padding-inline:10vw}}
+@supports(animation-timeline:view()){.wland-cake{animation:wland-rise linear both;animation-timeline:view();animation-range:entry -10% cover 37%}}
+@media(prefers-reduced-motion:reduce){.wland *,.wland *::before,.wland *::after{animation:none!important;transition:none!important}.wland-balloon[data-popped="true"] svg{opacity:.25;filter:grayscale(1)}}
+@keyframes wland-burst{0%{opacity:0}20%{opacity:1}60%{opacity:.9}100%{opacity:0;transform:translate(var(--out),-8rem) rotate(var(--turn))}}
+@keyframes wland-float{50%{translate:0 -7px}}
+@keyframes wland-pop{to{opacity:0;scale:1.25}}
+@keyframes wland-flicker{to{scale:.78 1.1}}
+@keyframes wland-rise{from{transform:translateY(2rem) rotate(-9deg)}to{transform:none}}

@@ -1,0 +1,58 @@
+@font-face{font-family:PinkBodoni;src:url("/invitations/farhan-fathima/bodoni.woff2") format("woff2");font-display:swap}
+@font-face{font-family:PinkScript;src:url("/invitations/farhan-fathima/pinyon.woff2") format("woff2");font-display:swap}
+.pink-dream{--rose:#821d49;--powder:#ffe5ef;--ink:#47152e;background:var(--powder);color:var(--ink);font-family:PinkBodoni,Georgia,serif}
+.pink-dream :focus-visible{outline:3px solid #9c2658;outline-offset:5px}
+.pink-house{position:relative;isolation:isolate;min-height:92svh;display:grid;place-items:center;text-align:center;overflow:hidden;background:#bd6a92}
+.pink-atmosphere,.pink-shutters,.pink-sparkles{position:absolute;inset:0;pointer-events:none}
+.pink-atmosphere{inset:-7% 0;z-index:-3}
+.pink-atmosphere img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 53%}
+.pink-shutters{z-index:-1;display:flex;perspective:1100px}
+.pink-shutters i{width:50%;height:100%;border:2px solid #a4406d;box-shadow:inset 0 0 0 10px #fbd0df,inset 0 0 0 12px #c75e8c,inset 0 0 0 19px #f8c9db;background:repeating-linear-gradient(90deg,#fdd5e4 0,#ffdeea 60px,#f5afcb 100px);transform-origin:left;transition:transform 1.35s cubic-bezier(.2,.72,.24,1),opacity .75s .4s}
+.pink-shutters i+i{transform-origin:right}
+.pink-house[data-open="true"] .pink-shutters i{transform:rotateY(-88deg);opacity:0}
+.pink-house[data-open="true"] .pink-shutters i+i{transform:rotateY(88deg)}
+.pink-house-copy{position:relative;padding:1.55rem 1.4rem 2.05rem;width:min(88%,34rem);border:1px solid #c87699;background:#fff0f6;box-shadow:0 18px 58px #5c103f45}
+.pink-house-copy .pink-bow{width:9rem;margin:-4.2rem auto .25rem}
+.pink-bow{display:block;width:6rem;margin-inline:auto;fill:#c04780;filter:drop-shadow(0 4px 2px #841b4c30)}
+.pink-house h1{font-size:clamp(3.1rem,12vw,8rem);letter-spacing:-.07em;line-height:.87;margin:0}
+.pink-house h1 em{display:block;color:#96264e;font-family:PinkScript,Georgia,serif;font-weight:400;letter-spacing:-.03em;margin-top:.12em}
+.pink-house-copy p{color:var(--rose);margin:.55rem 0 1.4rem;font-size:clamp(1.1rem,3vw,1.6rem)}
+.pink-house button,.pink-house a,.pink-gift button{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:.6rem 1.15rem;background:var(--rose);color:white;font:600 .9rem/1.3 system-ui,sans-serif}
+.pink-house [hidden]{display:none}
+.pink-house[data-open="true"] .pink-house-copy{animation:pink-glide .9s ease both}
+.pink-sparkles{z-index:-2;color:#fff5cd}
+.pink-sparkles svg{position:absolute;width:2.2rem;height:2.2rem;left:12%;top:20%;animation:pink-spark 3.2s ease-in-out infinite}
+.pink-sparkles svg:nth-child(2){left:80%;top:28%;animation-delay:1s}
+.pink-sparkles svg:nth-child(3){left:24%;top:76%;animation-delay:1.8s}
+.pink-reveal{display:grid;align-items:center;gap:2rem;padding:clamp(3rem,9vw,8rem) clamp(1.2rem,9vw,9rem);position:relative;overflow:hidden}
+.pink-pennant{position:absolute;inset:0 0 auto;height:1.2rem;background:repeating-linear-gradient(115deg,#a63163 0 8px,#e495b8 8px 16px,#f4b3d0 16px 24px);transform-origin:left}
+.pink-reveal h2,.pink-party h2{font:400 clamp(2.55rem,7vw,5.75rem)/.98 PinkBodoni,Georgia,serif;letter-spacing:-.057em;margin:0 0 1rem}
+.pink-reveal-copy p,.pink-party p{font-size:clamp(1.12rem,2.2vw,1.5rem);line-height:1.5;max-width:34ch}
+.pink-gift{display:grid;justify-items:center;align-content:end;min-height:21rem;position:relative}
+.pink-gift-box,.pink-cake{grid-area:1/1;width:min(15rem,80vw);height:13rem;display:grid;align-items:end;justify-items:center;margin-bottom:1rem}
+.pink-gift-box{z-index:1;position:relative;transition:opacity .45s,transform .6s}
+.pink-gift-box:before,.pink-gift-box>span{content:"";position:absolute;background:linear-gradient(90deg,#b7286e 0 42%,#ffb9d6 42% 57%,#b7286e 57%);inset:auto 4% 0;height:62%;box-shadow:0 8px 14px #7a1d523f;border:1px solid #9d215b}
+.pink-gift-box>span{inset:auto 0 58%;height:19%;transform-origin:right bottom}
+.pink-gift-box .pink-bow{position:absolute;top:0;width:57%;transition:transform .5s}
+.pink-cake{grid-template-rows: 2rem repeat(3,1fr);opacity:0;transform:translateY(22%);transition:transform .55s,opacity .45s}
+.pink-cake span{height:70%;background:linear-gradient(#ffe3ec 0 27%,#f7a1c4 27% 87%,#d65691 87%);border:1px solid #b95885;width:62%;border-radius:48% 48% 14% 14% / 20% 20% 14% 14%}
+.pink-cake span:nth-child(1){grid-row:2;width:39%}.pink-cake span:nth-child(2){grid-row:3;width:50%}.pink-cake span:nth-child(3){grid-row:4}
+.pink-cake i{grid-row:1;width:.8rem;height:1.1rem;border-radius:90% 10% 70% 60%;background:#ac3b48}
+.pink-gift[data-unwrapped="true"] .pink-cake{opacity:1;transform:none}.pink-gift[data-unwrapped="true"] .pink-gift-box{opacity:0;transform:translateY(35%) rotate(-12deg)}
+.pink-gift p{min-height:2.3rem;margin:.55rem 0 0;font-size:1rem}
+.pink-party{padding:clamp(3rem,8vw,7rem) 1rem;text-align:center;background:#f6c4d7}
+.pink-party p{margin:.4rem auto}.pink-party .pink-fine{font:400 .85rem/1.5 system-ui,sans-serif;margin-top:2rem}
+@media(min-width:760px){.pink-reveal{grid-template-columns:1fr 1fr}.pink-house-copy{padding:2.5rem 2rem 3rem}}
+@media(prefers-reduced-motion:reduce){.pink-dream *,.pink-dream *::before,.pink-dream *::after{animation:none!important;transition:none!important}}
+@keyframes pink-glide{from{transform:translateY(14px) scale(.97)}to{transform:none}}
+@keyframes pink-spark{0%,100%{opacity:.35;transform:translateY(6px) scale(.85)}50%{opacity:.95;transform:translateY(-7px) scale(1)}}
+
+.pink-shutters i{position:relative;background:linear-gradient(90deg,#e9a9c5,#f8c7db 18%,#e59dbc 55%,#d68bac)}
+.pink-shutters i:before{content:"";position:absolute;inset:8% 16%;border:5px double #be6893;border-radius:52% 52% 16% 16% / 12% 12% 5% 5%;box-shadow:inset 0 0 0 4px #f8c7db,inset 0 0 40px #ba507834,0 8px 16px #6c24462e}
+.pink-shutters i:after{content:"";position:absolute;inset:12% 24% auto;height:28%;border:1px solid #cf7da4;border-radius:48% 48% 12% 12% / 22% 22% 8% 8%;box-shadow:inset 0 10px 26px #fbe0eb}
+.pink-gift-box,.pink-cake{pointer-events:none}
+.pink-house[data-open="true"] .pink-house-copy .pink-bow path:first-child{transform-origin:50% 55%;animation:pink-ribbon .95s ease both}
+@keyframes pink-ribbon{0%,100%{transform:none}30%{transform:rotate(-14deg) scaleX(1.1)}60%{transform:rotate(6deg) scaleX(.97)}}
+
+.pink-house[data-open="true"] .pink-sparkles:before{content:"";position:absolute;right:1%;top:13%;width:clamp(5rem,19vw,14rem);height:44%;background:url("/studio/collection/the-pink-dream/balloons.webp") center/contain no-repeat;animation:pink-balloon-drift 6s ease-in-out infinite alternate;transform-origin:50% 95%}
+@keyframes pink-balloon-drift{from{transform:translate(-.35rem,0) rotate(-5deg)}to{transform:translate(.25rem,-.95rem) rotate(4deg)}}
