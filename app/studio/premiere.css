@@ -157,6 +157,28 @@ html:has(.studio) { background: #fdf8f4; }
   border-top-left-radius: 26% 31%;
   border-bottom-right-radius: 19% 23%;
 }
+.studio-whatsapp-float {
+  position: fixed;
+  z-index: 9;
+  right: max(1rem, calc(env(safe-area-inset-right) + .6rem));
+  bottom: max(1rem, calc(env(safe-area-inset-bottom) + .6rem));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-width: 52px;
+  min-height: 52px;
+  padding: .45rem .9rem;
+  border: 1px solid #ffffff4a;
+  border-radius: 999px;
+  background: #195a43;
+  color: #fff;
+  box-shadow: 0 .45rem 1rem #28213736;
+  font-size: .83rem;
+  font-weight: 650;
+}
+.studio-whatsapp-float:hover { background: #104a35; }
+.studio-footer { padding-bottom: max(4.65rem, calc(env(safe-area-inset-bottom) + 4.1rem)); }
 @media (max-width:760px) {
   .studio-hero { padding-bottom: 1.65rem; }
   .studio-hero-copy { padding-top: 1.6rem; }
@@ -169,4 +191,6 @@ html:has(.studio) { background: #fdf8f4; }
   .studio-hero-envelope { left: 6%; bottom: 18%; }
   .studio-closing-inner { grid-template-columns: 1fr; }
   .studio-closing-art { aspect-ratio: 1.35; }
+  .studio-whatsapp-float { padding: 0; }
+  .studio-whatsapp-float span { display: none; }
 }

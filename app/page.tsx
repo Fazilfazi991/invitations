@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, MessageCircle } from "lucide-react";
 import { Enquiry, FAQs } from "./studio/enquiry";
 import { Occasions, Portfolio } from "./studio/portfolio";
 import { InvitationPhone, StudioExperience, StudioMotion, StudioNav } from "./studio/experience";
 import { StudioFilm } from "./studio/film";
 import { isStudioDeliveryConfigured } from "./studio/studio-delivery";
+import { studioContact } from "./studio/studio-contact";
 import "./studio/studio.css";
 import "./studio/premiere.css";
 
 const title = "Occazn | Custom Digital Invitation Studio";
 const description = "Occazn designs personalized, interactive digital invitations for weddings and special celebrations. Explore our creations and enquire about a custom invitation.";
 const origin = "https://occazn.com";
+const whatsappMessage = "Hello Occazn! I’d like to enquire about a custom invitation.";
 
 export const metadata: Metadata = {
   title,
@@ -106,10 +108,18 @@ export default function HomePage() {
       <footer className="studio-footer">
         <div className="studio-container">
           <a href="#home" aria-label="Occazn home"><Image src="/brand/occazn-logo-clean.webp" width={117} height={39} alt="Occazn" /></a>
-          <a href="mailto:hello@occazn.com">hello@occazn.com</a>
+          <a href={"mailto:" + studioContact.email}>{studioContact.email}</a>
           <div><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
         </div>
       </footer>
+      {studioContact.whatsapp && (
+        <a className="studio-whatsapp-float" aria-label="Message Occazn on WhatsApp"
+          href={`https://wa.me/${studioContact.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`}
+          target="_blank" rel="noopener noreferrer">
+          <MessageCircle size={22} aria-hidden="true" />
+          <span>WhatsApp</span>
+        </a>
+      )}
       <StudioMotion />
     </div>
   );

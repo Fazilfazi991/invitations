@@ -6,6 +6,6 @@ The homepage uses warm ivory paper, plum ink, lavender, champagne and blush surf
 
 Use native disclosures for opening and navigation controls. GSAP enhances art and section transitions, while the full page remains readable with JavaScript or motion disabled.
 
-Enquiries prepare an email to the published studio address. Direct delivery is available when the server has a Resend key and a verified sender. The WhatsApp option is available when a verified international number is configured in `NEXT_PUBLIC_OCCAZN_STUDIO_WHATSAPP`.
+Enquiries use the studio contact address. Direct delivery is available when the server has a Resend key and a verified sender. The floating WhatsApp link and enquiry form share the studio number, with an optional international override in `NEXT_PUBLIC_OCCAZN_STUDIO_WHATSAPP`.
 
 The two studio films, their exact prompts and their still fallbacks are documented in [FLOW.md](FLOW.md).
