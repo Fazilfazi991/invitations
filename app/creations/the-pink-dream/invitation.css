@@ -34,10 +34,10 @@
 .pink-gift-box:before,.pink-gift-box>span{content:"";position:absolute;background:linear-gradient(90deg,#b7286e 0 42%,#ffb9d6 42% 57%,#b7286e 57%);inset:auto 4% 0;height:62%;box-shadow:0 8px 14px #7a1d523f;border:1px solid #9d215b}
 .pink-gift-box>span{inset:auto 0 58%;height:19%;transform-origin:right bottom}
 .pink-gift-box .pink-bow{position:absolute;top:0;width:57%;transition:transform .5s}
-.pink-cake{grid-template-rows: 2rem repeat(3,1fr);opacity:0;transform:translateY(22%);transition:transform .55s,opacity .45s}
-.pink-cake span{height:70%;background:linear-gradient(#ffe3ec 0 27%,#f7a1c4 27% 87%,#d65691 87%);border:1px solid #b95885;width:62%;border-radius:48% 48% 14% 14% / 20% 20% 14% 14%}
+.pink-cake{grid-template-rows:1.4rem repeat(3,2.35rem);align-content:end;opacity:0;transform:translateY(22%);transition:transform .55s,opacity .45s}
+.pink-cake span{height:100%;background:linear-gradient(#ffe3ec 0 27%,#f7a1c4 27% 87%,#d65691 87%);border:1px solid #b95885;width:62%;border-radius:48% 48% 14% 14% / 20% 20% 14% 14%}
 .pink-cake span:nth-child(1){grid-row:2;width:39%}.pink-cake span:nth-child(2){grid-row:3;width:50%}.pink-cake span:nth-child(3){grid-row:4}
-.pink-cake i{grid-row:1;width:.8rem;height:1.1rem;border-radius:90% 10% 70% 60%;background:#ac3b48}
+.pink-cake i{position:relative;grid-row:1;width:.89rem;height:1.05rem;border-radius:48% 45% 68% 68%;background:radial-gradient(#ffd4d9 1px,transparent 1.5px) center/5px 5px,#ac3b48}.pink-cake i:before{content:"";position:absolute;inset:-.25rem 10% auto;height:.38rem;background:#4a6339;clip-path:polygon(50% 0,65% 32%,100% 30%,74% 70%,54% 100%,32% 76%,0 30%,34% 32%)}
 .pink-gift[data-unwrapped="true"] .pink-cake{opacity:1;transform:none}.pink-gift[data-unwrapped="true"] .pink-gift-box{opacity:0;transform:translateY(35%) rotate(-12deg)}
 .pink-gift p{min-height:2.3rem;margin:.55rem 0 0;font-size:1rem}
 .pink-party{padding:clamp(3rem,8vw,7rem) 1rem;text-align:center;background:#f6c4d7}
