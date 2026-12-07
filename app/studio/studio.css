@@ -88,26 +88,11 @@ body:has(.studio) { overflow: visible; }
 .studio-hero h1 em { display: block; margin-top: .08em; color: var(--studio-plum); font-weight: 500; }
 .studio-hero-description { max-width: 41ch; color: var(--studio-muted); font-size: clamp(.94rem, 1.2vw, 1.065rem); }
 .studio-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.3rem; margin-top: 1.7rem; }
-.studio-hero-feature {
-  align-self: center;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--studio-line);
-  border-radius: .95rem;
-  background: var(--studio-paper);
-  box-shadow: 0 .9rem 2.5rem -.9rem #59324a35;
+.studio-hero-visual {
+  position: relative; isolation: isolate; display: grid; place-items: center;
+  min-height: clamp(29rem, 46vw, 39rem);
+  background: #d3ab9a; overflow: hidden; border-top-left-radius: 24% 28%;
 }
-.studio-hero-feature > img { display: block; width: 100%; height: auto; }
-.studio-hero-feature-copy {
-  padding: clamp(.9rem, 2.5vw, 1.5rem) clamp(1rem, 3.2vw, 1.8rem) .75rem;
-  border-top: 1px solid var(--studio-line);
-}
-.studio-hero-feature-copy h2 {
-  margin: .28rem 0 .2rem;
-  font: 500 clamp(2.25rem, 5vw, 3.7rem)/1 var(--studio-serif);
-  letter-spacing: -.035em;
-}
-.studio-hero-feature-copy .studio-text-link { color: var(--studio-plum); }
 .studio-hero-rule { position: absolute; inset: .9rem; border: 1px solid #fff4dc94; pointer-events: none; border-top-left-radius: 23% 27%; }
 .studio-experience { background: #342339; color: #fff8ee; padding: clamp(3.2rem, 8vw, 7rem) 0; }
 .studio-experience .studio-heading em { color: #e5c9df; }
@@ -183,7 +168,7 @@ body:has(.studio) { overflow: visible; }
 }
 @media (max-width: 760px) {
   .studio { --studio-shell: calc(100% - 2.25rem); }
-  .studio [id] { scroll-margin-top: 4.5rem; }
+  .studio [id] { scroll-margin-top: max(4.85rem, calc(4.05rem + env(safe-area-inset-top) + .8rem)); }
   .studio-nav-inner { min-height: 4.05rem; }
   .studio-nav-actions { gap: .7rem; }
   .studio-nav-cta { min-height: 42px; padding: .45rem .66rem; font-size: .74rem; }
@@ -194,6 +179,7 @@ body:has(.studio) { overflow: visible; }
   .studio-hero h1 { margin: .8rem 0 .9rem; font-size: clamp(3.05rem, 11.5vw, 5.2rem); }
   .studio-hero-description { line-height: 1.55; }
   .studio-actions { margin-top: 1.2rem; gap: .45rem 1rem; }
+  .studio-hero-visual { min-height: clamp(21.25rem, 93vw, 32rem); border-top-left-radius: 24% 31%; }
   .studio-hero-rule { inset: .65rem; }
   .studio-experience-grid,.studio-process-inner,.studio-why-inner { grid-template-columns: 1fr; }
   .studio-why-image { min-height: 0; aspect-ratio: 4/3; }

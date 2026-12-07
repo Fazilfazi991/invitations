@@ -3,7 +3,6 @@
 import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, MailOpen } from "lucide-react";
 import Image from "next/image";
-import { featuredInvitation } from "./featured-invitation";
 
 const navigation = [["Home", "#home"], ["Our Creations", "#creations"], ["Occasions", "#occasions"], ["How It Works", "#how-it-works"], ["FAQs", "#faqs"]];
 
@@ -36,10 +35,10 @@ export function StudioNav() {
 }
 
 const experienceCopy = [
-  ["The opening", "A stage for the first moment", "Open an envelope, lift a ribbon, or step into a cinematic scene. Artwork, animation and your choice of music can set the mood.", "View Farhan & Fathima’s invitation", featuredInvitation.href],
+  ["The opening", "A stage for the first moment", "Open an envelope, lift a ribbon, or step into a cinematic scene. Artwork, animation and your choice of music can set the mood.", "Explore Our Creations", "#creations"],
   ["The details", "Everything guests need", "Give guests a live countdown, clear directions and a simple RSVP. Guests can open and share their invitation from one link.", "View the royal wedding sample", "/creations/royal-wedding"],
   ["The keepsakes", "Make it feel like yours", "Share photos, video and the details of your story within an invitation designed around your celebration.", "View the modern romantic sample", "/creations/modern-romantic"],
-  ["The surprise", "A date worth discovering", "Brush away the foil and uncover the date. Little moments like this make the invitation feel like a keepsake guests can open themselves.", "View the Signature Experience", "/creations/signature"],
+  ["The surprise", "A date worth discovering", "Brush away the foil and uncover the date. Little moments like this make the invitation feel like a keepsake guests can open themselves.", "See the Signature Interactive Invitation", "#studio-flagship-signature"],
 ];
 
 function ScratchDate() {
@@ -171,6 +170,13 @@ export function StudioMotion() {
           });
           root.querySelectorAll("[data-studio-flagship-drift]").forEach((element) => {
             gsap.fromTo(element, { y: -16 }, { y: 16, ease: "none", scrollTrigger: { trigger: element.parentElement, start: "top bottom", end: "bottom top", scrub: 0.55 } });
+          });
+          const hero = root.querySelector(".studio-hero-visual");
+          hero?.querySelectorAll("[data-studio-layer]").forEach((element, index) => {
+            gsap.fromTo(element, { y: 0, scale: 1 }, {
+              y: 17 + index * 12, scale: index === 1 ? 1.1 : 1, ease: "none",
+              scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.55 },
+            });
           });
         });
         revert = () => media.revert();

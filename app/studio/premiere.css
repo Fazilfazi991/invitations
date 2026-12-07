@@ -5,6 +5,12 @@ html:has(.studio) { background: #fdf8f4; }
 .studio-hero { background: #faf1f5; }
 .studio-hero h1 { max-width: 12ch; }
 .studio-hero h1 em { max-width: 12ch; }
+.studio-hero-visual {
+  min-height: clamp(29rem, 46vw, 40rem);
+  background: #e9d7e9;
+  border-top-left-radius: 29% 33%;
+  border-bottom-right-radius: 19% 23%;
+}
 .studio-hero-rule {
   z-index: 1;
   border-color: #fff7e9c0;
@@ -39,6 +45,60 @@ html:has(.studio) { background: #fdf8f4; }
   border: 1px solid #9f7997;
   background: #fcf0f4;
   color: #5e3668;
+}
+.studio-hero-folio {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  border: 1px solid #9875915c;
+  pointer-events: none;
+  box-shadow: .3rem .65rem 1.45rem #51344b56;
+}
+.studio-hero-folio {
+  top: 12%;
+  right: 8%;
+  width: clamp(4.25rem,10.2vw,8.7rem);
+  aspect-ratio: .78;
+  color: #623c65;
+  background: #fff3e9;
+  rotate: 12deg;
+  outline: 1px solid #d7b7c2;
+  outline-offset: -.4rem;
+  text-align: center;
+  font: 400 clamp(1rem,2.9vw,2.1rem)/.95 "Studio Pinyon", Georgia, serif;
+}
+.studio-hero-botanical {
+  position: absolute;
+  z-index: 4;
+  right: -9%;
+  bottom: -16%;
+  width: clamp(8rem,22vw,18rem);
+  aspect-ratio: 2/3;
+  opacity: .81;
+  pointer-events: none;
+  rotate: -11deg;
+  background: url('/studio/floral-spray.webp') center/contain no-repeat;
+}
+.studio-hero-petals { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.studio-hero-petals i {
+  position: absolute;
+  left: 30%;
+  top: 14%;
+  width: .48rem;
+  height: .65rem;
+  border-radius: 70% 35% 55% 30%;
+  background: #f5dbe2;
+  box-shadow: 0 .1rem .18rem #7948574a;
+  rotate: -28deg;
+}
+.studio-hero-petals i:nth-child(2) { left: 73%; top: 61%; rotate: 41deg; }
+.studio-hero-petals i:nth-child(3) { left: 34%; top: 77%; rotate: -61deg; }
+.studio-hero-petals i:nth-child(4) { left: 86%; top: 39%; rotate: 64deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .studio-hero-petals i { animation: studio-petal-drift 4.5s ease-in-out both; }
+  .studio-hero-petals i:nth-child(2n) { animation-delay: -.8s; animation-duration: 4.8s; }
+  @keyframes studio-petal-drift { to { translate: 12px 19px; rotate: 34deg; } }
 }
 .studio-scratch { width: min(82%, 20rem); text-align: center; }
 .studio-scratch-card {
@@ -96,8 +156,12 @@ html:has(.studio) { background: #fdf8f4; }
   .studio-hero-copy { padding-top: 1.6rem; }
   .studio-hero h1 { max-width: none; font-size: clamp(2.53rem, 10.7vw, 4.6rem); }
   .studio-hero h1 em { max-width: none; }
+  .studio-hero-visual { min-height: clamp(21.5rem,92vw,28rem); }
+  .studio-hero-botanical { bottom: -22%; right: -13%; }
+  .studio-hero-folio { top: 12%; right: 9%; width: 4.4rem; }
   .studio-closing-inner { grid-template-columns: 1fr; }
   .studio-closing-art { aspect-ratio: 1.35; }
   .studio-whatsapp-float { padding: 0; }
   .studio-whatsapp-float span { display: none; }
+  .studio-whatsapp-float[data-contact-obscured]:not(:focus-visible) { visibility: hidden; }
 }

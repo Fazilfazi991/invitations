@@ -4,13 +4,14 @@ import Link from "next/link";
 import { ArrowUpRight, Pause, Play, RotateCcw, X } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { creations } from "../creations/collection";
+import { CinematicPreview } from "./cinematic-preview";
 import { featuredInvitation } from "./featured-invitation";
 import "./portfolio.css";
 
 const flagships = [
   {
     slug: "signature",
-    title: "The Signature Experience",
+    title: "Signature Interactive Invitation",
     href: "/creations/signature",
     poster: "/studio/flagships/signature.webp",
     video: "/studio/flagships/signature.mp4",
@@ -148,11 +149,11 @@ function FlagshipShowcase() {
       </svg>
       {flagships.map((flagship) => (
         <article className={`studio-flagship studio-flagship--${flagship.slug}`} aria-labelledby={`studio-flagship-${flagship.slug}`} key={flagship.slug}>
-          <div className="studio-flagship-copy" data-studio-reveal>
+          <div className="studio-flagship-copy" data-studio-reveal data-studio-contact-clearance>
             <h3 id={`studio-flagship-${flagship.slug}`}>{flagship.title}</h3>
             <p>{flagship.description}</p>
           </div>
-          <FlagshipPreview flagship={flagship} />
+          {flagship.slug === "cinematic" ? <CinematicPreview /> : <FlagshipPreview flagship={flagship} />}
           <Link className="studio-flagship-cta" href={flagship.href} prefetch={false} aria-label={`Experience the Invitation · ${flagship.title}`}>
             Experience the Invitation <ArrowUpRight size={18} aria-hidden="true" />
           </Link>

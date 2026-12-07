@@ -2,7 +2,7 @@
 
 The public homepage introduces the done-for-you invitation service. The organizer workspace still uses the existing product design system.
 
-The homepage uses warm ivory paper, plum ink, lavender, champagne and blush surfaces, and large Cormorant Garamond headings. The hero features the Farhan & Fathima video invitation using its existing share cover. The portfolio uses that invitation’s opening film for the cinematic preview and keeps the Signature demo. On mobile, both previews display uncropped in portrait cards with controls below the media.
+The homepage uses warm ivory paper, plum ink, lavender, champagne and blush surfaces, and large Cormorant Garamond headings. The hero shows the original Google Flow envelope film. Our Creations pairs the Signature Interactive Invitation with the Farhan & Fathima cinematic invitation. The cinematic portrait loop dissolves back to its opening, plays when visible and starts muted. Its optional soundtrack is the original Ivory Garden Prelude, shared with the Signature invitation. Both previews stay uncropped and centered on mobile.
 
 Use native disclosures for opening and navigation controls. GSAP enhances art and section transitions, while the full page remains readable with JavaScript or motion disabled.
 
