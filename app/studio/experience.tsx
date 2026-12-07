@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, MailOpen } from "lucide-react";
 import Image from "next/image";
 
@@ -55,10 +55,58 @@ export function InvitationPhone() {
 }
 
 const experienceCopy = [
-  ["The opening", "A stage for the first moment", "Open an envelope, lift a ribbon, or step into a cinematic scene. Artwork, animation and your choice of music can set the mood.", "View the cinematic sample", "/creations/cinematic-wedding"],
+  ["The opening", "A stage for the first moment", "Open an envelope, lift a ribbon, or step into a cinematic scene. Artwork, animation and your choice of music can set the mood.", "View the Cinematic Experience", "/creations/cinematic"],
   ["The details", "Everything guests need", "Give guests a live countdown, clear directions and a simple RSVP. Guests can open and share their invitation from one link.", "View the royal wedding sample", "/creations/royal-wedding"],
   ["The keepsakes", "Make it feel like yours", "Share photos, video and the details of your story within an invitation designed around your celebration.", "View the modern romantic sample", "/creations/modern-romantic"],
+  ["The surprise", "A date worth discovering", "Brush away the foil and uncover the date. Little moments like this make the invitation feel like a keepsake guests can open themselves.", "View the Signature Experience", "/creations/signature"],
 ];
+
+function ScratchDate() {
+  const mask = useId();
+  const [strokes, setStrokes] = useState("");
+  const [revealed, setRevealed] = useState(false);
+  const moves = useRef(0);
+  function scratch(event: PointerEvent<SVGSVGElement>, start: boolean) {
+    const foil = event.currentTarget;
+    if (start) {
+      if (event.button !== 0) return;
+      foil.setPointerCapture(event.pointerId);
+    } else if (!foil.hasPointerCapture(event.pointerId)) return;
+    const bounds = foil.getBoundingClientRect();
+    const x = ((event.clientX - bounds.x) / bounds.width * 300).toFixed(1);
+    const y = ((event.clientY - bounds.y) / bounds.height * 120).toFixed(1);
+    setStrokes(current => current + (start ? `M${x} ${y}l0.1 0` : `L${x} ${y}`));
+    moves.current += 1;
+    if (moves.current >= 68) setRevealed(true);
+  }
+  function toggle() {
+    if (revealed) {
+      moves.current = 0;
+      setStrokes("");
+    }
+    setRevealed(!revealed);
+  }
+  return (
+    <div className="studio-scratch">
+      <div className="studio-scratch-card">
+        <strong aria-hidden={!revealed}>14 November 2027</strong>
+        {!revealed && <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"
+          onPointerDown={event => scratch(event, true)} onPointerMove={event => scratch(event, false)}>
+          <defs>
+            <mask id={mask}><rect width="300" height="120" fill="white" /><path d={strokes} stroke="black" strokeWidth="36" strokeLinecap="round" strokeLinejoin="round" fill="none" /></mask>
+            <linearGradient id={mask + "-foil"} x2="1" y2="1"><stop stopColor="#d3a9b6" /><stop offset=".48" stopColor="#f3dac6" /><stop offset="1" stopColor="#a87b94" /></linearGradient>
+          </defs>
+          <g mask={`url(#${mask})`}>
+            <rect width="300" height="120" fill={`url(#${mask}-foil)`} />
+            <text x="150" y="66" textAnchor="middle" fill="#4f294c">Scratch to reveal</text>
+          </g>
+        </svg>}
+      </div>
+      <button type="button" onClick={toggle}>{revealed ? "Reset the foil" : "Reveal the date"}</button>
+      <span className="sr-only" role="status">{revealed ? "Wedding date revealed. 14 November 2027." : ""}</span>
+    </div>
+  );
+}
 
 export function StudioExperience() {
   const [selected, setSelected] = useState(0);
@@ -114,6 +162,7 @@ export function StudioExperience() {
                 <button type="button" onClick={() => setPhoto((photo + 1) % photos.length)}>Next gallery photo <ArrowRight size={16} aria-hidden="true" /></button>
               </div>
             )}
+            {selected === 3 && <ScratchDate />}
           </div>
         </div>
       </div>
@@ -139,12 +188,14 @@ export function StudioMotion() {
           root.querySelectorAll("[data-studio-drift]").forEach((element) => {
             gsap.fromTo(element, { y: -11 }, { y: 11, ease: "none", scrollTrigger: { trigger: element.parentElement, start: "top bottom", end: "bottom top", scrub: 0.65 } });
           });
-          root.querySelectorAll(".studio-work-tile:nth-child(-n + 2) .studio-work-image").forEach((element) => {
-            gsap.fromTo(element, { "--studio-print-open": 0 }, {
-              "--studio-print-open": 1,
-              ease: "none",
-              immediateRender: false,
-              scrollTrigger: { trigger: element, start: "top bottom", end: "top 68%", scrub: 0.45 },
+          root.querySelectorAll("[data-studio-flagship-drift]").forEach((element) => {
+            gsap.fromTo(element, { y: -16 }, { y: 16, ease: "none", scrollTrigger: { trigger: element.parentElement, start: "top bottom", end: "bottom top", scrub: 0.55 } });
+          });
+          const hero = root.querySelector(".studio-hero-visual");
+          hero?.querySelectorAll("[data-studio-layer]").forEach((element, index) => {
+            gsap.fromTo(element, { y: 0, scale: 1 }, {
+              y: 17 + index * 12, scale: index === 2 ? 1.1 : 1, ease: "none",
+              scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.55 },
             });
           });
         });

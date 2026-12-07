@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Occazn//Signature demo//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:signature-reception-2027@occazn.com
+DTSTAMP:20261207T000000Z
+DTSTART:20270620T173000Z
+DTEND:20270620T203000Z
+SUMMARY:Amina and Zayd | Reception (portfolio sample)
+LOCATION:The Wren Pavilion (fictional)\, Brighton
+DESCRIPTION:This event is a fictional Occazn portfolio demonstration.
+END:VEVENT
+END:VCALENDAR

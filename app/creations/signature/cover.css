@@ -1,0 +1,110 @@
+.sig-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  isolation: isolate;
+  perspective: 1300px;
+  overscroll-behavior: contain;
+  touch-action: manipulation;
+}
+
+.sig-gate-door, .sig-gate-curtain {
+  position: absolute;
+  inset-block: 0;
+  width: 50.1%;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+}
+
+.sig-gate-door {
+  z-index: 3;
+  background-color: #394338;
+  background-image: url('/studio/signature/garden-doors.webp');
+  box-shadow: inset 0 0 2.4rem #13180f36, 0 0 22px #20201639;
+  transform-style: preserve-3d;
+}
+
+.sig-gate-curtain {
+  z-index: 1;
+  background-color: #dec9a8;
+  background-image: url('/studio/signature/champagne-curtains.webp');
+}
+
+.sig-gate-door-left, .sig-gate-curtain-left {
+  left: 0;
+  background-position: left center;
+  transform-origin: left center;
+}
+
+.sig-gate-door-right, .sig-gate-curtain-right {
+  right: 0;
+  background-position: right center;
+  transform-origin: right center;
+}
+
+.sig-gate-glimmer {
+  position: absolute;
+  inset: 0 38%;
+  z-index: 2;
+  opacity: 0;
+  background: radial-gradient(ellipse, #fff5d633, transparent 73%);
+  pointer-events: none;
+}
+
+.sig-gate-button {
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  gap: .8rem;
+  padding: .55rem 1.15rem 0;
+  color: #fff3dc;
+  border-radius: 4px;
+  transform: translateY(1.9rem);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sig-gate-button:focus-visible { outline: 2px solid #fff1d3; outline-offset: 8px; }
+
+.sig-gate-seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(6.5rem, 18vw, 9rem);
+  aspect-ratio: 1;
+  color: #75572e;
+  background: url('/studio/signature/ivory-seal.webp') center / contain no-repeat;
+  filter: drop-shadow(0 5px 11px #12190e9c);
+  font: italic 400 clamp(1.45rem, 5vw, 2.2rem)/1 Georgia, serif;
+  text-shadow: 0 1px #fff5db;
+}
+
+.sig-gate-seal span { font-size: .64em; margin-inline: .03em; }
+.sig-gate-prompt {
+  min-height: 44px;
+  padding: .65rem .5rem;
+  text-shadow: 0 2px 9px #12190f;
+  font: 600 .78rem/1.5 system-ui, sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+@media (min-aspect-ratio: 5/4) {
+  .sig-gate-door, .sig-gate-curtain { background-size: 200% auto; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sig-gate-button:not(:disabled, [aria-disabled="true"]) .sig-gate-prompt { animation: sig-tap-glow 3s ease-in-out 3; }
+}
+@keyframes sig-tap-glow { 50% { opacity: .7; transform: translateY(3px); } }
+
+.sig-gate[data-sig-pending="true"] {
+  animation: sig-gate-failsafe 3s step-end forwards;
+}
+@keyframes sig-gate-failsafe {
+  to { visibility: hidden; }
+}

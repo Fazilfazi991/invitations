@@ -4,7 +4,10 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Enquiry, FAQs } from "./studio/enquiry";
 import { Occasions, Portfolio } from "./studio/portfolio";
 import { InvitationPhone, StudioExperience, StudioMotion, StudioNav } from "./studio/experience";
+import { StudioFilm } from "./studio/film";
+import { isStudioDeliveryConfigured } from "./studio/studio-delivery";
 import "./studio/studio.css";
+import "./studio/premiere.css";
 
 const title = "Occazn | Custom Digital Invitation Studio";
 const description = "Occazn designs personalized, interactive digital invitations for weddings and special celebrations. Explore our creations and enquire about a custom invitation.";
@@ -15,8 +18,8 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: origin },
   openGraph: { title, description, url: origin, siteName: "Occazn", type: "website",
-    images: [{ url: origin + "/studio/occazn-studio-share.jpg", width: 1200, height: 630, alt: "Occazn custom invitation studio, with silk, ivory flowers and a sealed envelope." }] },
-  twitter: { card: "summary_large_image", title, description, images: [origin + "/studio/occazn-studio-share.jpg"] },
+    images: [{ url: origin + "/studio/occazn-premiere-share.jpg", width: 1200, height: 630, alt: "Occazn custom invitation studio, with a lilac envelope, silk and blush roses." }] },
+  twitter: { card: "summary_large_image", title, description, images: [origin + "/studio/occazn-premiere-share.jpg"] },
 };
 
 const process = [
@@ -35,17 +38,20 @@ export default function HomePage() {
         <section className="studio-hero" aria-labelledby="studio-hero-title">
           <div className="studio-hero-inner">
             <div className="studio-hero-copy">
-              <p className="studio-kicker">Personalized. Beautiful. Unforgettable.</p>
-              <h1 id="studio-hero-title">Your special day deserves <em>more than an invitation.</em></h1>
-              <p className="studio-hero-description">We create personalized, interactive digital invitations that make your celebration unforgettable. Beautifully designed, exclusively for you.</p>
+              <h1 id="studio-hero-title">Not just an invitation. <em>The first wow of your celebration.</em></h1>
+              <p className="studio-hero-description">We create magical, personalized digital invitations your guests will remember. Our studio designs yours from start to finish.</p>
               <div className="studio-actions">
                 <a className="studio-button" href="#enquire">Get Your Custom Invitation <ArrowUpRight size={17} aria-hidden="true" /></a>
                 <a className="studio-text-link" href="#creations">Explore Our Creations <ArrowDown size={16} aria-hidden="true" /></a>
               </div>
             </div>
             <div className="studio-hero-visual">
-              <Image src="/studio/silk-and-stationery.webp" fill priority sizes="(max-width: 820px) 100vw, 56vw" alt="Ivory roses, orchids and a wax-sealed envelope on warm silk" className="studio-hero-image" />
+              <StudioFilm film="opening" />
               <div className="studio-hero-rule" aria-hidden="true" />
+              <div className="studio-hero-folio" data-studio-layer aria-hidden="true"><span>Save<br />the date</span></div>
+              <div className="studio-hero-envelope" data-studio-layer aria-hidden="true"><span /></div>
+              <div className="studio-hero-botanical" data-studio-layer aria-hidden="true" />
+              <div className="studio-hero-petals" aria-hidden="true"><i /><i /><i /><i /></div>
               <InvitationPhone />
             </div>
           </div>
@@ -81,13 +87,19 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-        <Enquiry />
+        <Enquiry directDelivery={isStudioDeliveryConfigured()} />
         <FAQs />
         <section className="studio-closing">
-          <div className="studio-container" data-studio-reveal>
-            <h2>Let’s make your first impression <em>unforgettable.</em></h2>
-            <p>Your celebration is one of a kind. Your invitation should be too.</p>
-            <a href="#enquire" className="studio-button studio-button-light">Let’s Create Your Invitation <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <div className="studio-container studio-closing-inner">
+            <div data-studio-reveal>
+              <h2>Let’s make your first impression <em>unforgettable.</em></h2>
+              <p>Your celebration is one of a kind. Your invitation should be too.</p>
+              <a href="#enquire" className="studio-button studio-button-light">Let’s Create Your Invitation <ArrowUpRight size={17} aria-hidden="true" /></a>
+            </div>
+            <div className="studio-closing-art">
+              <StudioFilm film="closing" />
+              <div className="studio-hero-rule" aria-hidden="true" />
+            </div>
           </div>
         </section>
       </main>

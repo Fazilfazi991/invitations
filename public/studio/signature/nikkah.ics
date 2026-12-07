@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Occazn//Signature demo//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:signature-nikkah-2027@occazn.com
+DTSTAMP:20261207T000000Z
+DTSTART:20270619T123000Z
+DTEND:20270619T133000Z
+SUMMARY:Amina and Zayd | Nikkah (portfolio sample)
+LOCATION:The Juniper Glasshouse (fictional)\, Brighton
+DESCRIPTION:This event is a fictional Occazn portfolio demonstration.
+END:VEVENT
+END:VCALENDAR

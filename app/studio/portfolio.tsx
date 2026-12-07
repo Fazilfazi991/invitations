@@ -1,10 +1,168 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { useState, type CSSProperties } from "react";
+import { ArrowUpRight, Pause, Play, RotateCcw, X } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { creations } from "../creations/collection";
 import "./portfolio.css";
+
+const flagships = [
+  {
+    slug: "signature",
+    title: "The Signature Experience",
+    description: "Beautifully interactive, elegantly personalized.",
+    alt: "Embossed olive doors with a gold monogram seal, from a fictional wedding invitation",
+  },
+  {
+    slug: "cinematic",
+    title: "The Cinematic Experience",
+    description: "Your celebration, told through motion.",
+    alt: "A fictional wedding invitation in an illuminated garden filled with flowers",
+  },
+] as const;
+
+type Flagship = (typeof flagships)[number];
+type PreviewState = "idle" | "loading" | "playing" | "paused" | "ended" | "error";
+
+function FlagshipPreview({ flagship }: { flagship: Flagship }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const wantsPlayback = useRef(false);
+  const [state, setState] = useState<PreviewState | null>(null);
+  const [frameReady, setFrameReady] = useState(false);
+  const base = "/studio/flagships/" + flagship.slug;
+  const videoId = "studio-flagship-video-" + flagship.slug;
+
+  useEffect(() => {
+    setState("idle");
+    const stage = stageRef.current;
+    if (!stage || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && wantsPlayback.current) {
+        wantsPlayback.current = false;
+        videoRef.current?.pause();
+        setState("paused");
+      }
+    }, { threshold: .15 });
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
+
+  function showError() {
+    wantsPlayback.current = false;
+    setFrameReady(false);
+    setState("error");
+  }
+
+  function togglePreview() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (wantsPlayback.current) {
+      wantsPlayback.current = false;
+      video.pause();
+      setState("paused");
+      return;
+    }
+    wantsPlayback.current = true;
+    setState("loading");
+    if (!video.getAttribute("src") || state === "error") {
+      video.src = base + ".mp4";
+      video.load();
+    }
+    if (video.ended) video.currentTime = 0;
+    void video.play().catch(() => {
+      if (wantsPlayback.current) showError();
+    });
+  }
+
+  const controlLabel = {
+    idle: "Play preview",
+    loading: "Cancel preview",
+    playing: "Pause preview",
+    paused: "Resume preview",
+    ended: "Replay preview",
+    error: "Retry preview",
+  }[state ?? "idle"];
+
+  return (
+    <div className="studio-flagship-art">
+      <div className="studio-flagship-stage" ref={stageRef}>
+        <div className="studio-flagship-halo" aria-hidden="true" data-studio-flagship-drift />
+        <img className="studio-flagship-floral" src="/studio/floral-spray.webp" width={540} height={810} alt="" loading="lazy" decoding="async" data-studio-flagship-drift />
+        <div className="studio-flagship-screen">
+          <img src={base + ".webp"} alt={flagship.alt} loading="lazy" decoding="async" />
+          <video
+            ref={videoRef}
+            id={videoId}
+            aria-hidden="true"
+            data-frame-ready={frameReady}
+            playsInline
+            muted
+            preload="none"
+            onPlaying={(event) => {
+              if (!wantsPlayback.current) {
+                event.currentTarget.pause();
+                return;
+              }
+              setState("playing");
+              const video = event.currentTarget;
+              if ("requestVideoFrameCallback" in video) {
+                video.requestVideoFrameCallback(() => {
+                  if (wantsPlayback.current) setFrameReady(true);
+                });
+              } else {
+                setFrameReady(true);
+              }
+            }}
+            onPause={(event) => {
+              if (!event.currentTarget.paused) return;
+              wantsPlayback.current = false;
+              setState((previous) => previous === "playing" || previous === "loading" ? "paused" : previous);
+            }}
+            onEnded={() => {
+              wantsPlayback.current = false;
+              setState("ended");
+            }}
+            onError={showError}
+          />
+        </div>
+      </div>
+      <div className="studio-flagship-controls">
+        <button type="button" disabled={state === null} aria-controls={videoId} aria-label={`${controlLabel} · ${flagship.title}`} onClick={togglePreview}>
+          {state === "playing" ? <Pause size={15} aria-hidden="true" /> : state === "loading" ? <X size={15} aria-hidden="true" /> : state === "ended" ? <RotateCcw size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
+          {controlLabel}
+        </button>
+        <span className="studio-flagship-status" role="status">
+          {state === "loading" && "Loading preview…"}
+          {state === "error" && "Preview unavailable. The full invitation is still available."}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function FlagshipShowcase() {
+  return (
+    <div className="studio-flagships">
+      <svg className="studio-flagships-ribbon" viewBox="0 0 940 160" preserveAspectRatio="none" aria-hidden="true" data-studio-flagship-drift>
+        <path d="M-24 107C191 30 332 176 491 90C581 41 584 11 684 24C785 38 834 102 966 58" />
+        <path d="M-24 109C194 53 331 198 499 94C585 41 590 27 687 39C789 54 846 98 966 69" />
+      </svg>
+      {flagships.map((flagship) => (
+        <article className={`studio-flagship studio-flagship--${flagship.slug}`} aria-labelledby={`studio-flagship-${flagship.slug}`} key={flagship.slug}>
+          <div className="studio-flagship-copy" data-studio-reveal>
+            <h3 id={`studio-flagship-${flagship.slug}`}>{flagship.title}</h3>
+            <p>{flagship.description}</p>
+          </div>
+          <FlagshipPreview flagship={flagship} />
+          <Link className="studio-flagship-cta" href={"/creations/" + flagship.slug} prefetch={false} aria-label={`Experience the Invitation · ${flagship.title}`}>
+            Experience the Invitation <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
+        </article>
+      ))}
+    </div>
+  );
+}
 
 const occasions = [
   { slug: "wedding", name: "Wedding", alt: "Gold wedding bands on embossed ivory stationery beside a white rose" },
@@ -34,7 +192,9 @@ export function Portfolio() {
           </h2>
           <p>Open a demo invitation to explore its artwork and interactive opening.</p>
         </header>
-        <ul className="studio-work-gallery">
+        <FlagshipShowcase />
+        <h3 className="studio-work-archive-title" id="studio-work-archive-title">More live invitations</h3>
+        <ul className="studio-work-gallery" aria-labelledby="studio-work-archive-title">
           {creations.map((creation) => (
             <li
               key={creation.slug}
@@ -50,12 +210,8 @@ export function Portfolio() {
                 aria-label={`View Live Invitation · ${creation.title}`}
                 prefetch={false}
               >
-                <div className="studio-work-image" data-opening={creation.opening}>
+                <div className="studio-work-image">
                   <img src={creation.image} alt={creation.alt} loading="lazy" decoding="async" />
-                  <div className="studio-work-preview-mask" aria-hidden="true">
-                    <i />
-                    <i />
-                  </div>
                 </div>
                 <div className="studio-work-caption">
                   <h3>{creation.title}</h3>

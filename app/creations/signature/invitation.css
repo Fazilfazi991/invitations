@@ -1,0 +1,484 @@
+@font-face {
+  font-family: Signature Script;
+  src: url('/studio/signature/pinyon.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Signature Serif;
+  src: url('/studio/signature/cormorant.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Signature Arabic;
+  src: url('/studio/signature/amiri.woff2') format('woff2');
+  font-display: swap;
+}
+
+.sig-site {
+  --ink: #343b2d;
+  --soft: #585b47;
+  --paper: #f8f1e5;
+  --gold: #977749;
+  --rule: #bca985;
+  --dark: #363e31;
+  --script: 'Signature Script', 'Segoe Script', cursive;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1.13rem/1.55 'Signature Serif', Georgia, serif;
+  text-align: center;
+  overflow: clip;
+}
+
+.sig-site ::selection { background: #e5d3af; color: #303429; }
+.sig-site :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.sig-site h2 {
+  font-size: clamp(2.35rem, 5.4vw, 4.3rem);
+  line-height: 1.08;
+  letter-spacing: -.034em;
+  text-wrap: balance;
+  font-weight: 500;
+}
+.sig-label, .sig-button, .sig-scroll {
+  font: 650 .71rem/1.5 system-ui, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.sig-wrap { width: min(calc(100% - 2.5rem), 68rem); margin-inline: auto; position: relative; }
+.sig-scene { position: relative; isolation: isolate; overflow: clip; }
+.sig-scene-art { position: absolute; inset: -8% 0; z-index: -1; pointer-events: none; }
+.sig-paper { background: var(--paper); }
+
+.sig-hero {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 5.2rem 1.7rem 6.1rem;
+  background: var(--paper);
+}
+.sig-hero-art {
+  position: absolute;
+  inset: -2% 0 -7%;
+  z-index: -2;
+  background: #f4e8d2 url('/studio/signature/pressed-blooms.webp') center / cover no-repeat;
+}
+.sig-hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: min(100%, 46rem);
+  margin-inline: auto;
+  background: url('/studio/signature/garden-courtyard.webp') center / 100% 100% no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 11%, black 89%, transparent);
+}
+.sig-arch {
+  position: absolute;
+  z-index: -1;
+  inset: clamp(1.35rem, 4vw, 3rem) 0;
+  width: min(calc(100% - 2.6rem), 40rem);
+  margin: auto;
+  border: 1px solid #a08355aa;
+  border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+  pointer-events: none;
+}
+.sig-arch::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid #b49a6b55;
+  border-radius: inherit;
+}
+.sig-hero-content { width: min(100%, 40rem); }
+.sig-arabic {
+  color: #755a34;
+  font: 400 clamp(1.58rem, 4.7vw, 2.6rem)/1.55 'Signature Arabic', serif;
+  margin-bottom: 1.25rem;
+}
+.sig-hero .sig-label { color: var(--soft); margin-bottom: 1.6rem; }
+.sig-names {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: .14em;
+  flex-wrap: wrap;
+  padding-inline: .14em;
+  font: 400 clamp(4rem, 9vw, 6.25rem)/.96 var(--script);
+  letter-spacing: -.034em;
+}
+.sig-names:focus { outline: none; }
+.sig-amp { font-size: .47em; color: #81663e; line-height: 1; }
+.sig-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .48rem;
+  width: 8.2rem;
+  margin: 1.18rem auto;
+  color: var(--gold);
+}
+.sig-ornament::before, .sig-ornament::after { content: ""; height: 1px; flex: 1; background: currentColor; opacity: .68; }
+.sig-ornament svg { flex: none; }
+.sig-hero-date { display: inline-block; font-size: clamp(1.15rem, 3.5vw, 1.5rem); font-weight: 600; letter-spacing: .015em; }
+.sig-welcome { margin: .82rem auto 0; max-width: 25rem; color: var(--soft); font-size: clamp(1.04rem, 3vw, 1.23rem); }
+.sig-scroll {
+  display: grid;
+  justify-items: center;
+  gap: .35rem;
+  position: absolute;
+  bottom: clamp(2.05rem, 5.8vw, 4.4rem);
+  justify-self: center;
+  min-height: 44px;
+  padding: .45rem .65rem;
+  white-space: nowrap;
+  letter-spacing: .12em;
+}
+.sig-site:not([inert]) .sig-scroll svg { animation: sig-cue 2.7s 1s ease-in-out 3; }
+@keyframes sig-cue { 45%, 60% { transform: translateY(5px); } }
+
+.sig-families, .sig-event-section, .sig-location, .sig-closing { padding: clamp(5rem, 10vw, 9rem) 0; }
+.sig-families .sig-wrap > .sig-ornament, .sig-event-section .sig-wrap > .sig-ornament { margin-top: 0; }
+.sig-family-art {
+  background: url('/studio/signature/pressed-blooms.webp') center / cover no-repeat;
+  opacity: .77;
+}
+.sig-family-grid { max-width: 54rem; margin: 2.75rem auto 0; gap: 1.1rem; }
+.sig-family-card {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 14.6rem;
+  padding: 1.5rem .85rem;
+  border: 1px solid #bca985b0;
+  background: #fcf6eae8;
+  box-shadow: 0 12px 22px #533d2320;
+}
+.sig-family-card::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #c7b89580;
+  pointer-events: none;
+}
+.sig-family-grid h3, .sig-event h3, .sig-signature {
+  font: 400 clamp(2.25rem, 6vw, 4.2rem)/1.12 var(--script);
+}
+.sig-family-grid h3 { margin: .62rem 0 .6rem; font-size: clamp(2.22rem, 5.3vw, 3.35rem); }
+.sig-family-grid p:not(.sig-label) { color: var(--soft); text-wrap: pretty; }
+
+.sig-countdown {
+  background: var(--dark);
+  color: #fcf4e4;
+  padding: clamp(3.8rem, 8vw, 6.5rem) 0;
+  border-block: 5px double #a8966e;
+}
+.sig-clock-art { background: url('/studio/signature/evening-blooms.webp') center / cover no-repeat; opacity: .38; }
+.sig-countdown h2 { font-size: clamp(2rem, 4.7vw, 3.5rem); }
+.sig-count-items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 34rem; margin: 2rem auto 1.5rem; }
+.sig-count-items > div { display: grid; gap: .25rem; }
+.sig-count-items > div + div { border-inline-start: 1px solid #bba98580; }
+.sig-count-value { font-size: clamp(1.85rem, 6vw, 4rem); line-height: 1.14; font-variant-numeric: tabular-nums; }
+.sig-count-items .sig-label { font-size: clamp(.58rem, 2vw, .76rem); letter-spacing: .09em; }
+.sig-countdown p { color: #f5e8d2; font-size: 1rem; }
+
+.sig-event-art {
+  background: url('/studio/signature/pressed-blooms.webp') center / cover no-repeat;
+  rotate: 180deg;
+  opacity: .88;
+}
+.sig-events { gap: clamp(1.1rem, 3vw, 2rem); max-width: 50rem; margin: 3rem auto 0; }
+.sig-event {
+  isolation: isolate;
+  position: relative;
+  padding: 3.05rem 1rem 2rem;
+  border: 1px solid var(--rule);
+  border-radius: 50% 50% 0 0 / 23% 23% 0 0;
+  box-shadow: 0 14px 28px #533d2328;
+  background: #fcf6eb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sig-event::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 6px;
+  border: 1px solid #c5af895e;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.sig-event header { min-height: 8rem; }
+.sig-event h3 { margin-bottom: .35rem; color: #6d413f; }
+.sig-event .sig-ornament { margin-top: .55rem; }
+.sig-venue { min-height: 3.5rem; }
+.sig-venue strong { font-weight: 600; }
+.sig-actions { display: grid; width: min(100%, 14rem); margin-top: 1.3rem; }
+
+.sig-location {
+  background: #ede1cc;
+  border-top: 1px solid #b79b7260;
+}
+.sig-location-layout {
+  display: grid;
+  grid-template-columns: .83fr 1fr;
+  align-items: stretch;
+  max-width: 59rem;
+  box-shadow: 0 18px 40px #533d2327;
+  border: 1px solid #b59d76;
+}
+.sig-location-art {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-height: 100%;
+  background: #f4e9d4 url('/studio/signature/ivory-relief.webp') center / cover no-repeat;
+  isolation: isolate;
+}
+.sig-location-art::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #9b79526b;
+  border-radius: 50% 50% 0 0 / 21% 21% 0 0;
+}
+.sig-location-art .sig-ornament { scale: 1.15; }
+.sig-location-copy { background: #fcf6e9; padding: clamp(1.45rem, 5vw, 3.3rem) 1.15rem; }
+.sig-location-copy > .sig-ornament { margin-top: 0; }
+.sig-location-row { padding: 1.45rem .1rem; max-width: 22rem; margin-inline: auto; }
+.sig-location-row + .sig-location-row { border-top: 1px solid #cab590; margin-top: .12rem; padding-bottom: .2rem; }
+.sig-location-row h3 { margin-top: .35rem; font-size: clamp(1.55rem, 3vw, 2.25rem); line-height: 1.17; }
+.sig-location-row .sig-button { margin-top: .95rem; }
+
+.sig-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .58rem .9rem;
+  color: inherit;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  letter-spacing: .035em;
+  text-transform: none;
+  font-size: .78rem;
+  background: transparent;
+  transition: background-color .2s ease, color .2s ease, transform .15s ease;
+}
+.sig-button svg { flex: none; }
+.sig-button-primary { background: #424b39; color: #fff8ea; border-color: #555b46; }
+.sig-button:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) {
+  .sig-button:hover { background: #e9dfcb; }
+  .sig-button-primary:hover { background: #31392c; transform: translateY(-2px); }
+}
+
+.sig-closing { min-height: min(90svh, 55rem); display: grid; align-items: center; background: #30382a; color: #fff4e3; border-top: 1px solid var(--rule); }
+.sig-closing-art { background: url('/studio/signature/evening-blooms.webp') center / cover no-repeat; }
+.sig-closing-letter {
+  position: relative;
+  padding: clamp(2rem, 7vw, 4.5rem) clamp(1rem, 5vw, 4rem) 1.6rem;
+  margin-inline: auto;
+  max-width: 43rem;
+  background: #30382ae8;
+  border: 1px solid #c4aa79aa;
+  border-radius: 50% 50% 0 0 / 22% 22% 0 0;
+  box-shadow: 0 17px 40px #1a201a60;
+}
+.sig-closing-letter::before { content: ""; position: absolute; inset: 6px; border: 1px solid #c4aa7950; border-radius: inherit; pointer-events: none; }
+.sig-closing-letter > .sig-ornament { margin-top: .5rem; color: #dcc296; }
+.sig-closing-letter > p:not(.sig-signature) { margin: 1.2rem auto; max-width: 28rem; color: #fbedd6; }
+.sig-closing .sig-signature { margin: 1.35rem 0; color: #e9d0aa; }
+.sig-share-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; }
+.sig-share .sig-button:hover { color: #31392c; }
+.sig-share input { width: min(100%, 25rem); margin-top: 1rem; border: 1px solid var(--rule); background: #fff8ea; color: var(--ink); padding: .6rem; font: 1rem system-ui, sans-serif; }
+.sig-status { min-height: 1.4em; margin-top: .7rem; font: .8rem system-ui, sans-serif; }
+
+.sig-player { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 60; display: flex; align-items: center; gap: .5rem; }
+.sig-player button, .sig-player span { background: #363e31; color: #fff8ea; border: 1px solid #a99b77; box-shadow: 0 4px 16px #242b2340; }
+.sig-player button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; }
+.sig-player span { padding: .38rem .7rem; font: .78rem system-ui, sans-serif; }
+
+.sig-petals { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: -1; }
+.sig-petals i {
+  --drift: 4.5rem;
+  position: absolute;
+  left: 13%;
+  top: 27%;
+  width: 10px;
+  height: 16px;
+  border-radius: 75% 18% 75% 30%;
+  background: radial-gradient(ellipse at 32% 20%, #f5d4c1, #ca8e8b 58%, #884851);
+  opacity: 0;
+  animation: sig-petal 13s 2s linear infinite both paused;
+}
+.sig-petals[data-sig-drifting] i { animation-play-state: running; }
+.sig-petals i:nth-child(2) { left: 85%; top: 19%; --drift: -4rem; animation-delay: 4.1s; scale: .8; }
+.sig-petals i:nth-child(3) { left: 75%; top: 51%; animation-delay: 6.8s; scale: .75; }
+.sig-petals i:nth-child(4) { left: 9%; top: 63%; animation-delay: 5.7s; scale: .6; }
+.sig-petals i:nth-child(5) { left: 91%; top: 40%; --drift: -5.5rem; animation-delay: 8s; scale: .8; }
+.sig-petals i:nth-child(6) { left: 28%; top: 9%; animation-delay: 7s; scale: .65; }
+.sig-petals-evening i { background: linear-gradient(120deg, #fff0d6, #bc8b74); }
+@keyframes sig-petal {
+  0% { opacity: 0; transform: translate(0, -20px) rotate(-35deg); }
+  18%, 64% { opacity: .75; }
+  95%, 100% { opacity: 0; transform: translate(var(--drift), 30vh) rotate(135deg); }
+}
+
+@media (max-width: 767px) {
+  .sig-location-layout { grid-template-columns: 1fr; max-width: 34rem; }
+  .sig-location-art { min-height: 9rem; background-position: center 17%; }
+  .sig-location-art::before { inset: 8px; border-radius: 0; }
+  .sig-family-art, .sig-event-art { background-size: auto 100%; opacity: .72; }
+  .sig-closing-art { background-size: auto 100%; }
+  .sig-event header { min-height: auto; }
+}
+@media (max-width: 530px) {
+  .sig-hero { padding-inline: 2rem; }
+  .sig-hero-art { background-size: auto 100%; }
+  .sig-hero-art::after { mask-image: none; }
+  .sig-names { flex-direction: column; align-items: center; gap: .03em; }
+  .sig-amp { font-size: .44em; }
+  .sig-welcome { max-width: 13.8rem; }
+  .sig-closing-letter { border-radius: 50% 50% 0 0 / 16% 16% 0 0; }
+}
+@media (max-height: 680px) and (max-width: 530px) {
+  .sig-hero { padding-block: 3.6rem 5rem; }
+  .sig-hero .sig-label { margin-bottom: .95rem; }
+  .sig-arabic { margin-bottom: .7rem; }
+  .sig-names { font-size: clamp(3.1rem, 13vw, 4.1rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.sig-site) { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sig-site *, .sig-site *::before, .sig-site *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+
+.sig-hero-content {
+  isolation: isolate;
+  position: relative;
+}
+.sig-hero-content::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -32% -14%;
+  background: radial-gradient(ellipse, #f6e9d6df, #faeedc94 42%, transparent 70%);
+  pointer-events: none;
+}
+.sig-site[inert] [data-sig-entrance] { visibility: hidden; }
+
+.sig-vine {
+  position: absolute;
+  z-index: -1;
+  top: 15%;
+  width: clamp(3rem, 9vw, 8rem);
+  color: #967747a8;
+  pointer-events: none;
+}
+.sig-vine-left { left: clamp(.25rem, 3vw, 3.5rem); rotate: 7deg; }
+.sig-vine-right { right: clamp(.25rem, 3vw, 3.5rem); rotate: -8deg; scale: -1 1; }
+.sig-vine path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+.sig-keepsake {
+  color: #473c29;
+  padding: clamp(4rem, 8vw, 6.7rem) 0;
+  background: #efe2ca url('/studio/signature/pressed-blooms.webp') center / cover no-repeat;
+  border-block-start: 1px solid #b99e7370;
+}
+.sig-keepsake-contents {
+  max-width: 35rem;
+  padding: clamp(1.5rem, 4vw, 2.65rem) 1rem 2.45rem;
+  background: #fff8eacf;
+  border: 1px solid #ad905fd1;
+  border-radius: 50% 50% 0 0 / 15% 15% 0 0;
+  box-shadow: 0 16px 41px #473c2926;
+}
+.sig-keepsake-contents h2 { margin: .55rem 0 .3rem; }
+.sig-scratch-stage {
+  position: relative;
+  width: min(100%, 22rem);
+  margin: .9rem auto .5rem;
+  aspect-ratio: 7 / 6;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.sig-scratch-message {
+  position: absolute;
+  max-width: 13rem;
+  opacity: 0;
+  line-height: 1.2;
+}
+.sig-scratch-message[data-sig-visible="true"] { opacity: 1; }
+.sig-scratch-message time {
+  font: 400 clamp(1.43rem, 5.7vw, 2rem)/1.18 var(--script);
+  color: #795b30;
+}
+.sig-scratch-message p { margin: .45rem auto; max-width: 10rem; }
+.sig-scratch-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  transition: opacity .6s ease;
+}
+.sig-scratch-film[data-sig-ready="true"] { cursor: grab; }
+.sig-scratch-film:active { cursor: grabbing; }
+.sig-scratch-film[data-sig-cleared="true"] { opacity: 0; pointer-events: none; }
+.sig-scratch-petals { pointer-events: none; position: absolute; inset: 0; overflow: clip; }
+.sig-scratch-petals i {
+  position: absolute; left: 50%; top: 62%; width: 12px; height: 17px;
+  border-radius: 72% 25% 67% 27%; background: #b18470; opacity: 0;
+  animation: sig-keepsake-petal 1.65s cubic-bezier(.2,.62,.22,1) both;
+}
+@keyframes sig-keepsake-petal {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  18%, 55% { opacity: .82; }
+  100% { opacity: 0; }
+}
+.sig-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+@media (max-width: 530px) {
+  .sig-hero-content::before { inset: -24% -22%; }
+  .sig-vine { opacity: .58; }
+}
+
+.sig-hero-foreground {
+  position: absolute;
+  inset: -3% 0 -9%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .86;
+  background: url('/studio/signature/pressed-blooms.webp') center / cover no-repeat;
+  mask-image: linear-gradient(to right, black, transparent 19%, transparent 81%, black);
+}
+.sig-location-art { overflow: clip; }
+.sig-folio-curtain {
+  position: absolute;
+  inset-block: 0;
+  width: 16%;
+  opacity: .33;
+  background: url('/studio/signature/champagne-curtains.webp') center / auto 100% no-repeat;
+  pointer-events: none;
+}
+.sig-folio-curtain-left { left: -10%; mask-image: linear-gradient(to right, black 55%, transparent); }
+.sig-folio-curtain-right { right: -10%; mask-image: linear-gradient(to left, black 55%, transparent); }
+
+@media (max-width: 530px) {
+  .sig-hero-art::after { background-image: url('/studio/signature/garden-courtyard-mobile.webp'); }
+  .sig-hero-foreground {
+    opacity: .27;
+    background-size: auto 100%;
+    mask-image: linear-gradient(to right, black, transparent 11%, transparent 89%, black);
+  }
+}
+
+.sig-player button:focus-visible { outline: 2px solid #fff1d3; outline-offset: 3px; }

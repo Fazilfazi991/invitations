@@ -1,12 +1,10 @@
 "use client";
 
-import { ArrowUpRight, ChevronDown, Copy, Mail, MessageCircle } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Copy, Mail, MessageCircle, Send } from "lucide-react";
 import { useRef, useState, type FormEvent } from "react";
 import { studioContact } from "./studio-contact";
+import { enquiryLimits, isValidEnquiryPhone, makeEnquiry, occasions, readEnquiry, styles } from "./enquiry-fields";
 import "./enquiry.css";
-
-const occasions = ["Wedding", "Engagement", "Birthday", "Baptism", "Naming ceremony", "Baby shower", "Housewarming", "Custom celebration"];
-const styles = ["Royal and ornate", "Soft floral", "Cinematic", "Minimal and understated", "Traditional", "Modern romantic", "Help me choose"];
 
 const questions = [
   {
@@ -39,47 +37,80 @@ const questions = [
   },
 ];
 
-function makeEnquiry(form: HTMLFormElement) {
-  const fields = new FormData(form);
-  const value = (key: string) => String(fields.get(key) ?? "").trim();
-  const name = value("name");
-  const occasion = value("occasion");
-  const eventDate = value("eventDate");
-  const date = eventDate ? new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(eventDate)) : "";
-  const style = value("style");
-  const phone = value("whatsapp");
-  const details = value("details");
-
-  return {
-    subject: "Custom invitation enquiry" + (occasion ? " — " + occasion : ""),
-    message: [
-      "Hello Occazn,",
-      "",
-      "I’d like to enquire about a custom invitation.",
-      "",
-      "Name: " + name,
-      "Occasion: " + occasion,
-      ...(date ? ["Event date: " + date] : []),
-      ...(style ? ["Preferred style: " + style] : []),
-      ...(phone ? ["WhatsApp number: " + phone] : []),
-      ...(details ? ["", "Additional requirements:", details] : []),
-      "",
-      "Thank you!",
-    ].join("\n"),
-  };
-}
-
-export function Enquiry() {
+export function Enquiry({ directDelivery = false }: { directDelivery?: boolean }) {
   const form = useRef<HTMLFormElement>(null);
+  const email = useRef<HTMLInputElement>(null);
+  const phone = useRef<HTMLInputElement>(null);
+  const active = useRef(false);
+  const attempt = useRef<{ contents: string; id: string } | null>(null);
+  const [sending, setSending] = useState(false);
   const [status, setStatus] = useState("");
   const [copyText, setCopyText] = useState("");
 
-  function openDraft(event: FormEvent<HTMLFormElement>) {
+  async function sendEnquiry(currentForm: HTMLFormElement, fields: ReturnType<typeof readEnquiry>) {
+    if (active.current) return;
+
+    if (!fields.email && !fields.whatsapp) {
+      setStatus("Enter your email address or WhatsApp number so we can reply.");
+      email.current?.focus();
+      return;
+    }
+    if (fields.whatsapp && !isValidEnquiryPhone(fields.whatsapp)) {
+      setStatus("Check your WhatsApp number or leave it blank if you’ve entered an email address.");
+      phone.current?.focus();
+      return;
+    }
+
+    active.current = true;
+    setSending(true);
+    setStatus("Sending your enquiry…");
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 12000);
+    try {
+      const website = String(new FormData(currentForm).get("website") ?? "");
+      const submission = { ...fields, website };
+      const contents = JSON.stringify(submission);
+      if (attempt.current?.contents !== contents) {
+        attempt.current = { contents, id: window.crypto.randomUUID() };
+      }
+      const response = await fetch("/api/studio-enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...submission, requestId: attempt.current.id }),
+        signal: controller.signal,
+      });
+      if (response.ok) {
+        currentForm.reset();
+        attempt.current = null;
+        setStatus("Thanks. Your enquiry has been sent to Occazn.");
+      } else if (response.status === 429) {
+        setStatus("Please wait before sending again, or open an email draft.");
+      } else if (response.status === 400) {
+        setStatus("Check your details and contact information, or open an email draft.");
+      } else {
+        setStatus("We couldn’t confirm delivery. Try again or open an email draft.");
+      }
+    } catch {
+      setStatus("We couldn’t confirm delivery. Try again or open an email draft.");
+    } finally {
+      window.clearTimeout(timeout);
+      active.current = false;
+      setSending(false);
+    }
+  }
+
+  function submitEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const { subject, message } = makeEnquiry(event.currentTarget);
+    const fields = readEnquiry(event.currentTarget);
     const channel = (event.nativeEvent as SubmitEvent).submitter?.getAttribute("value");
 
     setCopyText("");
+    if (directDelivery && (!channel || channel === "direct")) {
+      void sendEnquiry(event.currentTarget, fields);
+      return;
+    }
+
+    const { subject, message } = makeEnquiry(fields);
     if (channel === "whatsapp" && studioContact.whatsapp) {
       setStatus("Your enquiry opens as a WhatsApp draft. You can review it before sending.");
       window.location.assign("https://wa.me/" + studioContact.whatsapp + "?text=" + encodeURIComponent(message));
@@ -92,7 +123,7 @@ export function Enquiry() {
 
   async function copyEnquiry() {
     if (!form.current?.reportValidity()) return;
-    const { message } = makeEnquiry(form.current);
+    const { message } = makeEnquiry(readEnquiry(form.current));
     try {
       await navigator.clipboard.writeText(message);
       setCopyText("");
@@ -111,9 +142,10 @@ export function Enquiry() {
           <p>Share a few details about your occasion and the kind of invitation you’re imagining. We’ll talk through the design with you.</p>
           <a className="studio-enquiry-email" href={"mailto:" + studioContact.email}><Mail size={16} aria-hidden="true" />{studioContact.email}</a>
         </div>
-        <form className="studio-enquiry-form" ref={form} onSubmit={openDraft} action={"mailto:" + studioContact.email} method="post" encType="text/plain">
-          <div className="studio-enquiry-fields">
-            <label>Your name <input name="name" autoComplete="name" required pattern={".*\\S.*"} maxLength={90} placeholder="Full name" /></label>
+        <form className="studio-enquiry-form" ref={form} onSubmit={submitEnquiry} action={"mailto:" + studioContact.email} method="post" encType="text/plain">
+          <fieldset className="studio-enquiry-fields" disabled={sending}>
+            <legend className="sr-only">Enquiry details</legend>
+            <label>Your name <input name="name" autoComplete="name" required pattern={".*\\S.*"} maxLength={enquiryLimits.name} placeholder="Full name" /></label>
             <label>Occasion
               <span className="studio-enquiry-select">
                 <select name="occasion" defaultValue="" required>
@@ -133,21 +165,36 @@ export function Enquiry() {
                 <ChevronDown size={16} aria-hidden="true" />
               </span>
             </label>
-            <label className="studio-enquiry-wide">WhatsApp number <span className="studio-input-hint">optional</span>
-              <input name="whatsapp" type="tel" autoComplete="tel" maxLength={36} placeholder="Include your country code" />
+            {directDelivery && (
+              <label>Email <span className="studio-input-hint">or add WhatsApp</span>
+                <input ref={email} name="email" type="email" autoComplete="email" maxLength={enquiryLimits.email} placeholder="you@example.com" />
+              </label>
+            )}
+            <label className={directDelivery ? undefined : "studio-enquiry-wide"}>WhatsApp number <span className="studio-input-hint">{directDelivery ? "or add email" : "optional"}</span>
+              <input ref={phone} name="whatsapp" type="tel" autoComplete="tel" maxLength={enquiryLimits.whatsapp} placeholder="Include your country code" />
             </label>
             <label className="studio-enquiry-wide">Anything else we should know? <span className="studio-input-hint">optional</span>
-              <textarea name="details" rows={3} maxLength={500} placeholder="Venue, colours, music, RSVP, or details you’d love to include" />
+              <textarea name="details" rows={3} maxLength={enquiryLimits.details} placeholder="Venue, colours, music, RSVP, or details you’d love to include" />
             </label>
-          </div>
-          <div className="studio-enquiry-actions">
-            <button className="studio-enquiry-primary" type="submit" name="channel" value="email">Open email draft <ArrowUpRight size={16} aria-hidden="true" /></button>
-            {studioContact.whatsapp && (
-              <button className="studio-enquiry-secondary" type="submit" name="channel" value="whatsapp"><MessageCircle size={16} aria-hidden="true" /> Enquire on WhatsApp</button>
+            {directDelivery && (
+              <div className="studio-enquiry-trap" aria-hidden="true" inert>
+                <label>Leave blank <input name="website" type="text" tabIndex={-1} autoComplete="off" /></label>
+              </div>
             )}
-            <button className="studio-enquiry-secondary" type="button" onClick={copyEnquiry}><Copy size={15} aria-hidden="true" /> Copy enquiry</button>
+          </fieldset>
+          <div className="studio-enquiry-actions">
+            {directDelivery && (
+              <button className="studio-enquiry-primary" type="submit" name="channel" value="direct" disabled={sending} aria-label="Send enquiry">
+                {sending ? "Sending…" : "Send enquiry"} <Send size={16} aria-hidden="true" />
+              </button>
+            )}
+            <button className={directDelivery ? "studio-enquiry-secondary" : "studio-enquiry-primary"} type="submit" name="channel" value="email" disabled={sending}>Open email draft <ArrowUpRight size={16} aria-hidden="true" /></button>
+            {studioContact.whatsapp && (
+              <button className="studio-enquiry-secondary" type="submit" name="channel" value="whatsapp" disabled={sending}><MessageCircle size={16} aria-hidden="true" /> Enquire on WhatsApp</button>
+            )}
+            <button className="studio-enquiry-secondary" type="button" onClick={copyEnquiry} disabled={sending}><Copy size={15} aria-hidden="true" /> Copy enquiry</button>
           </div>
-          <p className="studio-enquiry-note">You can review your draft before you send it.</p>
+          <p className="studio-enquiry-note">{directDelivery ? "Add an email address or WhatsApp number so we can reply." : "You can review your draft before you send it."}</p>
           <p className="studio-enquiry-status" role="status">{status}</p>
           {copyText && (
             <label className="studio-enquiry-copy-preview">
