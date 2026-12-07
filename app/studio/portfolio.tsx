@@ -4,21 +4,20 @@ import Link from "next/link";
 import { ArrowUpRight, Pause, Play, RotateCcw, X } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { creations } from "../creations/collection";
+import { featuredInvitation } from "./featured-invitation";
 import "./portfolio.css";
 
 const flagships = [
   {
     slug: "signature",
     title: "The Signature Experience",
+    href: "/creations/signature",
+    poster: "/studio/flagships/signature.webp",
+    video: "/studio/flagships/signature.mp4",
     description: "Beautifully interactive, elegantly personalized.",
     alt: "Embossed olive doors with a gold monogram seal, from a fictional wedding invitation",
   },
-  {
-    slug: "cinematic",
-    title: "The Cinematic Experience",
-    description: "Your celebration, told through motion.",
-    alt: "A fictional wedding invitation in an illuminated garden filled with flowers",
-  },
+  featuredInvitation,
 ] as const;
 
 type Flagship = (typeof flagships)[number];
@@ -30,7 +29,6 @@ function FlagshipPreview({ flagship }: { flagship: Flagship }) {
   const wantsPlayback = useRef(false);
   const [state, setState] = useState<PreviewState | null>(null);
   const [frameReady, setFrameReady] = useState(false);
-  const base = "/studio/flagships/" + flagship.slug;
   const videoId = "studio-flagship-video-" + flagship.slug;
 
   useEffect(() => {
@@ -66,7 +64,7 @@ function FlagshipPreview({ flagship }: { flagship: Flagship }) {
     wantsPlayback.current = true;
     setState("loading");
     if (!video.getAttribute("src") || state === "error") {
-      video.src = base + ".mp4";
+      video.src = flagship.video;
       video.load();
     }
     if (video.ended) video.currentTime = 0;
@@ -90,7 +88,7 @@ function FlagshipPreview({ flagship }: { flagship: Flagship }) {
         <div className="studio-flagship-halo" aria-hidden="true" data-studio-flagship-drift />
         <img className="studio-flagship-floral" src="/studio/floral-spray.webp" width={540} height={810} alt="" loading="lazy" decoding="async" data-studio-flagship-drift />
         <div className="studio-flagship-screen">
-          <img src={base + ".webp"} alt={flagship.alt} loading="lazy" decoding="async" />
+          <img src={flagship.poster} width={540} height={960} alt={flagship.alt} loading="lazy" decoding="async" />
           <video
             ref={videoRef}
             id={videoId}
@@ -155,7 +153,7 @@ function FlagshipShowcase() {
             <p>{flagship.description}</p>
           </div>
           <FlagshipPreview flagship={flagship} />
-          <Link className="studio-flagship-cta" href={"/creations/" + flagship.slug} prefetch={false} aria-label={`Experience the Invitation · ${flagship.title}`}>
+          <Link className="studio-flagship-cta" href={flagship.href} prefetch={false} aria-label={`Experience the Invitation · ${flagship.title}`}>
             Experience the Invitation <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
         </article>
@@ -190,7 +188,7 @@ export function Portfolio() {
           <h2 id="studio-work-title">
             Every invitation tells <em>a different story.</em>
           </h2>
-          <p>Open a demo invitation to explore its artwork and interactive opening.</p>
+          <p>Open an invitation to explore its artwork and interactive opening.</p>
         </header>
         <FlagshipShowcase />
         <h3 className="studio-work-archive-title" id="studio-work-archive-title">More live invitations</h3>

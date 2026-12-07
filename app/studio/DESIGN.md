@@ -2,7 +2,7 @@
 
 The public homepage introduces the done-for-you invitation service. The organizer workspace still uses the existing product design system.
 
-The homepage uses warm ivory paper, plum ink, lavender, champagne and blush surfaces, and large Cormorant Garamond headings. The hero pairs an in-view Flow film with a tactile stationery composition and tappable fictional invitation. The Signature and Cinematic flagships use recordings captured from their isolated demo copies. Portfolio artwork and demo copy contain no client event details.
+The homepage uses warm ivory paper, plum ink, lavender, champagne and blush surfaces, and large Cormorant Garamond headings. The hero features the Farhan & Fathima video invitation using its existing share cover. The portfolio uses that invitation’s opening film for the cinematic preview and keeps the Signature demo. On mobile, both previews display uncropped in portrait cards with controls below the media.
 
 Use native disclosures for opening and navigation controls. GSAP enhances art and section transitions, while the full page remains readable with JavaScript or motion disabled.
 

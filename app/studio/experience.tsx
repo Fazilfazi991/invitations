@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, MailOpen } from "lucide-react";
 import Image from "next/image";
+import { featuredInvitation } from "./featured-invitation";
 
 const navigation = [["Home", "#home"], ["Our Creations", "#creations"], ["Occasions", "#occasions"], ["How It Works", "#how-it-works"], ["FAQs", "#faqs"]];
 
@@ -34,28 +35,8 @@ export function StudioNav() {
   );
 }
 
-export function InvitationPhone() {
-  return (
-    <div className="studio-phone-group">
-      <details className="studio-phone">
-        <summary aria-label="Open or close the invitation preview">
-          <span className="studio-phone-screen">
-            <span className="studio-phone-art" aria-hidden="true" />
-            <span className="studio-phone-garden" aria-hidden="true" />
-            <span className="studio-phone-cover" aria-hidden="true">
-              <span className="studio-phone-paper"><span className="studio-phone-flap" /><span className="studio-phone-seal"><MailOpen size={17} strokeWidth={1.35} /></span></span>
-              <span>Tap to open</span>
-            </span>
-            <span className="studio-phone-story" aria-hidden="true"><span>The wedding of</span><strong>Amelia<br /><i>&amp;</i><br />Rohan</strong><span className="studio-phone-rule" /><span>14 November 2027</span></span>
-          </span>
-        </summary>
-      </details>
-    </div>
-  );
-}
-
 const experienceCopy = [
-  ["The opening", "A stage for the first moment", "Open an envelope, lift a ribbon, or step into a cinematic scene. Artwork, animation and your choice of music can set the mood.", "View the Cinematic Experience", "/creations/cinematic"],
+  ["The opening", "A stage for the first moment", "Open an envelope, lift a ribbon, or step into a cinematic scene. Artwork, animation and your choice of music can set the mood.", "View Farhan & Fathima’s invitation", featuredInvitation.href],
   ["The details", "Everything guests need", "Give guests a live countdown, clear directions and a simple RSVP. Guests can open and share their invitation from one link.", "View the royal wedding sample", "/creations/royal-wedding"],
   ["The keepsakes", "Make it feel like yours", "Share photos, video and the details of your story within an invitation designed around your celebration.", "View the modern romantic sample", "/creations/modern-romantic"],
   ["The surprise", "A date worth discovering", "Brush away the foil and uncover the date. Little moments like this make the invitation feel like a keepsake guests can open themselves.", "View the Signature Experience", "/creations/signature"],
@@ -190,13 +171,6 @@ export function StudioMotion() {
           });
           root.querySelectorAll("[data-studio-flagship-drift]").forEach((element) => {
             gsap.fromTo(element, { y: -16 }, { y: 16, ease: "none", scrollTrigger: { trigger: element.parentElement, start: "top bottom", end: "bottom top", scrub: 0.55 } });
-          });
-          const hero = root.querySelector(".studio-hero-visual");
-          hero?.querySelectorAll("[data-studio-layer]").forEach((element, index) => {
-            gsap.fromTo(element, { y: 0, scale: 1 }, {
-              y: 17 + index * 12, scale: index === 2 ? 1.1 : 1, ease: "none",
-              scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.55 },
-            });
           });
         });
         revert = () => media.revert();

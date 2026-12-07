@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowDown, ArrowUpRight, MessageCircle } from "lucide-react";
 import { Enquiry, FAQs } from "./studio/enquiry";
 import { Occasions, Portfolio } from "./studio/portfolio";
-import { InvitationPhone, StudioExperience, StudioMotion, StudioNav } from "./studio/experience";
+import { StudioExperience, StudioMotion, StudioNav } from "./studio/experience";
+import { featuredInvitation } from "./studio/featured-invitation";
 import { StudioFilm } from "./studio/film";
 import { isStudioDeliveryConfigured } from "./studio/studio-delivery";
 import { studioContact } from "./studio/studio-contact";
@@ -47,15 +49,23 @@ export default function HomePage() {
                 <a className="studio-text-link" href="#creations">Explore Our Creations <ArrowDown size={16} aria-hidden="true" /></a>
               </div>
             </div>
-            <div className="studio-hero-visual">
-              <StudioFilm film="opening" />
-              <div className="studio-hero-rule" aria-hidden="true" />
-              <div className="studio-hero-folio" data-studio-layer aria-hidden="true"><span>Save<br />the date</span></div>
-              <div className="studio-hero-envelope" data-studio-layer aria-hidden="true"><span /></div>
-              <div className="studio-hero-botanical" data-studio-layer aria-hidden="true" />
-              <div className="studio-hero-petals" aria-hidden="true"><i /><i /><i /><i /></div>
-              <InvitationPhone />
-            </div>
+            <article className="studio-hero-feature" aria-labelledby="studio-hero-feature-title">
+              <Image
+                src={featuredInvitation.cover}
+                alt="Farhan and Fathima’s F & F pearl clasp on ivory silk, with roses in the corners"
+                width={1200}
+                height={630}
+                sizes="(max-width: 760px) 94vw, (max-width: 1300px) 50vw, 640px"
+                priority
+              />
+              <div className="studio-hero-feature-copy">
+                <p className="studio-kicker">Featured wedding invitation</p>
+                <h2 id="studio-hero-feature-title">{featuredInvitation.title}</h2>
+                <Link className="studio-text-link" href={featuredInvitation.href} prefetch={false}>
+                  Open the video invitation <ArrowUpRight size={17} aria-hidden="true" />
+                </Link>
+              </div>
+            </article>
           </div>
         </section>
         <Portfolio />

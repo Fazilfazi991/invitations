@@ -247,6 +247,25 @@
   letter-spacing: -.025em;
 }
 
+@media (width < 47.5rem) {
+  .studio-flagship-art { width: min(100%, 17rem); }
+  .studio-flagship-art .studio-flagship-stage {
+    display: block;
+    height: auto;
+    padding: 0;
+    border-radius: .65rem;
+  }
+  .studio-flagship-stage :is(.studio-flagship-halo, .studio-flagship-floral) { display: none; }
+  .studio-flagship-screen {
+    width: 100%;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .studio-flagship-controls > button::before { height: auto; aspect-ratio: 9 / 16; }
+}
+
 @media (min-width: 47.5rem) {
   .studio-flagship {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);

@@ -88,57 +88,27 @@ body:has(.studio) { overflow: visible; }
 .studio-hero h1 em { display: block; margin-top: .08em; color: var(--studio-plum); font-weight: 500; }
 .studio-hero-description { max-width: 41ch; color: var(--studio-muted); font-size: clamp(.94rem, 1.2vw, 1.065rem); }
 .studio-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.3rem; margin-top: 1.7rem; }
-.studio-hero-visual {
-  position: relative; isolation: isolate; display: grid; place-items: center;
-  min-height: clamp(29rem, 46vw, 39rem);
-  background: #d3ab9a; overflow: hidden; border-top-left-radius: 24% 28%;
+.studio-hero-feature {
+  align-self: center;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--studio-line);
+  border-radius: .95rem;
+  background: var(--studio-paper);
+  box-shadow: 0 .9rem 2.5rem -.9rem #59324a35;
 }
-.studio-hero-image { object-fit: cover; object-position: 60% center; }
+.studio-hero-feature > img { display: block; width: 100%; height: auto; }
+.studio-hero-feature-copy {
+  padding: clamp(.9rem, 2.5vw, 1.5rem) clamp(1rem, 3.2vw, 1.8rem) .75rem;
+  border-top: 1px solid var(--studio-line);
+}
+.studio-hero-feature-copy h2 {
+  margin: .28rem 0 .2rem;
+  font: 500 clamp(2.25rem, 5vw, 3.7rem)/1 var(--studio-serif);
+  letter-spacing: -.035em;
+}
+.studio-hero-feature-copy .studio-text-link { color: var(--studio-plum); }
 .studio-hero-rule { position: absolute; inset: .9rem; border: 1px solid #fff4dc94; pointer-events: none; border-top-left-radius: 23% 27%; }
-.studio-phone-group { position: relative; display: grid; place-items: center; padding: 1.1rem 0; }
-.studio-phone {
-  display: block; position: relative; width: clamp(10.65rem, 18vw, 15.1rem);
-  aspect-ratio: 9/17.5; padding: .36rem; color: #e8ceb0; background: #2d202c;
-  border: 1px solid #573941; border-radius: 1.8rem;
-  box-shadow: .7rem 1.5rem 2.65rem #47253667;
-  touch-action: manipulation;
-}
-.studio-phone::before {
-  position: absolute; z-index: 2; content: ""; inset: .68rem auto auto 50%;
-  translate: -50% 0; width: 2.12rem; height: .32rem; border-radius: 2rem; background: #2d202c;
-}
-.studio-phone summary { display: block; width: 100%; height: 100%; list-style: none; cursor: pointer; border-radius: 1.43rem; }
-.studio-phone summary::-webkit-details-marker { display: none; }
-.studio-phone-screen {
-  display: block; position: relative; width: 100%; height: 100%; overflow: hidden; isolation: isolate;
-  border-radius: 1.43rem; background: #352337;
-}
-.studio-phone-art, .studio-phone-garden { position: absolute; inset: 0; background: url('/studio/creations/royal-wedding.webp') center/cover; }
-.studio-phone-garden {
-  opacity: 0; scale: 1.08; background: url('/studio/creations/cinematic-wedding.webp') center/cover;
-  transition: opacity .75s ease, scale .95s cubic-bezier(.2,.8,.25,1);
-}
-.studio-phone-cover, .studio-phone-story {
-  position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: .85rem; padding: 1rem;
-  font-size: .63rem; font-weight: 670; letter-spacing: .16em; text-transform: uppercase;
-}
-.studio-phone-cover { background: #28152b35; transition: opacity .55s ease; }
-.studio-phone-paper {
-  display: grid; place-items: center; position: relative; isolation: isolate;
-  width: min(100%,9rem); aspect-ratio: 1.52; background: #765471;
-  border: 1px solid #e4c8a7a3; box-shadow: 0 .6rem 1.4rem #26152b70;
-  background-image: linear-gradient(31deg,transparent 49%,#d4b0a255 50%,transparent 51%),linear-gradient(-31deg,transparent 49%,#d4b0a255 50%,transparent 51%);
-}
-.studio-phone-flap { position: absolute; inset: 0; clip-path: polygon(0 0,100% 0,50% 71%); background: #966f8d; transform-origin: top; transition: transform .7s cubic-bezier(.2,.75,.25,1); }
-.studio-phone-seal { z-index: 1; display: grid; place-items: center; width: 2.05rem; height: 2.05rem; border-radius: 50%; background: #e0c09c; color: #533347; border: 3px double #997457; }
-.studio-phone-cover > span:last-child { background: #342239; padding: .24rem .52rem; color: #fff8ed; }
-.studio-phone-story { z-index: 1; opacity: 0; color: #532d49; background: #fff3dd69; transform: translateY(1rem); transition: opacity .7s ease .15s,transform .7s ease .15s; }
-.studio-phone-story strong { font: 400 clamp(2.25rem, 4.1vw, 3.7rem)/.8 "Studio Pinyon", Georgia, serif; letter-spacing: 0; text-transform: none; }
-.studio-phone-story i { font-size: .55em; }
-.studio-phone-rule { width: 2.6rem; height: 1px; background: #a27b6d; }
-.studio-phone[open] .studio-phone-cover { opacity: 0; transition-delay: .2s; }
-.studio-phone[open] .studio-phone-flap { transform: perspective(200px) rotateX(152deg); }
-.studio-phone[open] :is(.studio-phone-garden,.studio-phone-story) { opacity: 1; transform: none; scale: 1; }
 .studio-experience { background: #342339; color: #fff8ee; padding: clamp(3.2rem, 8vw, 7rem) 0; }
 .studio-experience .studio-heading em { color: #e5c9df; }
 .studio-experience-grid { display: grid; grid-template-columns: .85fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); margin-top: clamp(1.8rem, 4vw, 3.5rem); }
@@ -224,8 +194,6 @@ body:has(.studio) { overflow: visible; }
   .studio-hero h1 { margin: .8rem 0 .9rem; font-size: clamp(3.05rem, 11.5vw, 5.2rem); }
   .studio-hero-description { line-height: 1.55; }
   .studio-actions { margin-top: 1.2rem; gap: .45rem 1rem; }
-  .studio-hero-visual { min-height: clamp(21.25rem, 93vw, 32rem); border-top-left-radius: 24% 31%; }
-  .studio-phone { width: clamp(9.85rem, 48vw, 13.5rem); }
   .studio-hero-rule { inset: .65rem; }
   .studio-experience-grid,.studio-process-inner,.studio-why-inner { grid-template-columns: 1fr; }
   .studio-why-image { min-height: 0; aspect-ratio: 4/3; }
