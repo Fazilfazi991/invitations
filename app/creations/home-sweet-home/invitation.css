@@ -267,6 +267,10 @@
   .hc-door {
     aspect-ratio:4/4.35
   }
+  .hc-door:not([open]) .hc-door-call {
+    position:absolute;
+    bottom:29%;
+  }
   .hc-visit {
     grid-template-columns:1fr;
     gap:1.65rem
