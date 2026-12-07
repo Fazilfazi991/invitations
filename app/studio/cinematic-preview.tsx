@@ -51,10 +51,18 @@ export function CinematicPreview() {
     if (!observer) inView.current = true;
     reducedMotion.addEventListener("change", syncPlayback);
     document.addEventListener("visibilitychange", syncPlayback);
+    function otherSound(event: Event) {
+      if ((event as CustomEvent<HTMLVideoElement>).detail === player) return;
+      soundEnabled.current = false;
+      soundtrack?.pause();
+      setAudible(false);
+    }
+    window.addEventListener("occazn:preview-sound", otherSound);
     return () => {
       observer?.disconnect();
       reducedMotion.removeEventListener("change", syncPlayback);
       document.removeEventListener("visibilitychange", syncPlayback);
+      window.removeEventListener("occazn:preview-sound", otherSound);
       player.pause();
       soundtrack.pause();
     };
@@ -88,6 +96,7 @@ export function CinematicPreview() {
       playbackChoice.current = "play";
       startVideo(player);
     }
+    window.dispatchEvent(new CustomEvent("occazn:preview-sound", { detail: player }));
     playMusic(soundtrack);
   }
 

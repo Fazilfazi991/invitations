@@ -10,12 +10,11 @@ export function StudioContactShortcut({ href }: { href: string }) {
     const button = shortcut.current;
     const main = button?.closest(".studio")?.querySelector("main");
     if (!button || !main || !("IntersectionObserver" in window)) return;
-    const watched = main.querySelectorAll("[data-studio-contact-clearance], .studio-flagship-screen, a, button, input, select, textarea, summary, h1, h2, h3");
     const compact = window.matchMedia("(max-width: 760px)");
     let observer: IntersectionObserver | undefined;
 
     function watch() {
-      if (!button) return;
+      if (!button || !main) return;
       observer?.disconnect();
       button.removeAttribute("data-contact-obscured");
       if (!compact.matches) return;
@@ -29,12 +28,17 @@ export function StudioContactShortcut({ href }: { href: string }) {
         }
         button.toggleAttribute("data-contact-obscured", overlapping.size > 0);
       }, { rootMargin: region.map(side => `${Math.round(side)}px`).join(" ") });
-      watched.forEach(element => observer?.observe(element));
+      main.querySelectorAll("[data-studio-contact-clearance], .studio-flagship-screen, a, button, input, select, textarea, summary, h1, h2, h3")
+        .forEach(element => observer?.observe(element));
     }
     watch();
     window.addEventListener("resize", watch);
+    const collection = main.querySelector("[data-studio-collection-grid]");
+    const filters = collection ? new MutationObserver(watch) : undefined;
+    if (collection) filters?.observe(collection, { childList: true });
     return () => {
       observer?.disconnect();
+      filters?.disconnect();
       window.removeEventListener("resize", watch);
     };
   }, []);

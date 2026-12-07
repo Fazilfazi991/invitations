@@ -8,6 +8,8 @@
 .rn-opening{isolation:isolate;position:relative;overflow:hidden;min-height:min(52rem,92svh);display:grid;place-items:end center;background:#173228;color:#fff8e6;padding:3rem 1rem;perspective:1200px}
 .rn-opening::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(transparent 23%,#1f352c40 47%,#132521de);pointer-events:none}
 .rn-hall{position:absolute;z-index:-3;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.04);transition:transform 1.45s ease}
+.rn-flow{z-index:2}
+.rn-flow video{object-position:50% 55%}
 .rn-intro{transition:transform 1.1s .2s ease,opacity .7s .2s ease;transform:translateY(25px);opacity:0;pointer-events:none;text-shadow:0 2px 8px #1c2a20}
 .rn-intro p{font:clamp(1.75rem,5vw,2.65rem)/1.35 Royal Arabic,serif;color:#fff1ca}
 .rn-intro h1{font-size:clamp(4.15rem,11vw,8rem);margin:.3rem 0}

@@ -5,6 +5,7 @@ import { StudioContactShortcut } from "./studio/contact-shortcut";
 import { Enquiry, FAQs } from "./studio/enquiry";
 import { Occasions, Portfolio } from "./studio/portfolio";
 import { StudioExperience, StudioMotion, StudioNav } from "./studio/experience";
+import { availableInvitations } from "./studio/invitations/availability";
 import { StudioFilm } from "./studio/film";
 import { isStudioDeliveryConfigured } from "./studio/studio-delivery";
 import { studioContact } from "./studio/studio-contact";
@@ -57,7 +58,7 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-        <Portfolio />
+        <Portfolio readySlugs={availableInvitations()} />
         <Occasions />
         <StudioExperience />
         <section id="how-it-works" className="studio-process">

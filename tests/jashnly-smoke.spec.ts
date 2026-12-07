@@ -24,8 +24,11 @@ test.describe("Occazn Wedding MVP", () => {
       await page.goto("/");
       await expect(page.getByRole("heading", { name: "Not just an invitation. The first wow of your celebration." })).toBeVisible();
       await expect(page.getByRole("link", { name: "Get Your Custom Invitation" })).toHaveAttribute("href", "#enquire");
-      await expect(page.getByRole("link", { name: /View Live Invitation/i })).toHaveCount(6);
-      await expect(page.getByRole("link", { name: /Experience the Invitation/i })).toHaveCount(2);
+      await expect(page.getByRole("link", { name: /Experience the Invitation/i })).toHaveCount(14);
+      const filters = page.getByRole("group", { name: "Filter invitations by occasion" });
+      await filters.getByRole("button", { name: "Birthday", exact: true }).click();
+      await expect(page.getByRole("link", { name: /Experience the Invitation/i })).toHaveCount(4);
+      await filters.getByRole("button", { name: "All Invitations", exact: true }).click();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 
       await page.goto("/categories?type=birthday");

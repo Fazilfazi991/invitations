@@ -33,7 +33,7 @@ export function BirthdayWonderland() {
             <span className="wland-base" />
             <div className="wland-confetti"><i /><i /><i /><i /><i /><i /></div>
           </div>
-          <button type="button" data-invitation-open onClick={() => setUnboxed(true)} hidden={unboxed}>Open the birthday box</button>
+          <button type="button" data-invitation-open data-invitation-sound="magic" onClick={() => setUnboxed(true)} hidden={unboxed}>Open the birthday box</button>
           <a ref={continueLink} href="#wland-balloons" hidden={!unboxed}>Join the party <ChevronDown aria-hidden="true" size={20} /></a>
         </div>
       </header>

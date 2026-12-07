@@ -40,7 +40,7 @@ export function LittleMiracle() {
           <MoonStar size={28} strokeWidth={1.3} aria-hidden="true" />
           <h1>Little <em>Miracle</em></h1>
           <p>A naming celebration for someone very small and very loved.</p>
-          <button type="button" hidden={opened} data-invitation-open onClick={() => setOpened(true)}>Wake the stars</button>
+          <button type="button" hidden={opened} data-invitation-open data-invitation-sound="magic" onClick={() => setOpened(true)}>Wake the stars</button>
           <a ref={continueLink} href="#lm-name" hidden={!opened}>Follow the starlight <ArrowDown aria-hidden="true" size={17} /></a>
         </div>
       </header>

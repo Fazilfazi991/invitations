@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { GuestTools } from "../../studio/invitations/guest-tools";
+import { FlowOpening } from "../../studio/invitations/flow-opening";
 
 const media = "/studio/collection/the-royal-nikkah";
 const starts = "2028-12-10T11:00:00+05:30";
@@ -39,6 +40,7 @@ export function RoyalNikkah() {
       <header className="rn-opening" data-entered={entered}>
         <img className="rn-hall" src={media + "/hall.webp"} alt="" fetchPriority="high" />
         <div className="rn-doors" aria-hidden="true"><span /><span /></div>
+        <FlowOpening active={entered} path={media} className="rn-flow" />
         <div className="rn-intro">
           <p lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
           <h1>Safiya <em>&amp;</em> Rayyan</h1>

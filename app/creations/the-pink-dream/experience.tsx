@@ -5,6 +5,7 @@ import { ArrowDown, Gift, Sparkles } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { GuestTools } from "../../studio/invitations/guest-tools";
+import { FlowOpening } from "../../studio/invitations/flow-opening";
 
 const artwork = "/studio/collection/the-pink-dream/cover.webp";
 const starts = "2027-04-18T16:00:00+05:30";
@@ -56,9 +57,10 @@ export function PinkDream() {
           <Bow />
           <h1>The Pink <em>Dream</em></h1>
           <p>Sofia’s ninth birthday</p>
-          <button type="button" data-invitation-open onClick={() => setOpened(true)} hidden={opened}>Untie the ribbon</button>
+          <button type="button" data-invitation-open data-invitation-sound="magic" onClick={() => setOpened(true)} hidden={opened}>Untie the ribbon</button>
           <a ref={continueLink} href="#pink-gift" hidden={!opened}>The birthday surprise <ArrowDown size={17} aria-hidden="true" /></a>
         </div>
+        <FlowOpening active={opened} path="/studio/collection/the-pink-dream" className="pink-flow" />
       </header>
       <section className="pink-reveal" id="pink-gift" aria-labelledby="pink-gift-title">
         <div className="pink-pennant" aria-hidden="true" />

@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { ArrowUpRight, Pause, Play, RotateCcw, X } from "lucide-react";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { creations } from "../creations/collection";
+import { useEffect, useRef, useState } from "react";
 import { CinematicPreview } from "./cinematic-preview";
 import { featuredInvitation } from "./featured-invitation";
+import { CollectionGallery } from "./invitations/collection-gallery";
 import "./portfolio.css";
 
 const flagships = [
@@ -180,7 +180,7 @@ function occasionImage(occasion: Occasion) {
   return "/studio/occasions/" + occasion.slug + ".webp";
 }
 
-export function Portfolio() {
+export function Portfolio({ readySlugs }: { readySlugs: readonly string[] }) {
   return (
     <section className="studio-work" id="creations" aria-labelledby="studio-work-title">
       <span id="live-preview" className="studio-work-legacy-anchor" aria-hidden="true" />
@@ -192,34 +192,7 @@ export function Portfolio() {
           <p>Open an invitation to explore its artwork and interactive opening.</p>
         </header>
         <FlagshipShowcase />
-        <h3 className="studio-work-archive-title" id="studio-work-archive-title">More live invitations</h3>
-        <ul className="studio-work-gallery" aria-labelledby="studio-work-archive-title">
-          {creations.map((creation) => (
-            <li
-              key={creation.slug}
-              className="studio-work-tile"
-              style={{
-                "--preview-paper": creation.paper,
-                "--preview-accent": creation.accent,
-              } as CSSProperties}
-            >
-              <Link
-                className="studio-work-link"
-                href={"/creations/" + creation.slug}
-                aria-label={`View Live Invitation · ${creation.title}`}
-                prefetch={false}
-              >
-                <div className="studio-work-image">
-                  <img src={creation.image} alt={creation.alt} loading="lazy" decoding="async" />
-                </div>
-                <div className="studio-work-caption">
-                  <h3>{creation.title}</h3>
-                  <span className="studio-work-action">View Live Invitation <ArrowUpRight size={16} aria-hidden="true" /></span>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {readySlugs.length > 0 && <CollectionGallery readySlugs={readySlugs} />}
       </div>
     </section>
   );
