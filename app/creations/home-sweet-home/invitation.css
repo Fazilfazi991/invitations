@@ -1,0 +1,281 @@
+@font-face {
+  font-family:Welcome Serif;
+  src:url('/studio/fonts/cormorant.woff2') format('woff2');
+  font-weight:300 700;
+  font-display:swap
+}
+
+@font-face {
+  font-family:Welcome Script;
+  src:url('/studio/fonts/pinyon.woff2') format('woff2');
+  font-display:swap
+}
+
+.homecoming {
+  --hc-ink:#293e32;
+  --hc-accent:#923f29;
+  --hc-paper:#fbefda;
+  --hc-serif:"Welcome Serif",Georgia,serif;
+  background:var(--hc-paper);
+  color:var(--hc-ink);
+  font-family:system-ui,sans-serif;
+  min-height:100vh;
+  overflow:clip
+}
+
+.homecoming :focus-visible {
+  outline:2px solid #9b4832;
+  outline-offset:4px
+}
+
+.hc-nav {
+  width:min(90%,81rem);
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  min-height:4rem;
+  border-bottom:1px solid #b5714f55;
+  font-size:.73rem;
+  color:#503a27
+}
+
+.hc-nav a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px
+}
+
+.hc-hero {
+  width:min(90%,81rem);
+  margin:auto;
+  padding:clamp(2.7rem,8vw,7rem) 0 clamp(3rem,9vw,8rem);
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  align-items:center;
+  gap:clamp(1.5rem,6vw,6rem)
+}
+
+.hc-copy h1 {
+  font:600 clamp(4.7rem,11vw,10rem)/.75 var(--hc-serif);
+  letter-spacing:-.062em;
+  margin:.2em 0 .28em
+}
+
+.hc-copy h1 em,.hc-visit h2 em {
+  color:var(--hc-accent);
+  font-weight:500
+}
+
+.hc-copy>p:not(.hc-label) {
+  font:500 clamp(1.2rem,2.8vw,1.65rem)/1.35 var(--hc-serif);
+  max-width:30ch
+}
+
+.hc-label {
+  color:#7a3727;
+  text-transform:uppercase;
+  letter-spacing:.15em;
+  font-weight:660;
+  font-size:.65rem
+}
+
+.hc-note {
+  font:400 clamp(1.65rem,3.8vw,2.75rem)/1.2 "Welcome Script",cursive;
+  color:var(--hc-accent);
+  margin:1.2rem 0 0
+}
+
+.hc-note strong {
+  font-weight:400
+}
+
+.hc-door {
+  aspect-ratio:4/4.4;
+  position:relative;
+  border-radius:48% 48% .4rem .4rem / 28% 28% .4rem .4rem;
+  overflow:hidden;
+  border:1px solid #99634888;
+  isolation:isolate;
+  background:#bd9974
+}
+
+.hc-door summary {
+  position:absolute;
+  inset:0;
+  z-index:2;
+  display:grid;
+  justify-items:center;
+  align-items:end;
+  list-style:none;
+  cursor:pointer;
+  padding:1.1rem;
+  isolation:isolate
+}
+
+.hc-door summary::-webkit-details-marker {
+  display:none
+}
+
+.hc-exterior {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:url('/studio/collection/home-sweet-home/cover.webp') center 56%/cover;
+  transition:transform .92s cubic-bezier(.18,1,.3,1),opacity .5s ease;
+  transform-origin:8% center
+}
+
+.hc-door summary:focus-visible {
+  outline-offset:-7px
+}
+
+.hc-door-call {
+  display:grid;
+  place-items:center;
+  text-align:center;
+  min-height:47px;
+  padding:.55rem 1.25rem;
+  border:1px solid #e7cb9f;
+  border-radius:2px;
+  background:#2e4736;
+  color:#fff6e8;
+  font-size:.75rem;
+  font-weight:650;
+  box-shadow:0 5px 18px #30231560
+}
+
+.hc-door[open] .hc-exterior {
+  transform:perspective(900px) translateX(-10%) rotateY(-100deg);
+  opacity:0
+}
+
+.hc-interior {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,#49331808 63%,#40291755),url('/studio/collection/home-sweet-home/interior.webp') center/cover;
+  animation:hc-arrive .95s cubic-bezier(.2,1,.35,1) both
+}
+
+@keyframes hc-arrive {
+  from {
+    transform:scale(1.13);
+    opacity:.1
+  }
+  to {
+    transform:scale(1);
+    opacity:1
+  }
+}
+
+.hc-inside {
+  position:absolute;
+  z-index:1;
+  top:9%;
+  left:7%;
+  right:7%;
+  text-align:center;
+  background:#fff1dceb;
+  padding:.48em .6em;
+  color:#632d1d;
+  box-shadow:0 4px 14px #28180e30;
+  font:700 1.22rem/1.12 var(--hc-serif);
+  animation:hc-note .7s .24s both
+}
+
+@keyframes hc-note {
+  from {
+    transform:translateY(12px);
+    opacity:0
+  }
+}
+
+.hc-visit {
+  padding:clamp(3.5rem,9vw,8rem) max(5%,calc((100% - 79rem)/2));
+  background:#e6aa87;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:clamp(2rem,10vw,10rem);
+  align-items:end
+}
+
+.hc-visit h2 {
+  font:650 clamp(3.7rem,9vw,8.1rem)/.82 var(--hc-serif);
+  letter-spacing:-.05em;
+  margin:.17em 0 0
+}
+
+.hc-visit h2 em {
+  color:#663121
+}
+
+.hc-visit-details {
+  display:grid;
+  gap:1rem;
+  line-height:1.6;
+  padding:1rem 0;
+  border-top:1px solid #9a5032;
+  border-bottom:1px solid #9a5032;
+  color:#362b20
+}
+
+.hc-footer {
+  text-align:center;
+  padding:clamp(4rem,10vw,9rem) 1.3rem;
+  color:#fbeddb;
+  background:#3d5944
+}
+
+.hc-footer p {
+  font:400 clamp(2.8rem,8vw,7rem)/1.15 "Welcome Script",cursive
+}
+
+.hc-footer small {
+  letter-spacing:.13em
+}
+
+@supports(animation-timeline:view()) {
+  .hc-note {
+    animation:hc-note-scroll linear both;
+    animation-timeline:view();
+    animation-range:entry 10% cover 65%
+  }
+  @keyframes hc-note-scroll {
+    from {
+      transform:rotate(-4deg) translateX(-8px)
+    }
+    to {
+      transform:rotate(1deg) translateX(0)
+    }
+  }
+}
+
+@media(max-width:700px) {
+  .hc-nav {
+    min-height:3.5rem;
+    font-size:.65rem
+  }
+  .hc-hero {
+    grid-template-columns:1fr;
+    padding-top:2.5rem;
+    gap:1.55rem
+  }
+  .hc-copy h1 {
+    font-size:clamp(4.2rem,16vw,6.4rem)
+  }
+  .hc-door {
+    aspect-ratio:4/4.35
+  }
+  .hc-visit {
+    grid-template-columns:1fr;
+    gap:1.65rem
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .homecoming *,.homecoming *::before,.homecoming *::after {
+    animation:none!important;
+    transition:none!important
+  }
+}

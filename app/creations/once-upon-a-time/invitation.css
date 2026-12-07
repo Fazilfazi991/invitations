@@ -1,0 +1,303 @@
+@font-face {
+  font-family:Woodland Serif;
+  src:url('/studio/fonts/cormorant.woff2') format('woff2');
+  font-weight:300 700;
+  font-display:swap
+}
+
+.storybook {
+  --sb-ink:#233c32;
+  --sb-paper:#f8edda;
+  --sb-serif:"Woodland Serif",Georgia,serif;
+  background:#1b312a;
+  color:var(--sb-paper);
+  font-family:system-ui,sans-serif;
+  overflow:clip
+}
+
+.storybook :focus-visible {
+  outline:2px solid #e7ad5f;
+  outline-offset:4px
+}
+
+.sb-nav {
+  min-height:4rem;
+  margin:auto;
+  width:min(91%,81rem);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.6rem;
+  color:#f5e3bc;
+  font-size:.7rem;
+  letter-spacing:.1em
+}
+
+.sb-nav a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px
+}
+
+.sb-forest {
+  position:relative;
+  min-height:min(47rem,87svh);
+  display:grid;
+  place-items:center;
+  text-align:center;
+  isolation:isolate;
+  background:linear-gradient(180deg,#13292044,#12262048 56%,#142a24b5),url('/studio/collection/once-upon-a-time/cover.webp') center 48%/cover
+}
+
+.sb-cover-copy {
+  width:min(94%,45rem);
+  padding:2rem 0 2.8rem;
+  color:#fff3d6;
+  text-shadow:0 3px 24px #14271e
+}
+
+.sb-cover-copy h1 {
+  font:500 clamp(5.5rem,16vw,12rem)/.73 var(--sb-serif);
+  letter-spacing:-.064em;
+  margin:.13em 0 .22em
+}
+
+.sb-cover-copy h1 em {
+  font-weight:500;
+  color:#ffe5ad
+}
+
+.sb-cover-copy p {
+  font-size:.75rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  font-weight:600
+}
+
+.sb-cover-copy a {
+  display:inline-flex;
+  align-items:center;
+  gap:1rem;
+  min-height:47px;
+  padding:.65rem 1.05rem;
+  border:1px solid #e8cf9c99;
+  background:#152c21e0;
+  color:#fff2d1;
+  border-radius:2rem;
+  text-shadow:none;
+  font-size:.87rem
+}
+
+.sb-flies {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:-1
+}
+
+.sb-flies i {
+  position:absolute;
+  width:4px;
+  aspect-ratio:1;
+  background:#ffc875;
+  border-radius:50%;
+  box-shadow:0 0 14px 3px #ffd186;
+  animation:sb-firefly 4s ease-in-out infinite alternate
+}
+
+@keyframes sb-firefly {
+  from {
+    transform:translate(-5px,12px);
+    opacity:.16
+  }
+  to {
+    transform:translate(16px,-14px);
+    opacity:.95
+  }
+}
+
+.sb-reading {
+  background:#e6ddba;
+  color:var(--sb-ink);
+  text-align:center;
+  padding:clamp(3.7rem,9vw,8rem) 0;
+  scroll-margin-top:.8rem
+}
+
+.sb-label {
+  font-size:.66rem;
+  text-transform:uppercase;
+  font-weight:650;
+  letter-spacing:.2em;
+  color:#647354
+}
+
+.sb-reading h2 {
+  font:600 clamp(3.6rem,8vw,7rem)/.88 var(--sb-serif);
+  letter-spacing:-.04em;
+  margin:.13em 0 .39em
+}
+
+.sb-spread {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  width:min(90%,67rem);
+  margin:auto;
+  background:#f6ecd3;
+  border:1px solid #975f3e55;
+  border-radius:.35rem 1rem 1rem .35rem;
+  overflow:hidden;
+  box-shadow:0 1rem 3rem #4b391344;
+  perspective:1100px;
+  text-align:left
+}
+
+.sb-reading:target .sb-spread {
+  transform-origin:50% 0;
+  animation:sb-unbind .75s cubic-bezier(.22,1,.36,1) both
+}
+
+@keyframes sb-unbind {
+  from {
+    transform:perspective(900px) rotateX(-11deg) scale(.975)
+  }
+  to {
+    transform:perspective(900px) rotateX(0) scale(1)
+  }
+}
+
+.sb-page-art {
+  min-height:24rem;
+  background:url('/studio/collection/once-upon-a-time/spread.webp') center/cover;
+  box-shadow:inset -1rem 0 2rem #17291d70
+}
+
+.sb-story-page {
+  display:grid;
+  grid-template-rows:1fr auto;
+  min-height:24rem;
+  padding:clamp(1.4rem,5vw,4.1rem);
+  background:linear-gradient(90deg,#b99a6e42,#fff6e2 16%,#f9eed4)
+}
+
+.sb-leaf {
+  transform-origin:left center;
+  animation:sb-turn .78s cubic-bezier(.22,1,.36,1) both;
+  align-self:center
+}
+
+@keyframes sb-turn {
+  from {
+    transform:rotateY(-42deg) translateX(-5px);
+    opacity:.18
+  }
+  to {
+    transform:rotateY(0);
+    opacity:1
+  }
+}
+
+.sb-leaf h3 {
+  font:600 clamp(2.45rem,5vw,4.6rem)/.92 var(--sb-serif);
+  margin:.2em 0 .28em;
+  letter-spacing:-.04em
+}
+
+.sb-leaf p:not(.sb-label) {
+  max-width:29ch;
+  line-height:1.65;
+  color:#405443
+}
+
+.sb-turns {
+  margin-top:1rem;
+  display:flex;
+  gap:1rem;
+  justify-content:space-between;
+  flex-wrap:wrap
+}
+
+.sb-turns button {
+  min-height:44px;
+  color:#314633;
+  border-bottom:1px solid #677758;
+  font-size:.8rem;
+  font-weight:680
+}
+
+.sb-turns button:disabled {
+  opacity:.42
+}
+
+.sb-footer {
+  display:grid;
+  place-items:center;
+  align-content:center;
+  text-align:center;
+  min-height:27rem;
+  background:linear-gradient(0deg,#1a312a98,#1a312a88),url('/studio/collection/once-upon-a-time/spread.webp') center 56%/cover;
+  color:#fff0cb;
+  padding:2rem
+}
+
+.sb-footer p {
+  font:italic 500 clamp(4rem,10vw,9rem)/.92 var(--sb-serif);
+  text-shadow:0 4px 24px #14251d
+}
+
+.sb-footer small {
+  letter-spacing:.22em;
+  text-transform:uppercase
+}
+
+@supports(animation-timeline:view()) {
+  .sb-page-art {
+    animation:sb-woods linear both;
+    animation-timeline:view();
+    animation-range:entry 0% exit 100%
+  }
+  @keyframes sb-woods {
+    from {
+      background-position:38% center
+    }
+    to {
+      background-position:66% center
+    }
+  }
+}
+
+@media(max-width:670px) {
+  .sb-nav {
+    min-height:3.5rem;
+    font-size:.65rem
+  }
+  .sb-forest {
+    min-height:min(43rem,82svh);
+    background-position:center 44%
+  }
+  .sb-cover-copy h1 {
+    font-size:clamp(4.2rem,17vw,7.75rem)
+  }
+  .sb-spread {
+    grid-template-columns:1fr
+  }
+  .sb-page-art {
+    min-height:12rem;
+    aspect-ratio:1.55;
+    box-shadow:inset 0 -1rem 2rem #17291d40
+  }
+  .sb-story-page {
+    min-height:18rem;
+    gap:.8rem
+  }
+  .sb-footer {
+    min-height:21rem
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .storybook *,.storybook *::before,.storybook *::after {
+    animation:none!important;
+    transition:none!important
+  }
+}

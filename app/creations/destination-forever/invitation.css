@@ -1,0 +1,410 @@
+@font-face {
+  font-family:Ravello Serif;
+  src:url('/studio/fonts/cormorant.woff2') format('woff2');
+  font-weight:300 700;
+  font-display:swap
+}
+
+.destination {
+  --df-blue:#163e5f;
+  --df-cream:#f7edd6;
+  --df-coral:#9b3c38;
+  --df-serif:"Ravello Serif",Georgia,serif;
+  background:var(--df-cream);
+  color:var(--df-blue);
+  font-family:system-ui,sans-serif;
+  min-height:100vh;
+  overflow:clip
+}
+
+.destination :focus-visible {
+  outline:2px solid #a53d46;
+  outline-offset:4px
+}
+
+.df-nav {
+  width:min(91%,82rem);
+  min-height:4.1rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:.7rem;
+  margin:auto;
+  font-size:.7rem;
+  letter-spacing:.07em
+}
+
+.df-nav a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px
+}
+
+.df-hero {
+  position:relative;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  grid-template-rows:1.05fr .7fr;
+  gap:1rem clamp(2rem,6vw,6rem);
+  width:min(91%,81rem);
+  margin:auto;
+  padding:2rem 0 clamp(4rem,9vw,8rem);
+  align-items:end
+}
+
+.df-postcard {
+  position:relative;
+  grid-row:1/3;
+  aspect-ratio:4/4.6;
+  border:clamp(.48rem,1.4vw,.9rem) solid #fdf4df;
+  outline:1px solid #b7895870;
+  background:url('/studio/collection/destination-forever/cover.webp') center/cover;
+  box-shadow:0 1rem 2.5rem #65492530;
+  transform:rotate(-2deg)
+}
+
+.df-caption {
+  position:absolute;
+  bottom:.4rem;
+  left:.4rem;
+  padding:.25rem .45rem;
+  background:#fff3ddeb;
+  color:#274352;
+  font-size:.63rem;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  font-weight:650
+}
+
+.df-title {
+  grid-area:1/2;
+  align-self:center
+}
+
+.df-title h1 {
+  font:650 clamp(4rem,8.6vw,8rem)/.72 var(--df-serif);
+  letter-spacing:-.06em;
+  margin:.22em 0 .32em
+}
+
+.df-title h1 em {
+  display:block;
+  color:#ab454e;
+  font-weight:500
+}
+
+.df-title p:first-child {
+  font-weight:650;
+  font-size:.75rem;
+  letter-spacing:.19em;
+  text-transform:uppercase
+}
+
+.df-title p:last-child {
+  font:560 1.45rem/1.2 var(--df-serif)
+}
+
+.df-passport {
+  position:relative;
+  z-index:2;
+  grid-area:2/2;
+  align-self:start;
+  width:min(100%,18.5rem);
+  min-height:12rem;
+  isolation:isolate;
+  perspective:800px;
+  box-shadow:0 .7rem 1.2rem #6b443f35;
+  transform:rotate(4deg)
+}
+
+.df-passport summary {
+  position:absolute;
+  inset:0;
+  display:grid;
+  align-content:center;
+  justify-items:center;
+  gap:.58rem;
+  padding:1rem;
+  min-height:44px;
+  list-style:none;
+  cursor:pointer;
+  border:1px solid #d6aa60;
+  outline-offset:-6px;
+  background:repeating-linear-gradient(35deg,#1e456033 0 2px,transparent 2px 4px),#22415d;
+  color:#fbdda0;
+  box-shadow:inset 0 0 0 7px #264d6a,inset 0 0 0 8px #bc955c77;
+  transform-origin:left;
+  transition:transform .75s cubic-bezier(.21,1,.36,1);
+  font:600 1.5rem/1.02 var(--df-serif);
+  z-index:1
+}
+
+.df-passport summary::-webkit-details-marker {
+  display:none
+}
+
+.df-pass-crown {
+  font-size:2rem
+}
+
+.df-pass-cta {
+  font:650 .62rem/1.1 system-ui,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.12em
+}
+
+.df-passport[open] summary {
+  inset:auto 0 0;
+  min-height:44px;
+  padding:.45rem;
+  box-shadow:none;
+  border-top:1px solid #c29d6570;
+  background:#22415d;
+  animation:df-cover-flip .7s cubic-bezier(.25,1,.4,1) both
+}
+
+.df-passport[open] summary>span:not(.df-pass-cta) {
+  display:none
+}
+
+@keyframes df-cover-flip {
+  from {
+    transform:rotateY(-75deg)
+  }
+  to {
+    transform:rotateY(0)
+  }
+}
+
+.df-pass-inside {
+  position:absolute;
+  inset:0 0 2.65rem;
+  background:repeating-linear-gradient(90deg,#e2c99822 0 1px,transparent 1px 6px),#fffae7;
+  border:1px solid #9f704a;
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:.85rem;
+  align-items:center;
+  padding:.75rem;
+  font:700 1.13rem/1.12 var(--df-serif);
+  text-align:center
+}
+
+.df-stamp {
+  border:2px double #aa4850;
+  border-radius:50%;
+  padding:.45rem;
+  color:#983d42;
+  font:700 1.25rem/.85 var(--df-serif);
+  transform:rotate(-12deg);
+  animation:df-stamp .42s .22s cubic-bezier(.22,1,.36,1) both
+}
+
+.df-stamp small {
+  font:700 .55rem/1 system-ui,sans-serif;
+  letter-spacing:.1em
+}
+
+@keyframes df-stamp {
+  from {
+    transform:rotate(-22deg) scale(1.55);
+    opacity:0
+  }
+  to {
+    transform:rotate(-12deg) scale(1);
+    opacity:1
+  }
+}
+
+.df-route {
+  padding:clamp(3.2rem,9vw,8rem) max(5%,calc((100% - 64rem)/2));
+  background:#dbe7dd;
+  text-align:center
+}
+
+.df-label {
+  font-weight:650;
+  font-size:.67rem;
+  text-transform:uppercase;
+  letter-spacing:.19em;
+  color:#824147
+}
+
+.df-route h2 {
+  font:640 clamp(3.6rem,9vw,8rem)/.84 var(--df-serif);
+  letter-spacing:-.055em;
+  margin:.18em 0 .35em
+}
+
+.df-track {
+  position:relative;
+  isolation:isolate;
+  max-width:43rem;
+  margin:auto;
+  padding:0 .55rem
+}
+
+.df-track svg {
+  position:absolute;
+  inset:.6rem 0;
+  width:100%;
+  height:80%;
+  z-index:-1;
+  color:#a64c59
+}
+
+.df-track>div {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  align-items:center;
+  gap:.5rem
+}
+
+.df-track button {
+  display:grid;
+  justify-items:center;
+  place-self:center;
+  gap:.3rem;
+  min-width:4.3rem;
+  min-height:44px;
+  background:#dbe7dd;
+  padding:.4rem;
+  color:#214463;
+  font-size:.72rem
+}
+
+.df-track button strong {
+  width:3.55rem;
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  border:1px solid #28536f;
+  border-radius:50%;
+  font:700 1.25rem/1 var(--df-serif);
+  transition:background .2s ease,color .2s ease
+}
+
+.df-track button[aria-pressed=true] strong {
+  background:#224760;
+  color:#fbf0d6
+}
+
+.df-route-note {
+  min-height:3.5rem;
+  margin:1.2rem auto 1.5rem;
+  max-width:36ch;
+  color:#294457;
+  line-height:1.6
+}
+
+.df-ticket {
+  max-width:37rem;
+  margin:auto;
+  text-align:left;
+  background:#fdf2d7;
+  border:1px dashed #ab7056;
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:1rem;
+  padding:clamp(.85rem,3vw,1.75rem)
+}
+
+.df-ticket h3 {
+  font:700 clamp(1.6rem,5vw,2.9rem)/1 var(--df-serif);
+  letter-spacing:-.045em;
+  margin:.18em 0
+}
+
+.df-ticket p {
+  color:#3e5360;
+  font-size:.84rem
+}
+
+.df-ticket-code {
+  border-left:1px dashed #ab7056;
+  padding-left:.8em;
+  font:700 clamp(1.4rem,4vw,2.4rem)/1 var(--df-serif);
+  color:#8e424d
+}
+
+.df-footer {
+  text-align:center;
+  padding:clamp(4rem,9vw,7rem) 1.2rem;
+  background:#224761;
+  color:#fbecce
+}
+
+.df-footer p {
+  font:italic 500 clamp(3.1rem,9vw,7.5rem)/.86 var(--df-serif);
+  margin:.12em 0 .2em
+}
+
+.df-footer small {
+  font-weight:550;
+  letter-spacing:.15em
+}
+
+@supports(animation-timeline:view()) {
+  .df-track svg {
+    animation:df-path linear both;
+    animation-timeline:view();
+    animation-range:entry 0% cover 55%
+  }
+  @keyframes df-path {
+    from {
+      transform:translateX(-20px);
+      opacity:.25
+    }
+    to {
+      transform:translateX(0);
+      opacity:1
+    }
+  }
+}
+
+@media(max-width:760px) {
+  .df-nav {
+    min-height:3.5rem;
+    font-size:.65rem
+  }
+  .df-hero {
+    grid-template-columns:1fr;
+    grid-template-rows:auto auto auto;
+    gap:1.4rem;
+    padding-top:1.65rem
+  }
+  .df-title {
+    grid-area:1/1
+  }
+  .df-title h1 {
+    font-size:clamp(4.15rem,15vw,7rem)
+  }
+  .df-postcard {
+    grid-area:2/1;
+    aspect-ratio:1.14
+  }
+  .df-passport {
+    grid-area:3/1;
+    justify-self:end;
+    margin-top:-4rem;
+    width:min(58%,15rem);
+    min-height:10.4rem
+  }
+  .df-pass-inside {
+    gap:.4rem;
+    font-size:.92rem;
+    padding:.5rem
+  }
+  .df-stamp {
+    font-size:1rem;
+    padding:.3rem
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .destination *,.destination *::before,.destination *::after {
+    animation:none!important;
+    transition:none!important
+  }
+}
