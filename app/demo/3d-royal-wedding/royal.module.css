@@ -52,6 +52,7 @@
   .intro {margin:.95rem auto .7rem}
   .date {margin:.45rem 0 .5rem}
   .screen {width:min(100%,19rem)}
+  .playButton {top:24%; bottom:auto}
   .timeline,.promo {grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.page *{scroll-behavior:auto!important}}
