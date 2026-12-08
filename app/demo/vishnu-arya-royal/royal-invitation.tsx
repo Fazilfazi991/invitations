@@ -47,6 +47,26 @@ function Lamp() {
   );
 }
 
+function BlessingLamp() {
+  const [lit, setLit] = useState(false);
+
+  return (
+    <div className="va-royal-blessing" data-lit={lit}>
+      <div className="va-royal-blessing-light" aria-hidden="true" />
+      <Lamp />
+      {lit && <div className="va-royal-blessing-petals" aria-hidden="true">
+        {Array.from({ length: 7 }, (_, index) => <i key={index} style={{ "--petal": index } as CSSProperties} />)}
+      </div>}
+      <button type="button" aria-disabled={lit} onClick={() => setLit(true)}>
+        {lit ? "Lamp lit" : "Light the lamp"}
+      </button>
+      <p className="va-royal-blessing-message" role="status">
+        {lit && "Thank you for sharing your blessing."}
+      </p>
+    </div>
+  );
+}
+
 function Countdown() {
   const [seconds, setSeconds] = useState<number | null>(null);
 
@@ -77,9 +97,13 @@ function Countdown() {
 }
 
 function Gallery() {
-  const [shown, setShown] = useState(0);
+  const [{ shown, direction }, setSlide] = useState({ shown: 0, direction: 0 });
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const current = images[shown];
-  const cycle = (step: -1 | 1) => setShown((index) => (index + step + images.length) % images.length);
+  const cycle = (step: -1 | 1) => setSlide(({ shown: index }) => ({
+    shown: (index + step + images.length) % images.length,
+    direction: step,
+  }));
 
   return (
     <section className="va-royal-gallery va-royal-paper" aria-labelledby="va-royal-gallery-title">
@@ -88,12 +112,30 @@ function Gallery() {
         <h2 id="va-royal-gallery-title">The wedding courtyard</h2>
         <p>A closer look at the flowers, the doorway and the place where we’ll say our vows.</p>
       </div>
-      <figure className="va-royal-gallery-figure">
-        <div className="va-royal-gallery-art">
+      <figure className="va-royal-gallery-figure" onKeyDown={event => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        cycle(event.key === "ArrowLeft" ? -1 : 1);
+      }}>
+        <div className="va-royal-gallery-art"
+          onTouchStart={event => {
+            const point = event.touches[0];
+            touchStart.current = event.touches.length === 1 && point ? { x: point.clientX, y: point.clientY } : null;
+          }}
+          onTouchCancel={() => { touchStart.current = null; }}
+          onTouchEnd={event => {
+            const start = touchStart.current;
+            touchStart.current = null;
+            const end = event.changedTouches[0];
+            if (!start || !end) return;
+            const x = end.clientX - start.x;
+            const y = end.clientY - start.y;
+            if (Math.abs(x) >= 40 && Math.abs(x) > Math.abs(y) * 1.3) cycle(x < 0 ? 1 : -1);
+          }}>
           {/* Native img keeps the full-resolution artwork and intentional crops across gallery states. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img key={current.src} src={`${media}/${current.src}`} alt={current.alt} loading="lazy" decoding="async"
-            style={{ objectPosition: current.position }}
+            style={{ objectPosition: current.position, "--image-enter": `${direction * 12}px` } as CSSProperties}
             onError={({ currentTarget }) => {
               if (!currentTarget.src.endsWith(current.fallback)) currentTarget.src = `${media}/${current.fallback}`;
             }} />
@@ -191,6 +233,10 @@ export function RoyalKeralaInvitation() {
             scale: 1, rotate: 0, ease: "none",
             scrollTrigger: { trigger: ".va-royal-welcome", start: "top 95%", end: "top 42%", scrub: 0.65 },
           });
+          gsap.from(".va-royal-welcome .va-royal-pookalam-outer b", {
+            opacity: 0, scale: .35, y: 6, stagger: .045, duration: .42, ease: "power2.out",
+            scrollTrigger: { trigger: ".va-royal-welcome", start: "top 84%", once: true },
+          });
           gsap.fromTo(".va-royal-ritual .va-royal-jasmine", { y: -28, rotate: -6 }, {
             y: 18, rotate: 4, ease: "none",
             scrollTrigger: { trigger: ".va-royal-ritual", start: "top bottom", end: "bottom top", scrub: 1 },
@@ -207,9 +253,9 @@ export function RoyalKeralaInvitation() {
             clipPath: "inset(0 0 0 0 round 46% 46% 0 0 / 36% 36% 0 0)", ease: "none",
             scrollTrigger: { trigger: ".va-royal-gallery", start: "top 90%", end: "center 60%", scrub: 0.65 },
           });
-          gsap.fromTo(".va-royal-lamp-halo", { opacity: 0.15, scale: 0.7 }, {
-            opacity: 1, scale: 1.15, ease: "none",
-            scrollTrigger: { trigger: ".va-royal-closing", start: "top bottom", end: "top 34%", scrub: 0.6 },
+          gsap.fromTo(".va-royal-venue-image", { y: -18 }, {
+            y: 18, ease: "none",
+            scrollTrigger: { trigger: ".va-royal-venue", start: "top bottom", end: "bottom top", scrub: 0.8 },
           });
         });
       }, stage);
@@ -381,7 +427,7 @@ export function RoyalKeralaInvitation() {
         <RsvpSample />
 
         <footer className="va-royal-closing">
-          <Lamp />
+          <BlessingLamp />
           <h2>Thank you for being part of our day</h2>
           <p>With love from both our families,</p>
           <span>Vishnu <em>&amp;</em> Arya</span>
