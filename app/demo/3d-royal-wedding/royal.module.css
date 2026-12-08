@@ -1,58 +1,98 @@
 .page {
-  --royal-gold:#eec783; --royal-paper:#fff4da; --royal-muted:#d5c6a7;
-  color:var(--royal-paper);
-  background:radial-gradient(ellipse at 75% 15%,#173a32 0,transparent 55%),#071b18;
-  min-height:100svh; width:100%; font-family:system-ui,sans-serif;
+  --gold:#edc88b; --paper:#fff2d7; --muted:#d5c5a7;
+  min-height:100svh; width:100%; overflow:clip;
+  background:radial-gradient(ellipse at 76% 0,#18382d 0,transparent 38rem),#081d18;
+  color:var(--paper); font-family:system-ui,sans-serif;
+  padding-bottom:4rem;
 }
-.masthead,.hero,.details,.venue,.footer {width:min(100% - 2.5rem,68rem); margin-inline:auto}
-.masthead {display:flex; align-items:center; justify-content:space-between; min-height:4rem; gap:1rem; border-bottom:1px solid #ddaf6a44}
-.masthead span,.eyebrow {font-size:.72rem; font-weight:650; text-transform:uppercase; letter-spacing:.19em; color:var(--royal-gold)}
-.brand {font:1.55rem Georgia,serif; color:var(--royal-paper); text-decoration:none}
-.hero {display:grid; grid-template-columns:1.25fr .75fr; align-items:center; gap:clamp(2rem,7vw,6.5rem); padding-block:clamp(2.4rem,8vw,6rem)}
-.copy {max-width:36rem}
-.ornament {font-size:1.9rem; color:var(--royal-gold); display:inline-block; margin-bottom:.55rem}
-.eyebrow {margin:0 0 .8rem; line-height:1.55}
-.copy h1,.details h2,.venue h2 {font:400 clamp(2.65rem,7vw,6.15rem)/.98 Georgia,serif; letter-spacing:-.06em; margin:0; text-wrap:balance}
-.copy h1 em {color:var(--royal-gold); font-weight:400}
-.intro {font-size:clamp(1rem,1.65vw,1.2rem); color:var(--royal-muted); margin:1.3rem 0 1.15rem; line-height:1.55; max-width:29rem}
-.date {font-weight:600; margin:.6rem 0 1.35rem; color:var(--royal-paper); font-size:.95rem; line-height:1.6}
-.date span,.screen p span {color:var(--royal-gold); margin-inline:.2rem}
-.textLink,.footer a {color:var(--royal-gold); text-underline-offset:.3em; font-size:.92rem; display:inline-block; padding-block:.55rem}
-.screen {width:min(100%,21rem); margin-inline:auto; text-align:center}
-.screen p {color:var(--royal-muted); font-size:.75rem; margin:.8rem 0 0}
-.player {position:relative; aspect-ratio:9/16; overflow:hidden; border-radius:1.2rem; background:#0d241d; border:1px solid #ddaf6aa3; box-shadow:0 22px 60px #020e0c80}
+.masthead,.chapter,.venue,.footer {width:min(calc(100% - 2.5rem),69rem); margin-inline:auto}
+.masthead {min-height:4rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; border-bottom:1px solid #d9a86650}
+.masthead span,.eyebrow {color:var(--gold); font-size:.69rem; letter-spacing:.17em; text-transform:uppercase; font-weight:660}
+.brand {font:1.5rem Georgia,serif; text-decoration:none; color:inherit}
+.chapter {padding-block:clamp(1.25rem,5vw,4rem); scroll-margin-top:1rem; border-bottom:1px solid #dcad7045}
+.folio {
+  --panel:#123329; --ink:#fff1d3; --ink-muted:#e0d0ae; --accent:#f1ce90; --rule:#f1ce9060;
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1rem,4.5vw,4rem); align-items:center;
+  position:relative; overflow:hidden; padding:clamp(1.2rem,4vw,3.2rem);
+  background:radial-gradient(ellipse at 95% 0,#ffffff0d 0,transparent 62%),var(--panel);
+  border:1px solid var(--rule); outline:1px solid var(--rule); outline-offset:-7px; border-radius:1.25rem;
+  color:var(--ink);
+}
+.chapter[data-tone=paper] .folio {--panel:#f8eacb; --ink:#372211; --ink-muted:#604c32; --accent:#73521f; --rule:#a1875555}
+.chapter[data-tone=rose] .folio {--panel:#512936; --ink:#fff0dc; --ink-muted:#f0d0c4; --accent:#f7cb9a; --rule:#eec69a65}
+.chapter[data-tone=night] .folio {--panel:#1e1b38; --ink:#fff1d9; --ink-muted:#dfcedc; --accent:#f3c997; --rule:#ddbe9365}
+.cover .folio {padding:clamp(1.5rem,4vw,3.4rem)}
+.copy {position:relative; z-index:1; padding:clamp(.5rem,2.5vw,2rem)}
+.chapterNumber {color:var(--accent); font-size:.7rem; font-weight:700; letter-spacing:.18em; margin:0 0 clamp(.9rem,3vw,2.25rem)}
+.chapterNumber span {font-size:1.1rem; line-height:1; margin-right:.35rem; vertical-align:middle}
+.eyebrow {margin:0 0 .8rem; line-height:1.45}
+.copy .eyebrow {color:var(--accent)}
+.copy h1,.copy h2,.venue h2 {font:400 clamp(2.7rem,5.7vw,5.6rem)/.99 Georgia,serif; letter-spacing:-.065em; text-wrap:balance; margin:0}
+.copy h1 em {color:var(--accent); font-weight:400}
+.copy h2 {font-size:clamp(2.5rem,5vw,4.75rem)}
+.detail {font-size:clamp(.98rem,1.65vw,1.2rem); line-height:1.58; color:var(--ink-muted); margin:1rem 0; max-width:29rem}
+.date {font-size:.93rem; line-height:1.55; font-weight:650; color:var(--ink); margin:.8rem 0}
+.open {display:inline-flex; min-height:44px; align-items:center; gap:.65rem; border-radius:99px; background:#ffe5a9; color:#142820; border:1px solid #ffecc3; padding:.52rem .93rem; margin-top:.5rem; text-decoration:none; font-size:.88rem; font-weight:700; box-shadow:0 7px 22px #001a1660}
+.open:hover {background:#fff0c6}
+.illustration {position:relative; width:min(100%,27rem); justify-self:center; aspect-ratio:3/4; overflow:hidden; background:#14251d; border:1px solid var(--rule); border-radius:.85rem; box-shadow:0 16px 44px #110b0828}
+.cover .illustration {aspect-ratio:4/5}
+.poster,.sceneVideo {position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 46%}
+.sceneVideo {opacity:0; pointer-events:none; transition:opacity .34s ease}
+.illustration[data-playing=true] .sceneVideo {opacity:1}
+.chapter[data-current=true] .copy {animation:royal-reveal .68s ease-out both}
+@keyframes royal-reveal {from{transform:translateY(8px);opacity:.76}to{transform:translateY(0);opacity:1}}
+@media(min-width:721px) {
+  .chapter:nth-of-type(even) .illustration {grid-column:1; grid-row:1}
+  .chapter:nth-of-type(even) .copy {grid-column:2; grid-row:1}
+}
+.venue {padding:clamp(2.4rem,6vw,5rem) 0}
+.venue h2 {font-size:clamp(2.4rem,5vw,4.4rem); margin-bottom:1rem}
+.venue p:not(.eyebrow) {color:var(--muted); line-height:1.55; margin:.45rem 0}
+.venue .note {font-size:.8rem; margin-top:1rem!important}
+.actions {display:flex; flex-wrap:wrap; gap:.55rem; margin-top:1.2rem}
+.actions a {display:inline-flex; align-items:center; min-height:44px; border:1px solid #ddaf6a77; color:var(--paper); padding:.5rem .85rem; border-radius:99px; font-size:.86rem; text-decoration:none}
+.actions a:hover,.controls button:hover {background:#ddaf6a25}
+.fullFilm {border-top:1px solid #ddaf6a65; margin-top:1.9rem; padding:1rem 0 0; max-width:42rem}
+.fullFilm summary {cursor:pointer; color:var(--gold); min-height:44px; line-height:1.5}
+.fullFilm summary span {color:var(--muted); margin-left:.5rem; font-size:.8rem}
+.footer {padding-top:1.15rem; border-top:1px solid #ddaf6a65}
+.footer a {color:var(--gold); font-size:.9rem; text-underline-offset:.3em}
+.controls {
+  position:fixed; right:max(1rem,env(safe-area-inset-right)); bottom:max(.8rem,env(safe-area-inset-bottom)); z-index:20;
+  display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.4rem; max-width:calc(100% - 2rem);
+  border:1px solid #ebc27f64; border-radius:.8rem; background:#0b211cf2; box-shadow:0 7px 25px #0007; padding:.25rem;
+}
+.controls button {background:transparent; color:#fff2d7; border:0; border-radius:.55rem; padding:.45rem .6rem; min-height:2.65rem; cursor:pointer; font-size:.8rem}
+.controls button[aria-pressed=true] {background:#ddaf6a25; color:#ffd78c}
+.controls audio {display:none}
+.page :is(a,button,summary,video):focus-visible,.promo a:focus-visible {outline:3px solid #dd9c27; outline-offset:3px}
+.player {position:relative; aspect-ratio:9/16; width:min(100%,22rem); margin-inline:auto; overflow:hidden; border-radius:1.2rem; background:#0d241d; border:1px solid #ddaf6aa3}
 .player video {width:100%; height:100%; object-fit:contain; display:block}
-.playButton,.fail {position:absolute; bottom:8%; left:50%; transform:translateX(-50%); max-width:95%; border:1px solid #f4d699; color:#102822; background:#fff0c9; border-radius:99px; padding:.8rem 1.05rem; font:650 .9rem/1.2 system-ui,sans-serif; text-wrap:nowrap; cursor:pointer; box-shadow:0 8px 25px #0006}
+.playButton,.fail {position:absolute; bottom:8%; left:50%; transform:translateX(-50%); max-width:95%; border:1px solid #f4d699; color:#102822; background:#fff0c9; border-radius:99px; padding:.8rem 1.05rem; font:650 .9rem/1.2 system-ui,sans-serif; white-space:nowrap; cursor:pointer; box-shadow:0 8px 25px #0006}
 .playButton span {margin-right:.3rem; font-size:.78em}
-.fail {text-wrap:wrap; border-radius:.6rem; width:max-content; text-align:center}
-.details,.venue {border-top:1px solid #ddaf6a44; padding-block:clamp(2.4rem,6vw,4.5rem); scroll-margin-top:1.5rem}
-.details h2,.venue h2 {font-size:clamp(2.3rem,5vw,4rem); letter-spacing:-.04em}
-.timeline {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; padding:0; margin:1.7rem 0 0; list-style:none}
-.timeline li {display:flex; align-items:center; gap:.9rem; border:1px solid #ddaf6a44; background:#ffffff05; border-radius:.75rem; padding:1rem; min-width:0}
-.index {font-size:.75rem; color:var(--royal-gold); min-width:2.15rem; height:2.15rem; border:1px solid #ddaf6a55; border-radius:50%; display:grid; place-items:center}
-.timeline h3 {font:400 1.35rem/1.15 Georgia,serif; margin:0 0 .3rem}
-.timeline time,.venue p:not(.eyebrow) {color:var(--royal-muted); font-size:.9rem; line-height:1.55}
-.venue p {margin:.5rem 0}
-.venue .note {font-size:.82rem; margin-block:1rem}
-.actions {display:flex; flex-wrap:wrap; gap:.55rem; margin-top:1rem}
-.actions a {display:inline-flex; align-items:center; min-height:44px; border:1px solid #ddaf6a70; padding:.5rem .85rem; color:var(--royal-paper); border-radius:99px; text-decoration:none; font-size:.86rem}
-.actions a:hover {background:#ddaf6a22}
-.footer {padding-block:1.3rem; border-top:1px solid #ddaf6a44}
-.page :is(a,button,video):focus-visible,.promo a:focus-visible {outline:3px solid #f8cd77; outline-offset:4px}
-.promo {margin:clamp(1.5rem,4vw,3rem) auto; max-width:100%; display:grid; grid-template-columns:1fr auto; align-items:center; color:var(--royal-paper,#fff4da); gap:1rem 1.8rem; padding:clamp(1.4rem,4vw,2.5rem); border-radius:1rem; border:1px solid #b7814777; background:radial-gradient(ellipse at 97% 4%,#234c42 0,transparent 60%),#102b26}
+.fail {white-space:normal; border-radius:.6rem; width:max-content; text-align:center}
+.promo {margin:clamp(1.5rem,4vw,3rem) auto; max-width:100%; display:grid; grid-template-columns:1fr auto; align-items:center; color:#fff4da; gap:1rem 1.8rem; padding:clamp(1.4rem,4vw,2.5rem); border-radius:1rem; border:1px solid #b7814777; background:radial-gradient(ellipse at 97% 4%,#234c42 0,transparent 60%),#102b26}
 .promo p {margin:0 0 .5rem; font-size:.69rem; color:#eec783; text-transform:uppercase; letter-spacing:.17em}
 .promo h2 {font:400 clamp(1.65rem,3.8vw,2.6rem)/1.12 Georgia,serif; margin:0; letter-spacing:-.035em}
 .promo a {font-size:.92rem; color:#fff4da; text-underline-offset:.25em; display:inline-block; padding:.65rem 0}
-@media(max-width:680px) {
-  .masthead,.hero,.details,.venue,.footer {width:calc(100% - 2rem)}
+@media(max-width:720px) {
+  .masthead,.chapter,.venue,.footer {width:calc(100% - 1.75rem)}
+  .masthead {min-height:3.5rem}
   .masthead span {font-size:.63rem; text-align:right; letter-spacing:.1em}
-  .hero {grid-template-columns:1fr; gap:1.35rem; padding-top:2rem}
-  .copy {text-align:center; margin-inline:auto}
-  .copy h1 {font-size:clamp(2.7rem,10.6vw,5rem)}
-  .intro {margin:.95rem auto .7rem}
-  .date {margin:.45rem 0 .5rem}
-  .screen {width:min(100%,19rem)}
-  .playButton {top:24%; bottom:auto}
-  .timeline,.promo {grid-template-columns:1fr}
+  .folio {grid-template-columns:1fr; padding:.85rem; gap:0}
+  .copy {grid-row:2; padding:1rem .5rem .65rem; text-align:center}
+  .illustration {grid-row:1; aspect-ratio:4/4.6; width:100%}
+  .detail {margin:.8rem auto; max-width:26rem}
+  .chapterNumber {margin-bottom:.5rem}
+  .cover .folio {display:block; padding:0; outline:0}
+  .cover .illustration {aspect-ratio:9/16; max-height:83svh; min-height:27rem; border:0; border-radius:0}
+  .cover .copy {position:absolute; inset:auto 0 0; padding:3.5rem .75rem 1.45rem; background:linear-gradient(transparent,#071d17eb 38%,#071d17 94%); color:#fff2d7}
+  .cover .copy h1 {font-size:clamp(2.45rem,10vw,4rem)}
+  .cover .detail {margin:.65rem auto .5rem; font-size:.88rem}
+  .cover .date {font-size:.81rem; margin:.55rem 0}
+  .promo {grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){.page *{scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce) {
+  .page * {scroll-behavior:auto!important; animation:none!important; transition:none!important}
+  .sceneVideo {display:none}
+}

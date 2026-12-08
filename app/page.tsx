@@ -63,7 +63,7 @@ export default function HomePage() {
         <div className="studio-container">
           <section className={royal.promo} aria-labelledby="studio-royal-title">
             <div><p>3D Cinematic Invitations</p><h2 id="studio-royal-title">The Royal Wedding Story</h2></div>
-            <a href="/demo/3d-royal-wedding">Watch the 3D invitation <span aria-hidden="true">↗</span></a>
+            <a href="/demo/3d-royal-wedding">Open the 3D invitation <span aria-hidden="true">↗</span></a>
           </section>
         </div>
         <Occasions />
