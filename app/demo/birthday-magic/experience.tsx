@@ -405,6 +405,7 @@ export function BirthdayExperience() {
           <p className={styles.eyebrow}>With love, Kiara</p>
           <h2 id="birthday-farewell">See you for cake.</h2>
           <p>Save a little room for frosting and a lot of birthday magic.</p>
+          <a className={`${styles.secondary} ${styles.share}`} href={`https://wa.me/?text=${encodeURIComponent("Kiara is turning five! Open her birthday invitation: https://occazn.com/demo/birthday-magic")}`} target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
         </footer>
       </main>
 

@@ -217,11 +217,11 @@
   background: transparent;
 }
 .balloons button:nth-child(2n) { margin-top: clamp(.7rem, 3vw, 2.3rem); }
-[data-color="rose"] { --balloon: #dc91aa; --shine: #ffedf0; --shade: #a75176; }
-[data-color="lilac"] { --balloon: #c3a8d9; --shine: #f9ecff; --shade: #8864aa; }
-[data-color="apricot"] { --balloon: #ecad9e; --shine: #ffede0; --shade: #b96665; }
-[data-color="pearl"] { --balloon: #eadabd; --shine: #fff7dc; --shade: #a38a5e; }
-[data-color="orchid"] { --balloon: #d7a1c1; --shine: #fdeef5; --shade: #9a5f93; }
+.invite [data-color="rose"] { --balloon: #dc91aa; --shine: #ffedf0; --shade: #a75176; }
+.invite [data-color="lilac"] { --balloon: #c3a8d9; --shine: #f9ecff; --shade: #8864aa; }
+.invite [data-color="apricot"] { --balloon: #ecad9e; --shine: #ffede0; --shade: #b96665; }
+.invite [data-color="pearl"] { --balloon: #eadabd; --shine: #fff7dc; --shade: #a38a5e; }
+.invite [data-color="orchid"] { --balloon: #d7a1c1; --shine: #fdeef5; --shade: #9a5f93; }
 .balloon {
   position: relative;
   display: block;
@@ -381,6 +381,7 @@
 }
 .closingButterfly { width: 4.5rem; margin-bottom: .9rem; rotate: -13deg; }
 .closing > p:last-child { width: min(100%, 24rem); }
+.closing .share { margin-top: .75rem; text-decoration: none; }
 .thread { height: 2rem; width: 1px; background: #986b7e; position: absolute; top: 0; left: 50%; }
 .soundToggle {
   position: fixed;
