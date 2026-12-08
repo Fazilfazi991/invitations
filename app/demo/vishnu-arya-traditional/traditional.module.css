@@ -60,7 +60,6 @@
   height: 100svh;
   overflow: hidden;
   color: var(--milk);
-  background: #321811;
   place-items: center;
 }
 
@@ -388,7 +387,7 @@
 @media (min-width: 48rem) {
   .heroScene img, .film { object-fit: contain; }
   .doorLeft, .doorRight { background-size: 56.25svh 100svh; }
-  .gate, .hero { background: radial-gradient(ellipse at center, #793e2b, #321811 80%); }
+  .hero { background: radial-gradient(ellipse at center, #793e2b, #321811 80%); }
 }
 
 @media (max-width: 24rem) {
