@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Occazn//Cinematic Demo//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:3d-royal-wedding-demo-20270221@occazn.com
+DTSTAMP:20261208T000000Z
+DTSTART:20270221T053000Z
+DTEND:20270221T063000Z
+SUMMARY:Demo: Arjun and Ananya wedding ceremony
+LOCATION:Kottayam\, Kerala
+DESCRIPTION:Sample calendar entry from a fictional Occazn demo. This is not a real event.
+URL:https://occazn.com/demo/3d-royal-wedding
+END:VEVENT
+END:VCALENDAR

@@ -11,6 +11,7 @@ import { isStudioDeliveryConfigured } from "./studio/studio-delivery";
 import { studioContact } from "./studio/studio-contact";
 import "./studio/studio.css";
 import "./studio/premiere.css";
+import royal from "./demo/3d-royal-wedding/royal.module.css";
 
 const title = "Occazn | Custom Digital Invitation Studio";
 const description = "Occazn designs personalized, interactive digital invitations for weddings and special celebrations. Explore our creations and enquire about a custom invitation.";
@@ -59,6 +60,12 @@ export default function HomePage() {
           </div>
         </section>
         <Portfolio readySlugs={availableInvitations()} />
+        <div className="studio-container">
+          <section className={royal.promo} aria-labelledby="studio-royal-title">
+            <div><p>3D Cinematic Invitations</p><h2 id="studio-royal-title">The Royal Wedding Story</h2></div>
+            <a href="/demo/3d-royal-wedding">Watch the 3D invitation <span aria-hidden="true">↗</span></a>
+          </section>
+        </div>
         <Occasions />
         <StudioExperience />
         <section id="how-it-works" className="studio-process">
