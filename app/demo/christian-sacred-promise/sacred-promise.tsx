@@ -119,11 +119,12 @@ export function SacredPromise() {
   }
 
   function openDoors(skip = false) {
+    const playEntrance = !skip && matchMedia(motionQuery).matches;
     if (phaseRef.current === "cover") {
       playMusic();
-      cue("bells");
+      if (playEntrance) cue("bells");
     } else if (!skip) return;
-    if (skip || !matchMedia(motionQuery).matches) { unlock(); return; }
+    if (!playEntrance) { unlock(); return; }
     transition("loading");
     const film = player.current;
     if (!film || film.error || !film.canPlayType("video/mp4")) { drawDoors(); return; }

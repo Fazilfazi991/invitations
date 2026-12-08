@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import styles from "./heaven.module.css";
 
 export const media = "/invitations/christian-heaven-forever";
-type Phase = "closed" | "loading" | "film" | "veil" | "open";
+type Phase = "closed" | "loading" | "film" | "dissolving" | "veil" | "open";
 const motion = "(prefers-reduced-motion: no-preference)";
 
 export function HeavenExperience({ children }: { children: ReactNode }) {
@@ -36,6 +36,11 @@ export function HeavenExperience({ children }: { children: ReactNode }) {
     film.current?.pause();
     stage("veil");
     timer.current = window.setTimeout(complete, 650);
+  }
+  function dissolve() {
+    if (livePhase.current !== "film") return;
+    stage("dissolving");
+    timer.current = window.setTimeout(complete, 320);
   }
   function play() {
     const player = music.current;
@@ -145,11 +150,11 @@ export function HeavenExperience({ children }: { children: ReactNode }) {
           <div className={styles.gateStage}>
             <div className={styles.gateArtwork} aria-hidden="true" />
             <video ref={film} muted playsInline preload="metadata" aria-hidden="true"
-              onError={veil} onEnded={complete} onPlaying={event => {
+              onError={veil} onEnded={dissolve} onPlaying={event => {
                 if (livePhase.current !== "loading") return;
                 stage("film");
                 const duration = event.currentTarget.duration;
-                timer.current = window.setTimeout(complete, Number.isFinite(duration) ? duration * 1000 + 800 : 9000);
+                timer.current = window.setTimeout(dissolve, Number.isFinite(duration) ? duration * 1000 + 800 : 9000);
               }} />
           </div>
           {phase === "closed" && <>
