@@ -163,6 +163,52 @@ function FlagshipShowcase() {
   );
 }
 
+function KeralaWeddingShowcase() {
+  const video = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const player = video.current;
+    if (!player) return;
+    const pauseWhenHidden = () => { if (document.hidden) player.pause(); };
+    const observer = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < .2) player.pause();
+    }, { threshold: .2 });
+    observer?.observe(player);
+    document.addEventListener("visibilitychange", pauseWhenHidden);
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", pauseWhenHidden);
+    };
+  }, []);
+
+  return (
+    <section className="studio-kerala-showcase" id="kerala-weddings" aria-labelledby="studio-kerala-title">
+      <div className="studio-kerala-showcase-copy">
+        <h3 id="studio-kerala-title">Kerala Wedding Invitations</h3>
+        <p className="studio-kerala-showcase-price">Starting at <strong>₹499</strong></p>
+        <ul aria-label="Explore Vishnu and Arya’s invitation designs">
+          <li><Link href="/demo/vishnu-arya-royal" prefetch={false}>Royal Kerala Wedding <ArrowUpRight size={16} aria-hidden="true" /></Link></li>
+          <li><Link href="/demo/vishnu-arya-traditional" prefetch={false}>Traditional Love Story <ArrowUpRight size={16} aria-hidden="true" /></Link></li>
+        </ul>
+      </div>
+      <video
+        ref={video}
+        className="studio-kerala-showcase-video"
+        data-studio-contact-clearance
+        aria-label="Showcase of both Vishnu and Arya wedding invitations"
+        poster="/studio/kerala-weddings/showcase.webp"
+        src="/studio/kerala-weddings/showcase.mp4"
+        controls
+        playsInline
+        muted
+        preload="none"
+        width={720}
+        height={1280}
+      />
+    </section>
+  );
+}
+
 const occasions = [
   { slug: "wedding", name: "Wedding", alt: "Gold wedding bands on embossed ivory stationery beside a white rose" },
   { slug: "engagement", name: "Engagement", alt: "An engagement ring and ivory ribbon on a blush envelope" },
@@ -192,6 +238,7 @@ export function Portfolio({ readySlugs }: { readySlugs: readonly string[] }) {
           <p>Open an invitation to explore its artwork and interactive opening.</p>
         </header>
         <FlagshipShowcase />
+        <KeralaWeddingShowcase />
         {readySlugs.length > 0 && <CollectionGallery readySlugs={readySlugs} />}
       </div>
     </section>
