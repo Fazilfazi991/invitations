@@ -1,6 +1,45 @@
 import type { CSSProperties } from "react";
 import styles from "./birthday.module.css";
 
+export function ReleaseRibbon() {
+  return (
+    <svg viewBox="0 0 180 132" className={styles.releaseRibbon} aria-hidden="true">
+      <defs>
+        <linearGradient id="birthday-gift-ribbon" x1="0" x2=".85" y1=".12" y2="1">
+          <stop stopColor="#ae626f" /><stop offset=".5" stopColor="#eb9da7" /><stop offset=".7" stopColor="#f7bbc0" /><stop offset="1" stopColor="#be727a" />
+        </linearGradient>
+      </defs>
+      <path d="M93 38c-23 3-24 30-50 34-13 2-22 1-29 10l3 11c12-9 18-7 31-9 26-4 33-31 46-34Z" fill="url(#birthday-gift-ribbon)" />
+      <path d="M87 37c23 4 29 22 55 26 14 2 20 8 25 15l-5 10c-8-11-14-11-26-13-27-5-32-24-50-26Z" fill="url(#birthday-gift-ribbon)" />
+    </svg>
+  );
+}
+
+export function GardenRibbon() {
+  return (
+    <svg viewBox="0 0 1000 165" preserveAspectRatio="none" className={styles.gardenRibbon} aria-hidden="true" data-birthday-silk>
+      <defs>
+        <linearGradient id="birthday-ribbon" x1="0" x2=".08" y1="0" y2="1" gradientUnits="objectBoundingBox">
+          <stop stopColor="#b779aa" /><stop offset=".32" stopColor="#edbbd7" /><stop offset=".49" stopColor="#fff0e7" />
+          <stop offset=".65" stopColor="#dc9bbc" /><stop offset="1" stopColor="#9d6797" />
+        </linearGradient>
+      </defs>
+      <path d="M-30 129C122 43 236 22 421 67s278 70 420 6c54-24 106-48 190-55v21c-68 5-124 27-184 54C694 164 590 139 410 92 246 48 124 66-30 151Z" fill="url(#birthday-ribbon)" />
+      <path d="M-30 137C122 51 236 31 416 75s276 70 427 3c55-24 110-48 185-54" fill="none" stroke="#fff5e6" strokeOpacity=".6" />
+    </svg>
+  );
+}
+
+export function BookFlourish() {
+  return (
+    <svg className={styles.bookFlourish} viewBox="0 0 430 290" preserveAspectRatio="none" aria-hidden="true">
+      <path pathLength="1" data-birthday-draw d="M215 18c28-13 132-14 161-5 13 4 17 20 38 18v208c-28-4-40 13-40 36-52-7-111-2-159 0-48-2-107-7-159 0 0-23-12-40-40-36V31c21 2 25-14 38-18 29-9 133-8 161 5Z" />
+      <path pathLength="1" data-birthday-draw d="M46 75c7-28 32-4 55-26-16 7-26-5-23-15 10 1 19 4 22 14m-54 27c-2-19-15-18-18-10 3 7 10 11 18 10m338 0c-7-28-32-4-55-26 16 7 26-5 23-15-10 1-19 4-22 14m54 27c2-19 15-18 18-10-3 7-10 11-18 10" />
+      <path pathLength="1" data-birthday-draw d="M54 216c10 12 44 15 57 3m265-3c-10 12-44 15-57 3" />
+    </svg>
+  );
+}
+
 export function Butterfly({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 72 67" fill="none" className={className} aria-hidden="true">

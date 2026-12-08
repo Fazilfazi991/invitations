@@ -9,7 +9,7 @@ const assets = "/invitations/ruby-romance";
 const motionQuery = "(prefers-reduced-motion: no-preference)";
 const weddingTime = Date.parse("2027-02-21T10:30:00+05:30");
 type Phase = "cover" | "loading" | "film" | "curtain" | "dissolve" | "entered";
-type Effect = "glitter" | "curtain" | "paper";
+type Effect = "glitter" | "curtain";
 
 function accent(context: AudioContext | null, effect: Effect) {
   if (!context || context.state !== "running") return;
@@ -30,18 +30,18 @@ function accent(context: AudioContext | null, effect: Effect) {
     }
     return;
   }
-  const duration = effect === "curtain" ? 0.53 : 0.21;
+  const duration = 0.53;
   const sample = context.createBuffer(1, Math.ceil(context.sampleRate * duration), context.sampleRate);
   const wave = sample.getChannelData(0);
   for (let index = 0; index < wave.length; index++) wave[index] = (Math.random() * 2 - 1) * 0.58;
   const sound = context.createBufferSource();
   sound.buffer = sample;
   const filter = context.createBiquadFilter();
-  filter.type = effect === "curtain" ? "lowpass" : "bandpass";
-  filter.frequency.value = effect === "curtain" ? 540 : 1920;
+  filter.type = "lowpass";
+  filter.frequency.value = 540;
   const level = context.createGain();
   level.gain.setValueAtTime(0.0001, start);
-  level.gain.exponentialRampToValueAtTime(effect === "curtain" ? 0.12 : 0.09, start + 0.04);
+  level.gain.exponentialRampToValueAtTime(0.12, start + 0.04);
   level.gain.exponentialRampToValueAtTime(0.0001, start + duration);
   sound.connect(filter).connect(level).connect(context.destination);
   sound.start();
@@ -62,7 +62,7 @@ export function RubyExperience({ children }: { children: ReactNode }) {
   const [playing, setPlaying] = useState(false);
   const [soundReady, setSoundReady] = useState(false);
   const opened = phase === "entered";
-  const { status, start, stop } = useLocalBlow(strength => advance(.24 * strength));
+  const { status, start, stop } = useLocalBlow(() => enter(true));
 
   function change(next: Phase) {
     window.clearTimeout(timer.current);
@@ -139,7 +139,7 @@ export function RubyExperience({ children }: { children: ReactNode }) {
       fallback();
       return;
     }
-    timer.current = window.setTimeout(fallback, 2100);
+    timer.current = window.setTimeout(fallback, 4200);
     void player.play().catch(fallback);
   }
 
@@ -179,70 +179,54 @@ export function RubyExperience({ children }: { children: ReactNode }) {
     const element = root.current;
     if (!opened || !element) return;
     element.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
-    let cancelled = false;
-    let revert: (() => void) | undefined;
-    let refresh = () => {};
-    const playPaper = (event: Event) => {
-      if (event.target instanceof HTMLDetailsElement && event.target.open && !audio.current?.paused) {
-        accent(effects.current, "paper");
-      }
-      refresh();
+    const sceneCue = new Audio();
+    sceneCue.volume = 0.38;
+    const playSceneCue = (event: MouseEvent) => {
+      const summary = event.target instanceof Element ? event.target.closest("summary") : null;
+      const details = summary?.parentElement;
+      if (!(details instanceof HTMLDetailsElement) || details.open || audio.current?.paused !== false) return;
+      const cue = details.dataset.sceneSound;
+      const file = cue === "box" ? "clasp" : cue === "bloom" || cue === "paper" ? cue : null;
+      if (!file) return;
+      sceneCue.src = assets + "/" + file + ".mp3";
+      void sceneCue.play().catch(() => {});
     };
-    element.addEventListener("toggle", playPaper, true);
-    void Promise.all([import("gsap"), import("gsap/ScrollTrigger")])
-      .then(([{ gsap }, { ScrollTrigger }]) => {
-        if (cancelled) return;
-        gsap.registerPlugin(ScrollTrigger);
-        refresh = () => ScrollTrigger.refresh();
-        const media = gsap.matchMedia();
-        media.add(motionQuery, () => {
-          for (const silk of element.querySelectorAll<HTMLElement>("[data-ruby-silk]")) {
-            gsap.fromTo(silk, { xPercent: -12, yPercent: -7, rotate: -6 }, {
-              xPercent: 12, yPercent: 8, rotate: 3, ease: "none",
-              scrollTrigger: { trigger: silk.parentElement, start: "top bottom", end: "bottom top", scrub: 0.65 },
-            });
-          }
-          for (const portrait of element.querySelectorAll<HTMLElement>("[data-ruby-portrait]")) {
-            const image = portrait.querySelector("img");
-            if (!image) continue;
-            gsap.fromTo(image, { yPercent: -4 }, {
-              yPercent: 4, ease: "none",
-              scrollTrigger: { trigger: portrait, start: "top bottom", end: "bottom top", scrub: 0.6 },
-            });
-          }
-          for (const line of element.querySelectorAll<SVGPathElement>("[data-ruby-etched]")) {
-            const length = line.getTotalLength();
-            gsap.fromTo(line, { strokeDasharray: length, strokeDashoffset: length, opacity: 0.35 }, {
-              strokeDashoffset: 0, opacity: 1, duration: 0.7, ease: "power2.out",
-              scrollTrigger: { trigger: line.closest("svg"), start: "top 92%", once: true },
-            });
-          }
-          for (const chapter of element.querySelectorAll<HTMLElement>("[data-ruby-border], [data-ruby-itinerary]")) {
-            gsap.fromTo(chapter, { "--ruby-draw": 0 }, {
-              "--ruby-draw": 1, ease: "none",
-              scrollTrigger: { trigger: chapter, start: "top 84%", end: "bottom 64%", scrub: 0.45 },
-            });
-          }
-          for (const petals of element.querySelectorAll<HTMLElement>("[data-ruby-petals]")) {
-            gsap.fromTo(petals.children, { y: -28, rotation: -22, opacity: 0 }, {
-              y: 176, rotation: 72, opacity: 0.68, ease: "none", stagger: 0.045,
-              scrollTrigger: { trigger: petals.parentElement, start: "top 92%", end: "bottom top", scrub: 0.75 },
-            });
-          }
-        }, element);
-        revert = () => media.revert();
-      }).catch(() => {});
+    const track = audio.current;
+    const silenceCue = () => sceneCue.pause();
+    element.addEventListener("click", playSceneCue);
+    track?.addEventListener("pause", silenceCue);
+    const finale = element.querySelector("footer");
+    const finalSwell = new IntersectionObserver(([entry]) => {
+      if (!track || track.paused) return;
+      const from = track.volume;
+      const to = entry.isIntersecting ? 0.72 : 0.56;
+      const start = performance.now();
+      window.cancelAnimationFrame(volumeFrame.current);
+      function easeVolume(now: number) {
+        if (!track || track.paused) return;
+        const progress = Math.min(1, (now - start) / 1600);
+        track.volume = from + (to - from) * progress;
+        if (progress < 1) volumeFrame.current = window.requestAnimationFrame(easeVolume);
+      }
+      volumeFrame.current = window.requestAnimationFrame(easeVolume);
+    }, { threshold: 0.45 });
+    if (finale) finalSwell.observe(finale);
     return () => {
-      cancelled = true;
-      revert?.();
-      element.removeEventListener("toggle", playPaper, true);
+      finalSwell.disconnect();
+      element.removeEventListener("click", playSceneCue);
+      track?.removeEventListener("pause", silenceCue);
+      silenceCue();
     };
   }, [opened]);
 
-  const micNote = status === "listening" ? "Blow gently toward your microphone."
-    : status === "denied" || status === "unavailable" ? "Microphone unavailable. Swipe the glitter or tap to reveal."
-      : status === "requesting" ? "Waiting for microphone permission."
-        : "Microphone audio stays on this device.";
+  const micNote = status === "listening" ? "Listening · Give it a little blow"
+    : status === "denied" || status === "unavailable" ? "You can still tap or swipe."
+      : status === "requesting" ? "Allow microphone access to blow." : "";
+
+  function tapReveal() {
+    prepareSound();
+    enter(true);
+  }
 
   return (
     <main className={styles.root} ref={root} data-ruby-phase={phase}>
@@ -255,23 +239,27 @@ export function RubyExperience({ children }: { children: ReactNode }) {
               onPlaying={playFilm} onEnded={finishFilm} onError={fallback} />
             {phase === "cover" && (
               <>
-                <GlitterSurface variant="ruby" progress={progress} active={mounted} onSweep={delta => {
+                <GlitterSurface variant="ruby" progress={progress} active={mounted} onTap={tapReveal} onSweep={delta => {
                   if (!effects.current) prepareSound();
                   advance(delta);
                 }} />
                 <div className={styles.gateCopy}>
                   <p>The Ruby Romance</p>
-                  <span>Blow to reveal our love story.</span>
+                  <span>Blow a little magic...</span>
                 </div>
                 <div className={styles.gateControls}>
                   <button type="button" className={styles.micButton} data-ruby-mic
-                    disabled={!mounted || status === "requesting" || status === "listening"}
-                    onClick={() => { prepareSound(); void start(); }}>
-                    <Mic size={17} strokeWidth={1.7} aria-hidden="true" />
-                    {status === "listening" ? "Microphone on" : "Enable microphone"}
+                    aria-label={status === "listening" ? "Stop listening" : "Enable microphone"}
+                    aria-pressed={status === "listening"}
+                    disabled={!mounted || status === "requesting" || status === "unavailable"}
+                    onClick={() => {
+                      if (status === "listening") stop();
+                      else { prepareSound(); void start(); }
+                    }}>
+                    <Mic size={18} strokeWidth={1.55} aria-hidden="true" />
                   </button>
                   <button type="button" className={styles.tapButton} data-ruby-reveal
-                    disabled={!mounted} onClick={() => { prepareSound(); enter(true); }}>Tap to reveal</button>
+                    disabled={!mounted} onClick={tapReveal}>Tap to reveal</button>
                   <p aria-live="polite" className={styles.micNote}>{micNote}</p>
                 </div>
               </>
@@ -296,7 +284,7 @@ export function RubyExperience({ children }: { children: ReactNode }) {
           {playing ? <Volume2 size={18} aria-hidden="true" /> : <VolumeX size={18} aria-hidden="true" />}
         </button>
       )}
-      <noscript><style>{`.${styles.gate}{display:none!important}.${styles.heroText}{opacity:1!important}`}</style></noscript>
+      <noscript><style>{`.${styles.gate}{display:none!important}`}</style></noscript>
     </main>
   );
 }

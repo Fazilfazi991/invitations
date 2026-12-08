@@ -1,17 +1,31 @@
 import type { Metadata } from "next";
-import { ArrowDown, ArrowUpRight, CalendarDays, Heart, MapPin, MessageCircle } from "lucide-react";
+import { ArrowDown, ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 import { AtmosphereFilm } from "../atmosphere-film";
 import { RubyExperience, WeddingCountdown, WeddingRsvp } from "./experience";
-import styles from "./ruby.module.css";
+import { DateJewelleryBox, LetterEnvelope, RoseGarden, RubySceneMotion } from "./scenes";
+import styles from "./scenes.module.css";
 
 const assets = "/invitations/ruby-romance";
 const invitationUrl = "https://occazn.com/demo/ruby-romance";
 const shareUrl = "https://wa.me/?text=" + encodeURIComponent("Aditya & Meera’s wedding invitation\n" + invitationUrl);
 const weddingDate = "2027-02-21";
-const venue = "The Emberglass Conservatory";
+const chapters = [
+  {
+    name: "One more candle",
+    image: "story-first.webp",
+    alt: "Aditya and Meera sharing a quiet moment by candlelight",
+    text: "We met at a friend’s dinner and kept talking until the last candle went out.",
+  },
+  {
+    name: "A table for two",
+    image: "story-second.webp",
+    alt: "Aditya and Meera together in a rose garden",
+    text: "Soon, a long dinner became our favourite way to make an ordinary day feel like an occasion.",
+  },
+];
 const events = [
-  { title: "Wedding ceremony", time: "10:30 AM", dateTime: weddingDate + "T10:30:00+05:30", description: "Join us as we exchange vows, followed by lunch with our families." },
-  { title: "Reception", time: "6:30 PM", dateTime: weddingDate + "T18:30:00+05:30", description: "Return for dinner, music and a dance or two under the candlelight." },
+  { title: "Wedding ceremony", time: "10:30 AM", dateTime: weddingDate + "T10:30:00+05:30", description: "Vows and a wedding lunch with our families." },
+  { title: "Reception", time: "6:30 PM", dateTime: weddingDate + "T18:30:00+05:30", description: "Dinner, music and a dance under the candlelight." },
 ];
 
 export const metadata: Metadata = {
@@ -25,138 +39,158 @@ export const metadata: Metadata = {
   },
 };
 
-function Flourish({ className }: { className?: string }) {
+function Flourish() {
   return (
-    <svg className={className} viewBox="0 0 180 29" width="144" height="24" fill="none" aria-hidden="true">
-      <path data-ruby-etched d="M3 19c33-11 43-11 68-2 9 3 15-4 19-12 4 8 10 15 19 12 25-9 35-9 68 2M33 17c9-8 23-7 32-2m82 2c-9-8-23-7-32-2M90 12l4 6-4 6-4-6z" stroke="currentColor" strokeWidth="1"/>
-      <path data-ruby-etched d="M13 17c3-6 3-9-2-12m156 12c-3-6-3-9 2-12M53 17c-3 3-5 6-4 9m78-9c3 3 5 6 4 9" stroke="currentColor" strokeWidth=".8"/>
+    <svg className={styles.flourish} viewBox="0 0 180 29" width="144" height="24" fill="none" aria-hidden="true">
+      <path data-scene-ink pathLength="1" d="M3 19c33-11 43-11 68-2 9 3 15-4 19-12 4 8 10 15 19 12 25-9 35-9 68 2M33 17c9-8 23-7 32-2m82 2c-9-8-23-7-32-2M90 12l4 6-4 6-4-6z" stroke="currentColor"/>
+      <path data-scene-ink pathLength="1" d="M13 17c3-6 3-9-2-12m156 12c-3-6-3-9 2-12M53 17c-3 3-5 6-4 9m78-9c3 3 5 6 4 9" stroke="currentColor" strokeWidth=".8"/>
     </svg>
   );
 }
 
 function Petals() {
-  return <div className={styles.petals} data-ruby-petals aria-hidden="true">
-    {Array.from({ length: 7 }, (_, index) => <i key={index} />)}
+  return <div className={styles.petals} aria-hidden="true">
+    {Array.from({ length: 9 }, (_, index) => <span key={index}><i data-scene-petal /></span>)}
   </div>;
 }
 
-function WeddingCalendar() {
-  return (
-    <details className={styles.calendar}>
-      <summary className={styles.calendarSummary} data-ruby-date-toggle>
-        <CalendarDays size={17} aria-hidden="true" />
-        <span className={styles.dateClosed}>Reveal the date</span>
-        <span className={styles.dateOpen}>Hide the date</span>
-      </summary>
-      <div className={styles.calendarInside}>
-        <p>February <span>2027</span></p>
-        <table aria-label="February 2027. The wedding is on Sunday the 21st.">
-          <thead><tr>{["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(day => <th scope="col" key={day}>{day}</th>)}</tr></thead>
-          <tbody>{[0, 1, 2, 3].map(week => <tr key={week}>
-            {[1, 2, 3, 4, 5, 6, 7].map(day => {
-              const number = week * 7 + day;
-              return <td key={day}>{number === 21 ? <time dateTime={weddingDate} className={styles.markedDate}>21<span className={styles.srOnly}>, wedding day</span></time> : number}</td>;
-            })}
-          </tr>)}</tbody>
-        </table>
-      </div>
-    </details>
-  );
+function Silk() {
+  return <div className={styles.silk} aria-hidden="true"><i data-scene-silk /><i data-scene-silk /></div>;
+}
+
+function GoldGlints() {
+  return <div className={styles.goldGlints} aria-hidden="true">
+    {Array.from({ length: 6 }, (_, index) => <i key={index} />)}
+  </div>;
+}
+
+function Arch() {
+  return <svg className={styles.arch} viewBox="0 0 520 630" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <path data-scene-ink pathLength="1" d="M11 616V242C11 144 41 92 100 64 146 40 229 34 260 12c31 22 114 28 160 52 59 28 89 80 89 178v374M18 616V244C18 152 50 99 104 72c48-24 119-26 156-51 37 25 108 27 156 51 54 27 86 80 86 172v372" />
+    <path data-scene-ink pathLength="1" d="M11 604h29m-29-10h19m479 10h-29m29-10h-19M260 45l7 11-7 11-7-11 7-11Z" />
+  </svg>;
 }
 
 export default function RubyRomance() {
   return (
     <RubyExperience>
-      <section className={styles.hero} aria-labelledby="ruby-names">
-        <div className={styles.heroImage} aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={assets + "/hero.webp"} alt="" fetchPriority="high" />
-        </div>
-        <Petals />
-        <div className={styles.heroText}>
-          <Flourish className={styles.heroFlourish} />
-          <h1 id="ruby-names" tabIndex={-1}>Aditya <em>&amp;</em> Meera</h1>
-          <p><time dateTime={weddingDate}>Sunday, 21 February 2027</time></p>
-          <a className={styles.scrollLink} href="#ruby-letter" aria-label="Scroll to the love letter"><ArrowDown size={19} aria-hidden="true" /></a>
-        </div>
-      </section>
-
-      <section className={styles.letterSection} id="ruby-letter" aria-labelledby="ruby-letter-title">
-        <div className={styles.silk} data-ruby-silk aria-hidden="true" />
-        <div className={styles.chapterWrap}>
-          <Flourish className={styles.flourish} />
-          <h2 id="ruby-letter-title">A letter from us</h2>
-          <details className={styles.letter} data-ruby-letter>
-            <summary data-ruby-letter-toggle>
-              <span className={styles.envelopeFlap} aria-hidden="true" />
-              <span className={styles.waxSeal} aria-hidden="true"><Heart size={25} strokeWidth={1.3} /></span>
-              <span className={styles.letterClosed}>Break the seal</span>
-              <span className={styles.letterOpen}>Fold the letter</span>
-            </summary>
-            <div className={styles.letterPaper}>
-              <p>Dear family and friends,</p>
-              <p>We met at a friend’s dinner and were still talking when the last candle went out. Years later, the evenings we remember best are still the ones spent around a table with the people we love.</p>
-              <p>We would love for you to be at ours as we begin our marriage.</p>
-              <span>Aditya &amp; Meera</span>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section className={styles.families} aria-labelledby="ruby-families-title">
-        <figure className={styles.portrait} data-ruby-portrait>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={assets + "/portrait.webp"} alt="Illustration of Aditya and Meera together in wedding attire" width={768} height={960} loading="lazy" />
-        </figure>
-        <div className={styles.familyText}>
-          <Flourish className={styles.flourish} />
-          <h2 id="ruby-families-title">Together with our families</h2>
-          <div className={styles.familyPair}>
-            <div><h3>Aditya</h3><p>Son of Anil and Nandita Rao</p></div>
-            <div><h3>Meera</h3><p>Daughter of Vivek and Anjali Menon</p></div>
+      <div className={styles.scenes} data-ruby-scenes>
+        <RubySceneMotion />
+        <section className={styles.hero} data-ruby-scene aria-labelledby="ruby-names">
+          <div className={styles.heroImage} aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={assets + "/hero.webp"} alt="" fetchPriority="high" data-scene-depth />
           </div>
-        </div>
-      </section>
+          <Silk />
+          <Petals />
+          <GoldGlints />
+          <div className={styles.heroType}>
+            <Flourish />
+            <p className={styles.eyebrow}>Together with our families</p>
+            <h1 id="ruby-names" tabIndex={-1}><span>Aditya</span> <em>&amp;</em> <span>Meera</span></h1>
+            <p className={styles.heroDate}><time dateTime={weddingDate}>Sunday, 21 February 2027</time></p>
+            <a className={styles.scrollLink} href="#ruby-rose-garden" aria-label="Continue to the rose garden"><ArrowDown size={16} aria-hidden="true" /></a>
+          </div>
+        </section>
 
-      <section className={styles.dateSection} aria-labelledby="ruby-date-title">
-        <div className={styles.dateFrame} data-ruby-border>
-          <Flourish className={styles.flourish} />
+        <RoseGarden petals={<Petals />} flourish={<Flourish />} />
+
+        <section className={styles.story} data-ruby-scene aria-labelledby="ruby-story-title">
+          <Silk />
+          <header>
+            <Flourish />
+            <h2 id="ruby-story-title">Our love story</h2>
+          </header>
+          <div className={styles.storyThread} aria-hidden="true">
+            <svg viewBox="0 0 360 650" fill="none" preserveAspectRatio="none">
+              <path data-scene-ink pathLength="1" d="M191 2C235 69 56 77 74 179s242 88 208 231c-20 86-165 115-101 239" />
+              <path data-scene-ink pathLength="1" d="M191 2C271 80 35 90 71 190s237 93 197 213c-20 61-165 146-87 246" />
+            </svg>
+          </div>
+          <div className={styles.chapters}>
+            {chapters.map(({ name, image, alt, text }, index) => (
+              <article className={styles.chapter} key={name} data-ruby-scene>
+                <figure className={styles.photograph} data-scene-photo>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={assets + "/" + image} alt={alt} width={640} height={800} loading="lazy" />
+                </figure>
+                <div className={styles.chapterWriting}>
+                  <p className={styles.eyebrow}>Chapter {index + 1}</p>
+                  <h3 data-scene-script>{name}</h3>
+                  <p>{text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.dateScene} data-ruby-scene aria-labelledby="ruby-date-title">
+          <Silk />
+          <Flourish />
           <h2 id="ruby-date-title">Save the date</h2>
-          <WeddingCalendar />
+          <DateJewelleryBox />
           <WeddingCountdown />
-        </div>
-      </section>
+        </section>
 
-      <section className={styles.programme} aria-labelledby="ruby-programme-title">
-        <Flourish className={styles.flourish} />
-        <h2 id="ruby-programme-title">The wedding day</h2>
-        <ol className={styles.itinerary} data-ruby-itinerary>
-          {events.map(({ title, time, dateTime, description }) => <li key={title}>
-            <time dateTime={dateTime}>{time}<span>IST</span></time>
-            <div><h3>{title}</h3><p>{description}</p></div>
-          </li>)}
-        </ol>
-        <div className={styles.venue}>
-          <MapPin size={17} aria-hidden="true" />
-          <h3>{venue}</h3>
-          <p>14 Lantern Court, Rosefield Gardens, Kochi</p>
-          <small>Fictional venue and address for this invitation demo.</small>
-        </div>
-      </section>
+        <section className={styles.letterScene} id="ruby-letter" data-ruby-scene aria-labelledby="ruby-letter-title">
+          <Silk />
+          <Petals />
+          <Flourish />
+          <h2 id="ruby-letter-title">A letter from our hearts</h2>
+          <LetterEnvelope />
+        </section>
 
-      <WeddingRsvp />
+        <section className={styles.celebrations} data-ruby-scene aria-labelledby="ruby-programme-title">
+          <div className={styles.celebrationArt} data-scene-depth aria-hidden="true" />
+          <div className={styles.celebrationArch}>
+            <Arch />
+            <div className={styles.families}>
+              <p className={styles.eyebrow}>Together with our families</p>
+              <div className={styles.familyPair}>
+                <div><h3>Aditya Rao</h3><p>Son of Anil and Nandita Rao</p></div>
+                <div><h3>Meera Menon</h3><p>Daughter of Vivek and Anjali Menon</p></div>
+              </div>
+            </div>
+            <Flourish />
+            <h2 id="ruby-programme-title">The wedding day</h2>
+            <ol className={styles.itinerary}>
+              {events.map(({ title, time, dateTime, description }) => <li key={title}>
+                <time dateTime={dateTime}>{time} IST</time>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </li>)}
+            </ol>
+            <div className={styles.venue}>
+              <MapPin size={16} aria-hidden="true" />
+              <h3>The Emberglass Conservatory</h3>
+              <p>14 Lantern Court, Rosefield Gardens, Kochi</p>
+              <small>Fictional venue and address for this demo.</small>
+            </div>
+          </div>
+        </section>
 
-      <footer className={styles.closing} aria-label="From Aditya and Meera">
-        <AtmosphereFilm invitation="ruby-romance" />
-        <Petals />
-        <Flourish className={styles.flourish} />
-        <p>We’ll save you a seat.</p>
-        <strong>Aditya &amp; Meera</strong>
-        <div className={styles.closingLinks}>
-          <a href={shareUrl} target="_blank" rel="noopener noreferrer">Share on WhatsApp <MessageCircle size={15} aria-hidden="true" /></a>
-          <a href="/#creations">Explore invitations by Occazn <ArrowUpRight size={14} aria-hidden="true" /></a>
-        </div>
-      </footer>
+        <WeddingRsvp />
+
+        <footer className={styles.finale} data-ruby-scene aria-label="From Aditya and Meera">
+          <div className={styles.finaleArt} data-scene-depth aria-hidden="true" />
+          <AtmosphereFilm invitation="ruby-romance" />
+          <Silk />
+          <Petals />
+          <GoldGlints />
+          <div className={styles.finaleCurtains} aria-hidden="true">
+            <i data-scene-curtain="left" /><i data-scene-curtain="right" />
+          </div>
+          <div className={styles.finaleText}>
+            <Flourish />
+            <p>We’ll save you a seat.</p>
+            <strong data-scene-script>Aditya &amp; Meera</strong>
+            <div className={styles.closingLinks}>
+              <a href={shareUrl} target="_blank" rel="noopener noreferrer">Share on WhatsApp <MessageCircle size={15} aria-hidden="true" /></a>
+              <a href="/#creations">Explore invitations by Occazn <ArrowUpRight size={14} aria-hidden="true" /></a>
+            </div>
+          </div>
+        </footer>
+      </div>
     </RubyExperience>
   );
 }

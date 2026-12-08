@@ -217,6 +217,20 @@ noiseSweep(letter, .01, .52, .32, 779);
 noiseSweep(letter, .215, .31, .22, 442);
 save("ruby-romance", "paper", "Wax-sealed letter", letter, .013, .12, .35);
 
+const clasp = makeMix(1.23);
+noiseSweep(clasp, 0, .16, .18, 452);
+tone(clasp, "felt", 69, .025, .26, .16);
+tone(clasp, "chime", 84, .28, .85, .086, -.22);
+tone(clasp, "chime", 89, .42, .71, .054, .26);
+ambience(clasp, .13);
+save("ruby-romance", "clasp", "Antique gold clasp", clasp, .008, .2, .34);
+
+const bloom = makeMix(1.31);
+noiseSweep(bloom, .06, .73, .075, 628, true);
+[77, 81, 84].forEach((note, index) => tone(bloom, "celesta", note, .15 + index * .12, .89, .055, (index - 1) * .23));
+ambience(bloom, .16);
+save("ruby-romance", "bloom", "A rose unfurling", bloom, .041, .24, .32);
+
 const ribbon = makeMix(1.46);
 [72, 76, 79, 83, 86, 88].forEach((note, index) => tone(ribbon, "celesta", note, .08 + index * .082, .98, .11 - .01 * index, index * .205 - .49));
 noiseSweep(ribbon, 0, .74, .15, 991, true);

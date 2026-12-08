@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 
 type BlowStatus = "idle" | "requesting" | "listening" | "denied" | "unavailable";
 
@@ -41,26 +41,28 @@ export function useLocalBlow(onBlow: (strength: number) => void) {
   }, [end]);
 
   useEffect(() => {
-    const hide = () => { if (document.hidden && current.current) stop(); };
+    const hide = () => { if (document.hidden && current.current?.stream) stop(); };
     document.addEventListener("visibilitychange", hide);
-    window.addEventListener("pagehide", end);
+    window.addEventListener("pagehide", stop);
     return () => {
       document.removeEventListener("visibilitychange", hide);
-      window.removeEventListener("pagehide", end);
+      window.removeEventListener("pagehide", stop);
       end();
     };
   }, [end, stop]);
 
   const start = useCallback(async () => {
     if (current.current) return;
-    if (!navigator.mediaDevices?.getUserMedia || !window.AudioContext) {
+    const Audio = window.AudioContext
+      ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!navigator.mediaDevices?.getUserMedia || !Audio) {
       setStatus("unavailable");
       return;
     }
 
     let session: BlowSession | undefined;
     try {
-      const context = new AudioContext();
+      const context = new Audio();
       session = { context, frame: 0, timeout: 0 };
       const listening = session;
       current.current = listening;
@@ -70,13 +72,22 @@ export function useLocalBlow(onBlow: (strength: number) => void) {
 
       const stream = await navigator.mediaDevices.getUserMedia({
         video: false,
-        audio: { channelCount: 1, echoCancellation: true, noiseSuppression: false, autoGainControl: false },
+        audio: {
+          channelCount: { ideal: 1 },
+          echoCancellation: { ideal: false },
+          noiseSuppression: { ideal: false },
+          autoGainControl: { ideal: false },
+        },
       });
       if (current.current !== listening) {
         stream.getTracks().forEach(track => track.stop());
         return;
       }
       listening.stream = stream;
+      if (document.hidden) {
+        stop();
+        return;
+      }
       await context.resume();
       if (current.current !== listening) return;
 
@@ -95,45 +106,60 @@ export function useLocalBlow(onBlow: (strength: number) => void) {
 
       const waveform = new Float32Array(analyser.fftSize);
       const spectrum = new Float32Array(analyser.frequencyBinCount);
-      const firstBin = Math.ceil(180 * analyser.fftSize / context.sampleRate);
-      const lastBin = Math.min(spectrum.length, Math.ceil(3600 * analyser.fftSize / context.sampleRate));
-      let floor = .008;
+      const frequencyBin = (frequency: number) => Math.min(spectrum.length, Math.ceil(frequency * analyser.fftSize / context.sampleRate));
+      const bounds = [120, 420, 1050, 2300, 4800].map(frequencyBin);
+      const bands = new Float32Array(bounds.length - 1);
+      let floor = .004;
       let sustained = 0;
       let lastSample = 0;
       let lastBlow = 0;
+      const calibrationUntil = performance.now() + 125;
 
       function sample(now: number) {
         if (current.current !== listening) return;
         listening.frame = requestAnimationFrame(sample);
         if (now - lastSample < 27) return;
-        const elapsed = lastSample ? Math.min(now - lastSample, 60) : 30;
+        const elapsed = lastSample ? Math.min(now - lastSample, 90) : 30;
         lastSample = now;
         analyser.getFloatTimeDomainData(waveform);
         let squares = 0;
         for (const sample of waveform) squares += sample * sample;
         const rms = Math.sqrt(squares / waveform.length);
-        const threshold = Math.max(.022, floor * 2.8);
+        // Learn the initial room tone before accepting a rise in energy.
+        if (now < calibrationUntil) {
+          floor = Math.max(floor, Math.min(.055, rms * .85));
+          return;
+        }
+        const threshold = Math.max(.015, floor * 2.65);
         if (rms < threshold) {
-          floor = floor * .96 + Math.min(rms, .045) * .04;
+          floor = floor * .95 + Math.min(rms, .06) * .05;
           sustained = Math.max(0, sustained - elapsed * 1.5);
           return;
         }
 
-        // A blow is a sustained rise in broadband energy. A narrow tone is
-        // insufficient even at the same amplitude.
+        // An exhale has energy across several bands, unlike a voice's
+        // dominant harmonics or a narrow mechanical tone.
         analyser.getFloatFrequencyData(spectrum);
+        bands.fill(0);
         let energy = 0;
         let strongest = 0;
-        for (let bin = firstBin; bin < lastBin; bin++) {
-          const power = 10 ** (spectrum[bin] / 10);
-          energy += power;
-          strongest = Math.max(strongest, power);
+        for (let band = 0; band < bands.length; band++) {
+          for (let bin = bounds[band]; bin < bounds[band + 1]; bin++) {
+            const power = 10 ** (spectrum[bin] / 10);
+            bands[band] += power;
+            energy += power;
+            strongest = Math.max(strongest, power);
+          }
         }
-        const broadband = energy > 0 && strongest / energy < .22;
+        let spread = 0;
+        for (const power of bands) {
+          if (power > energy * .035) spread++;
+        }
+        const broadband = energy > 0 && spread >= 3 && strongest / energy < .19;
         sustained = broadband ? sustained + elapsed : Math.max(0, sustained - elapsed * 2);
-        if (sustained >= 85 && now - lastBlow >= 230) {
+        if (sustained >= 165 && (!lastBlow || now - lastBlow >= 145)) {
           lastBlow = now;
-          callback.current(Math.min(1, Math.max(.38, rms / (threshold * 2.4))));
+          callback.current(Math.min(1, Math.max(.45, rms / (threshold * 2.4))));
         }
       }
 
@@ -174,8 +200,8 @@ type Scene = {
 };
 
 const palettes = {
-  ruby: { edge: "#280710", light: "#811b38", glitter: ["#832341", "#ad3655", "#ca6071", "#ecaa80", "#ffe1a7"] },
-  birthday: { edge: "#7b567c", light: "#c77da1", glitter: ["#b65086", "#de83a9", "#e1a9cb", "#f5d1c0", "#fff0d7"] },
+  ruby: { edge: "#280710", light: "#811b38", opacity: ["8e", "9a", "df"], glitter: ["#832341", "#ad3655", "#ca6071", "#ecaa80", "#ffe1a7"] },
+  birthday: { edge: "#7b567c", light: "#c77da1", opacity: ["3f", "67", "91"], glitter: ["#b65086", "#de83a9", "#e1a9cb", "#f5d1c0", "#fff0d7"] },
 };
 
 function seedRandom(seed: number) {
@@ -214,9 +240,9 @@ function createScene(width: number, height: number, ratio: number, variant: Vari
   const ctx = base.context;
   ctx.scale(ratio, ratio);
   const wash = ctx.createRadialGradient(width * .46, height * .39, 8, width * .5, height * .5, Math.max(width, height) * .72);
-  wash.addColorStop(0, palette.light + "8e");
-  wash.addColorStop(.64, palette.edge + "9a");
-  wash.addColorStop(1, palette.edge + "df");
+  wash.addColorStop(0, palette.light + palette.opacity[0]);
+  wash.addColorStop(.64, palette.edge + palette.opacity[1]);
+  wash.addColorStop(1, palette.edge + palette.opacity[2]);
   ctx.fillStyle = wash;
   ctx.fillRect(0, 0, width, height);
 
@@ -324,12 +350,15 @@ type GlitterProps = {
   active: boolean;
   onSweep: (delta: number) => void;
   className?: string;
+  onTap?: () => void;
+  button?: { label: string; className?: string; hint?: ReactNode };
 };
 
-export function GlitterSurface({ variant, progress, active, onSweep, className }: GlitterProps) {
+export function GlitterSurface({ variant, progress, active, onSweep, onTap, className, button }: GlitterProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<Scene | undefined>(undefined);
   const pointer = useRef<(Point & { id: number }) | null>(null);
+  const distanceMoved = useRef(0);
   const desiredProgress = useRef(progress);
   const redraw = useRef<(() => void) | undefined>(undefined);
 
@@ -395,45 +424,61 @@ export function GlitterSurface({ variant, progress, active, onSweep, className }
     };
   }, [active, variant]);
 
-  function sweep(event: PointerEvent<HTMLCanvasElement>) {
+  function sweep(event: PointerEvent<HTMLElement>) {
     const layer = scene.current;
     const from = pointer.current;
-    if (!active || !layer || !from || from.id !== event.pointerId) return;
+    if (!active || !from || from.id !== event.pointerId) return;
     const bounds = event.currentTarget.getBoundingClientRect();
     const point = { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
     const dx = point.x - from.x;
     const dy = point.y - from.y;
     const distance = Math.hypot(dx, dy);
     if (distance < 3) return;
-    const radius = Math.min(180, Math.max(88, layer.width * .28));
-    const stamps = Math.ceil(distance / 21);
-    for (let index = 1; index <= stamps; index++) {
-      clearAt(layer, { x: from.x + dx * index / stamps, y: from.y + dy * index / stamps }, radius);
+    distanceMoved.current += distance;
+    if (layer) {
+      const radius = Math.min(180, Math.max(88, layer.width * .28));
+      const stamps = Math.ceil(distance / 21);
+      for (let index = 1; index <= stamps; index++) {
+        clearAt(layer, { x: from.x + dx * index / stamps, y: from.y + dy * index / stamps }, radius);
+      }
+      const speed = Math.min(110, distance * 3) / distance;
+      scatter(layer, point, { x: dx * speed, y: dy * speed - 45 }, Math.min(13, 2 + stamps));
     }
-    const speed = Math.min(110, distance * 3) / distance;
-    scatter(layer, point, { x: dx * speed, y: dy * speed - 45 }, Math.min(13, 2 + stamps));
     pointer.current = { ...point, id: event.pointerId };
-    onSweep(Math.min(.37, distance / Math.max(490, layer.width * 1.3)));
+    onSweep(distance / Math.max(146, Math.min(260, bounds.width * .58)));
     redraw.current?.();
   }
 
-  return (
-    <canvas
-      ref={canvas}
-      aria-hidden="true"
-      data-glitter-surface={variant}
-      className={className}
-      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", touchAction: "none", pointerEvents: active && progress < 1 ? "auto" : "none" }}
-      onPointerDown={event => {
-        if (!active || !event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
-        const bounds = event.currentTarget.getBoundingClientRect();
-        pointer.current = { id: event.pointerId, x: event.clientX - bounds.left, y: event.clientY - bounds.top };
-        event.currentTarget.setPointerCapture(event.pointerId);
-      }}
-      onPointerMove={sweep}
-      onPointerUp={event => { if (pointer.current?.id === event.pointerId) pointer.current = null; }}
-      onPointerCancel={event => { if (pointer.current?.id === event.pointerId) pointer.current = null; }}
-      onLostPointerCapture={event => { if (pointer.current?.id === event.pointerId) pointer.current = null; }}
-    />
-  );
+  function clearPointer(event: PointerEvent<HTMLElement>) {
+    if (pointer.current?.id === event.pointerId) pointer.current = null;
+  }
+
+  const handlers = {
+    onPointerDown(event: PointerEvent<HTMLElement>) {
+      if (!active || !event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+      const bounds = event.currentTarget.getBoundingClientRect();
+      distanceMoved.current = 0;
+      pointer.current = { id: event.pointerId, x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+      event.currentTarget.setPointerCapture(event.pointerId);
+    },
+    onPointerMove: sweep,
+    onPointerUp: clearPointer,
+    onPointerCancel: clearPointer,
+    onLostPointerCapture: clearPointer,
+    onClick: () => { if (active && distanceMoved.current < 12) onTap?.(); },
+  };
+  const style = { position: "absolute", inset: 0, width: "100%", height: "100%", touchAction: "none" } as const;
+
+  if (button) {
+    return (
+      <button type="button" className={button.className} aria-label={button.label} disabled={!active} style={style}
+        {...handlers} onClick={event => { if (event.detail === 0) onTap?.(); else handlers.onClick(); }}>
+        <canvas ref={canvas} aria-hidden="true" data-glitter-surface={variant} className={className} style={{ ...style, pointerEvents: "none" }} />
+        {button.hint}
+      </button>
+    );
+  }
+
+  return <canvas ref={canvas} aria-hidden="true" data-glitter-surface={variant} className={className}
+    style={{ ...style, pointerEvents: active && progress < 1 ? "auto" : "none" }} {...handlers} />;
 }

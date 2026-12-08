@@ -1,10 +1,12 @@
 "use client";
 
-import { ArrowDown, CakeSlice, CalendarDays, Gift, MapPin, Mic, Music2, Sparkles, VolumeX, Wind } from "lucide-react";
+import { ArrowDown, CalendarDays, MapPin, Mic, Music2, VolumeX, Wind } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AtmosphereFilm } from "../atmosphere-film";
 import { GlitterSurface, useLocalBlow } from "../magic-interaction";
-import { Bow, Butterfly, Sprinkles } from "./illustrations";
+import { BookFlourish, Bow, Butterfly, GardenRibbon, ReleaseRibbon, Sprinkles } from "./illustrations";
+import { useBirthdayMotion } from "./motion";
+import { WishDust } from "./wish-dust";
 import styles from "./birthday.module.css";
 
 const media = "/invitations/birthday-magic";
@@ -62,8 +64,9 @@ function BalloonGarden({ sound }: { sound: (cue: Cue) => void }) {
   const completed = popped.length === balloonColors.length;
 
   return (
-    <section className={styles.garden} id="balloons" aria-labelledby="balloons-title">
-      <div className={styles.gardenSky} aria-hidden="true" data-birthday-drift>
+    <section className={styles.garden} id="balloons" aria-labelledby="balloons-title" data-birthday-garden>
+      <GardenRibbon />
+      <div className={styles.gardenSky} aria-hidden="true" data-birthday-flutter>
         <Butterfly className={styles.gardenButterfly} />
         <Butterfly className={styles.gardenButterfly} />
         <span className={styles.gardenStar}>✧</span>
@@ -80,6 +83,7 @@ function BalloonGarden({ sound }: { sound: (cue: Cue) => void }) {
             type="button"
             key={color}
             data-color={color}
+            data-birthday-balloon
             data-popped={popped.includes(index)}
             aria-label={`${popped.includes(index) ? "Popped" : "Pop"} ${color} balloon`}
             aria-disabled={popped.includes(index)}
@@ -90,7 +94,11 @@ function BalloonGarden({ sound }: { sound: (cue: Cue) => void }) {
             }}
           >
             <i className={styles.balloon} aria-hidden="true" />
-            {popped.includes(index) && <span className={styles.balloonSpark} aria-hidden="true">✧</span>}
+            {popped.includes(index) && (
+              <span className={styles.balloonSpark} aria-hidden="true">
+                <i>✦</i><i>✧</i><i>✧</i><i>✦</i>
+              </span>
+            )}
           </button>
         ))}
       </div>
@@ -101,21 +109,33 @@ function BalloonGarden({ sound }: { sound: (cue: Cue) => void }) {
   );
 }
 
-function BirthdayCake({ sound }: { sound: (cue: Cue) => void }) {
-  const [candles, setCandles] = useState(5);
-  const remaining = useRef(5);
+function BirthdayCake({ sound, setQuiet }: { sound: (cue: Cue) => void; setQuiet: (quiet: boolean) => void }) {
+  const [flames, setFlames] = useState<boolean[]>(() => balloonColors.map(() => true));
+  const lit = useRef(flames);
+  const celebrated = useRef(false);
   const cake = useRef<HTMLElement>(null);
-  const extinguish = useCallback((count: number) => {
-    if (!remaining.current) return;
-    remaining.current = Math.max(remaining.current - count, 0);
-    sound(remaining.current ? "pop" : "candle");
-    setCandles(remaining.current);
+  const extinguish = useCallback((target: number | "all") => {
+    if (target !== "all" && !lit.current[target]) return;
+    const next = lit.current.map((flame, index) => (target === "all" || index === target) ? false : flame);
+    lit.current = next;
+    setFlames(next);
+    if (next.some(Boolean)) sound("pop");
   }, [sound]);
-  const mic = useLocalBlow(strength => extinguish(strength > .75 ? 2 : 1));
+  const mic = useLocalBlow(() => extinguish(lit.current.findIndex(Boolean)));
+  const candles = flames.filter(Boolean).length;
 
   useEffect(() => {
-    if (candles === 0) mic.stop();
-  }, [candles, mic.stop]);
+    if (candles === 0 && !celebrated.current) {
+      celebrated.current = true;
+      mic.stop();
+      setQuiet(false);
+      sound("candle");
+    }
+  }, [candles, mic.stop, setQuiet, sound]);
+
+  useEffect(() => {
+    if (mic.status !== "requesting" && mic.status !== "listening") setQuiet(false);
+  }, [mic.status, setQuiet]);
 
   useEffect(() => {
     if (mic.status !== "listening" || !cake.current || !("IntersectionObserver" in window)) return;
@@ -127,40 +147,48 @@ function BirthdayCake({ sound }: { sound: (cue: Cue) => void }) {
   }, [mic.status, mic.stop]);
 
   return (
-    <section ref={cake} className={styles.cakeChapter} id="candles" aria-labelledby="candles-title" data-wish-made={candles === 0}>
-      <div className={styles.cakeAura} aria-hidden="true" data-birthday-drift />
+    <section ref={cake} className={styles.cakeChapter} id="candles" aria-labelledby="candles-title" data-birthday-cake data-wish-made={candles === 0}>
+      <div className={styles.cakeAura} aria-hidden="true" data-birthday-cake-light />
       <div className={styles.storyCopy}>
         <p className={styles.eyebrow}>The birthday wish</p>
         <h2 id="candles-title">Five little candles.</h2>
-        <p>Think of something wonderful. Then blow out the candles.</p>
+        <p>Make a wish, then blow or tap the little flames.</p>
       </div>
       <div className={styles.cakeStage}>
-        <div className={styles.cake} aria-hidden="true">
+        <div className={styles.cake} data-birthday-cake-art>
           {/* The original cake illustration leaves the top clear for interactive flames. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className={styles.cakeArtwork} src={`${media}/cake.webp`} alt="" width={720} height={960} loading="lazy" />
           <div className={styles.candles}>
             {balloonColors.map((shade, index) => (
-              <i key={shade} data-lit={index < candles} data-color={shade}><b /><span /></i>
+              <button key={shade} type="button" data-lit={flames[index]} data-color={shade} aria-label={`Extinguish candle ${index + 1}`} aria-disabled={!flames[index]} onClick={() => extinguish(index)}>
+                <i aria-hidden="true"><b /><span /></i>
+              </button>
             ))}
           </div>
         </div>
         {candles === 0 && <Sprinkles />}
       </div>
       <div className={styles.cakeActions}>
-        <button type="button" className={styles.primary} disabled={candles === 0} onClick={() => extinguish(5)}>
-          <Wind size={17} aria-hidden /> Blow out the candles
-        </button>
-        {candles > 0 && (
+        {candles > 0 ? (
           <button
             type="button"
-            className={styles.secondary}
+            className={styles.wishControl}
             disabled={mic.status === "requesting" || mic.status === "unavailable"}
-            onClick={() => { if (mic.status === "listening") mic.stop(); else void mic.start(); }}
+            aria-pressed={mic.status === "listening"}
+            onClick={() => {
+              if (mic.status === "listening") {
+                mic.stop();
+              } else {
+                setQuiet(true);
+                void mic.start();
+              }
+            }}
           >
-            <Mic size={17} aria-hidden /> {mic.status === "listening" ? "Stop listening" : "Enable microphone for candles"}
+            <Mic size={16} aria-hidden />
+            {mic.status === "listening" ? "Stop listening" : "Blow out the candles"}
           </button>
-        )}
+        ) : <span className={styles.wishMade} aria-hidden="true">✦</span>}
       </div>
       <p aria-live="polite" role="status" className={styles.cakeStatus}>
         {candles === 0 ? "Wish made! Happy birthday, Kiara." : micMessage[mic.status] || `${candles} candles lit`}
@@ -173,13 +201,15 @@ function PartyDetails() {
   const [reply, setReply] = useState<"yes" | "no" | null>(null);
 
   return (
-    <section className={styles.detailsChapter} id="party" aria-labelledby="party-title">
+    <section className={styles.detailsChapter} id="party" aria-labelledby="party-title" data-birthday-book>
+      <div className={styles.detailsGarden} aria-hidden="true" data-birthday-garden-art />
       <div className={styles.storyCopy}>
         <p className={styles.eyebrow}>You’re invited</p>
         <h2 id="party-title">Meet us in the garden.</h2>
         <p>Join us for an afternoon of games, cake and birthday wishes.</p>
       </div>
-      <div className={styles.partySlip}>
+      <div className={styles.partySlip} data-birthday-book-leaf>
+        <BookFlourish />
         <Bow />
         <div>
           <CalendarDays size={22} aria-hidden />
@@ -212,6 +242,7 @@ export function BirthdayExperience() {
   const film = useRef<HTMLVideoElement>(null);
   const track = useRef<HTMLAudioElement>(null);
   const cuePlayer = useRef<HTMLAudioElement>(null);
+  const candleListening = useRef(false);
   const openingTimeout = useRef<number | undefined>(undefined);
   const phaseRef = useRef<OpeningPhase>("closed");
   const progressRef = useRef(0);
@@ -227,10 +258,21 @@ export function BirthdayExperience() {
 
   const sound = useCallback((cue: Cue) => {
     const player = cuePlayer.current;
-    if (muted || !player) return;
+    if (muted || candleListening.current || !player) return;
     player.src = `${media}/${cueFiles[cue]}`;
     player.volume = .24;
     void player.play().catch(() => undefined);
+  }, [muted]);
+
+  const setCandleQuiet = useCallback((quiet: boolean) => {
+    if (candleListening.current === quiet) return;
+    candleListening.current = quiet;
+    if (quiet) {
+      track.current?.pause();
+      cuePlayer.current?.pause();
+    } else if (!muted) {
+      void track.current?.play().catch(() => undefined);
+    }
   }, [muted]);
 
   function startSound() {
@@ -241,7 +283,7 @@ export function BirthdayExperience() {
     }
   }
 
-  const mic = useLocalBlow(strength => advance(.31 * strength));
+  const mic = useLocalBlow(reveal);
 
   function finishOpening() {
     if (phaseRef.current === "open") return;
@@ -261,6 +303,7 @@ export function BirthdayExperience() {
   function reveal() {
     if (phaseRef.current !== "closed") return;
     mic.stop();
+    startSound();
     sound("gift");
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       finishOpening();
@@ -273,7 +316,7 @@ export function BirthdayExperience() {
       useFallback();
       return;
     }
-    openingTimeout.current = window.setTimeout(useFallback, 3200);
+    openingTimeout.current = window.setTimeout(useFallback, 4500);
     clip.src = `${media}/opening.mp4`;
     void clip.play().catch(useFallback);
   }
@@ -302,34 +345,7 @@ export function BirthdayExperience() {
     return () => window.clearTimeout(openingTimeout.current);
   }, []);
 
-  useEffect(() => {
-    if (!open || !root.current) return;
-    let disposed = false;
-    let cleanup: (() => void) | undefined;
-
-    void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
-      if (disposed || !root.current) return;
-      gsap.registerPlugin(ScrollTrigger);
-      const motion = gsap.matchMedia(root.current);
-      motion.add("(prefers-reduced-motion: no-preference)", () => {
-        root.current?.querySelectorAll<HTMLElement>("[data-birthday-drift]").forEach(layer => {
-          gsap.fromTo(layer, { y: -28 }, {
-            y: 35, ease: "none",
-            scrollTrigger: { trigger: layer.parentElement, start: "top bottom", end: "bottom top", scrub: .7 },
-          });
-        });
-        root.current?.querySelectorAll<HTMLElement>("[data-birthday-thread]").forEach(thread => {
-          gsap.fromTo(thread, { scaleY: .12 }, {
-            scaleY: 1, transformOrigin: "top", ease: "none",
-            scrollTrigger: { trigger: thread.parentElement, start: "top 80%", end: "bottom 40%", scrub: .6 },
-          });
-        });
-      });
-      cleanup = () => motion.revert();
-    }).catch(() => undefined);
-
-    return () => { disposed = true; cleanup?.(); };
-  }, [open]);
+  useBirthdayMotion(root, open);
 
   return (
     <div ref={root} className={styles.invite} data-birthday-magic data-open={open}>
@@ -358,27 +374,27 @@ export function BirthdayExperience() {
               onEnded={finishOpening}
               onError={useFallback}
             />
+            {phase === "playing" && <ReleaseRibbon />}
             {phase === "fallback" && <div className={styles.fallbackArt} aria-hidden="true"><Bow /><Butterfly /><Butterfly /></div>}
           </div>
-          <div className={styles.glitter} onPointerDown={startSound} aria-hidden="true">
-            <GlitterSurface variant="birthday" progress={progress} active={phase === "closed"} onSweep={advance} />
-          </div>
           {phase === "closed" ? (
-            <div className={styles.openingCopy}>
-              <Gift size={23} aria-hidden />
-              <p>Blow a little magic...</p>
-              <div className={styles.openingControls}>
-                <button type="button" className={styles.primary} onClick={() => { startSound(); advance(1); }}>Tap to unwrap <Sparkles size={16} aria-hidden /></button>
-                <button className={styles.openingMic} type="button" disabled={mic.status === "requesting" || mic.status === "unavailable"} onClick={() => {
-                  if (mic.status === "listening") mic.stop();
-                  else { startSound(); void mic.start(); }
-                }}>
-                  <Mic size={17} aria-hidden /> {mic.status === "listening" ? "Stop listening" : "Enable microphone"}
+            <>
+              <GlitterSurface variant="birthday" progress={progress} active={hydrated} onSweep={advance} onTap={reveal}
+                button={{ label: "Tap to unwrap", className: styles.giftButton, hint: <span className={styles.giftHint}>Tap the gift</span> }} />
+              <p className={styles.openingCopy}>Make a little wish...</p>
+              <div className={styles.openingTools}>
+                <button type="button" className={styles.openingMic}
+                  aria-label={mic.status === "listening" ? "Stop listening" : "Enable microphone"}
+                  aria-pressed={mic.status === "listening"}
+                  disabled={!hydrated || mic.status === "requesting" || mic.status === "unavailable"} onClick={() => {
+                    if (mic.status === "listening") mic.stop();
+                    else void mic.start();
+                  }}>
+                  <Mic size={17} strokeWidth={1.55} aria-hidden="true" />
                 </button>
+                <span className={styles.openingStatus} role="status">{micMessage[mic.status]}</span>
               </div>
-              <small>Blow, swipe or tap to unwrap.</small>
-              <span className={styles.openingStatus} role="status">{micMessage[mic.status]}</span>
-            </div>
+            </>
           ) : (
             <button type="button" className={styles.skipFilm} onClick={finishOpening}>Skip animation</button>
           )}
@@ -387,8 +403,10 @@ export function BirthdayExperience() {
       <noscript><style>{`.${styles.gate}{display:none!important}.${styles.soundToggle}{display:none!important}`}</style></noscript>
 
       <main inert={hydrated && !open}>
+        {open && <WishDust />}
         <section className={styles.hero} aria-labelledby="birthday-name">
           <div className={styles.heroVisual} />
+          {open && <div className={styles.giftFlutter} aria-hidden="true"><Butterfly /><Butterfly /><Butterfly /></div>}
           <div className={styles.heroTitle}>
             <p className={styles.eyebrow}>A birthday invitation</p>
             <h1 ref={heading} id="birthday-name" tabIndex={-1}>Kiara</h1>
@@ -398,12 +416,11 @@ export function BirthdayExperience() {
         </section>
 
         <BalloonGarden sound={sound} />
-        <BirthdayCake sound={sound} />
+        <BirthdayCake sound={sound} setQuiet={setCandleQuiet} />
         <PartyDetails />
-        <footer className={styles.closing} aria-labelledby="birthday-farewell">
+        <footer className={styles.closing} aria-labelledby="birthday-farewell" data-birthday-finale>
           <AtmosphereFilm invitation="birthday-magic" />
-          <span className={styles.thread} aria-hidden="true" data-birthday-thread />
-          <Butterfly className={styles.closingButterfly} />
+          <div className={styles.finaleWings} data-birthday-finale-wings><Butterfly className={styles.closingButterfly} /></div>
           <p className={styles.eyebrow}>With love, Kiara</p>
           <h2 id="birthday-farewell">See you for cake.</h2>
           <p>Save a little room for frosting and a lot of birthday magic.</p>
@@ -414,7 +431,7 @@ export function BirthdayExperience() {
       {open && (
         <button type="button" className={styles.soundToggle} aria-label={muted ? "Play music" : "Mute music"} onClick={() => {
           if (muted) {
-            if (track.current) {
+            if (track.current && !candleListening.current) {
               track.current.volume = .38;
               void track.current.play().catch(() => undefined);
             }
