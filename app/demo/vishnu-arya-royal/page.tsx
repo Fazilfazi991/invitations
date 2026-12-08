@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { RoyalKeralaInvitation } from "./royal-invitation";
 import "./royal.css";
+import "./royal-scenes.css";
 
 const url = "https://occazn.com/demo/vishnu-arya-royal";
 const image = "https://occazn.com/invitations/vishnu-arya/royal/hero.webp";

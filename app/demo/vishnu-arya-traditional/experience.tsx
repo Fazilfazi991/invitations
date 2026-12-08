@@ -90,56 +90,29 @@ export function TraditionalExperience({ children }: { children: ReactNode }) {
         gsap.registerPlugin(ScrollTrigger);
         const media = gsap.matchMedia();
         media.add(motionQuery, () => {
-          for (const lotus of element.querySelectorAll<HTMLElement>("[data-tr-lotus]")) {
-            Array.from(lotus.children).forEach((petal, index) => {
-              const rotate = (index - 2) * 30;
-              gsap.fromTo(petal, { rotate: rotate * 0.17, scaleY: 0.5, opacity: 0.5 }, {
-                rotate, scaleY: 1, opacity: 1, ease: "none",
-                scrollTrigger: { trigger: lotus, start: "top 91%", end: "top 59%", scrub: 0.42 },
-              });
+          for (const chapter of element.querySelectorAll<HTMLElement>("[data-tr-chapter]")) {
+            const timeline = gsap.timeline({
+              defaults: { duration: 1, ease: "none" },
+              scrollTrigger: { trigger: chapter, start: "top 90%", end: "top 20%", scrub: 0.44 },
             });
-          }
-
-          for (const garland of element.querySelectorAll<HTMLElement>("[data-tr-garland]")) {
-            gsap.fromTo(garland, { rotation: 6, y: -10 }, {
-              rotation: -5, y: 16, ease: "none",
-              scrollTrigger: { trigger: garland.parentElement, start: "top bottom", end: "bottom top", scrub: 0.6 },
-            });
-          }
-
-          for (const section of element.querySelectorAll<HTMLElement>("[data-tr-border], [data-tr-timeline]")) {
-            gsap.fromTo(section, { "--traditional-draw": 0 }, {
-              "--traditional-draw": 1, ease: "none",
-              scrollTrigger: { trigger: section, start: "top 86%", end: "bottom 59%", scrub: 0.35 },
-            });
-          }
-
-          for (const title of element.querySelectorAll<HTMLElement>("[data-tr-timeline] h3")) {
-            gsap.fromTo(title, { y: 7, opacity: 0.72 }, {
-              y: 0, opacity: 1, duration: 0.48, ease: "power2.out",
-              scrollTrigger: { trigger: title, start: "top 90%", once: true },
-            });
-          }
-
-          for (const image of element.querySelectorAll<HTMLElement>("[data-tr-parallax] img")) {
-            gsap.fromTo(image, { yPercent: -4.5 }, {
-              yPercent: 4.5, ease: "none",
-              scrollTrigger: { trigger: image.parentElement, start: "top bottom", end: "bottom top", scrub: 0.45 },
-            });
-          }
-
-          for (const flame of element.querySelectorAll<HTMLElement>("[data-tr-flame]")) {
-            gsap.fromTo(flame, { scale: 0.55, opacity: 0.25 }, {
-              scale: 1, opacity: 1, ease: "none",
-              scrollTrigger: { trigger: flame, start: "top 90%", end: "top 55%", scrub: 0.35 },
-            });
-          }
-
-          for (const drift of element.querySelectorAll<HTMLElement>("[data-tr-petals]")) {
-            gsap.fromTo(drift.children, { yPercent: -60, rotation: 0, opacity: 0 }, {
-              y: 140, rotation: 125, opacity: 0.65, stagger: 0.09, ease: "none",
-              scrollTrigger: { trigger: drift.parentElement, start: "top bottom", end: "top 10%", scrub: 0.55 },
-            });
+            const ornaments = chapter.querySelectorAll("[data-tr-ornament]");
+            const jasmine = chapter.querySelectorAll("[data-tr-jasmine]");
+            const blossoms = chapter.querySelectorAll("[data-tr-blossoms]");
+            const lanterns = chapter.querySelectorAll("[data-tr-light]");
+            const handwriting = chapter.querySelectorAll("[data-tr-handwriting]");
+            const drift = chapter.querySelectorAll("[data-tr-falling] i");
+            const depth = chapter.querySelectorAll("[data-tr-depth]");
+            const leftSilk = chapter.querySelector("[data-tr-silk='left']");
+            const rightSilk = chapter.querySelector("[data-tr-silk='right']");
+            if (ornaments.length) timeline.fromTo(ornaments, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0 }, 0);
+            if (jasmine.length) timeline.fromTo(jasmine, { y: -10, scaleY: 0.3, opacity: 0.35 }, { y: 0, scaleY: 1, opacity: 1 }, 0);
+            if (blossoms.length) timeline.fromTo(blossoms, { scale: 0.38, rotate: -12, opacity: 0.48 }, { scale: 1, rotate: 0, opacity: 1, transformOrigin: "50% 50%" }, 0);
+            if (lanterns.length) timeline.fromTo(lanterns, { scale: 0.45, opacity: 0.32 }, { scale: 1, opacity: 1, stagger: 0.09 }, 0.1);
+            if (handwriting.length) timeline.fromTo(handwriting, { clipPath: "inset(-15% 55% -22% -7%)" }, { clipPath: "inset(-15% -7% -22% -7%)" }, 0.15);
+            if (drift.length) timeline.fromTo(drift, { y: -60, rotate: -12, opacity: 0.1 }, { y: 142, rotate: 74, opacity: 0.64, stagger: 0.025 }, 0);
+            if (depth.length) timeline.fromTo(depth, { yPercent: -3.6, scale: 1.045 }, { yPercent: 3.1, scale: 1 }, 0);
+            if (leftSilk) timeline.fromTo(leftSilk, { xPercent: 6, skewY: -3 }, { xPercent: -51, skewY: 4 }, 0);
+            if (rightSilk) timeline.fromTo(rightSilk, { xPercent: -6, skewY: 3 }, { xPercent: 51, skewY: -4 }, 0);
           }
 
           const onToggle = () => ScrollTrigger.refresh();

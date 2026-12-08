@@ -1,10 +1,11 @@
 "use client";
 
-import { ArrowDown, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
+import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
 import { type CSSProperties, type FormEvent, useCallback, useEffect, useRef, useState } from "react";
+import { RoyalCeremonyScene, RoyalClosingScene, RoyalDateChest, RoyalFamiliesScene, RoyalLampScene, RoyalVenueScene } from "./royal-scenes";
 
 const media = "/invitations/vishnu-arya/royal";
-const music = "/invitations/vishnu-arya/kerala-wedding.mp3";
+const music = "/invitations/vishnu-arya/traditional/soundtrack.mp3";
 const muhurtham = "2027-02-14T11:00:00+05:30";
 const images = [
   { src: "gallery.webp", alt: "Details of a fictional Kerala wedding", caption: "The wedding courtyard", position: "50% 53%", fallback: "hero.webp" },
@@ -23,46 +24,6 @@ function Pookalam({ className = "" }: { className?: string }) {
         ))}
       </div>
       <span className="va-royal-pookalam-heart" />
-    </div>
-  );
-}
-
-function Jasmine({ className = "" }: { className?: string }) {
-  return (
-    <div className={`va-royal-jasmine ${className}`} aria-hidden="true">
-      {Array.from({ length: 9 }, (_, index) => (
-        <i key={index} style={{ "--bud-index": index } as CSSProperties} />
-      ))}
-    </div>
-  );
-}
-
-function Lamp() {
-  return (
-    <div className="va-royal-lamp" aria-hidden="true">
-      <i className="va-royal-lamp-halo" /><i className="va-royal-lamp-flame" />
-      <i className="va-royal-lamp-bowl" /><i className="va-royal-lamp-stem" />
-      <i className="va-royal-lamp-foot" />
-    </div>
-  );
-}
-
-function BlessingLamp() {
-  const [lit, setLit] = useState(false);
-
-  return (
-    <div className="va-royal-blessing" data-lit={lit}>
-      <div className="va-royal-blessing-light" aria-hidden="true" />
-      <Lamp />
-      {lit && <div className="va-royal-blessing-petals" aria-hidden="true">
-        {Array.from({ length: 7 }, (_, index) => <i key={index} style={{ "--petal": index } as CSSProperties} />)}
-      </div>}
-      <button type="button" aria-disabled={lit} onClick={() => setLit(true)}>
-        {lit ? "Lamp lit" : "Light the lamp"}
-      </button>
-      <p className="va-royal-blessing-message" role="status">
-        {lit && "Thank you for sharing your blessing."}
-      </p>
     </div>
   );
 }
@@ -229,38 +190,34 @@ export function RoyalKeralaInvitation() {
             yPercent: 8, ease: "none",
             scrollTrigger: { trigger: ".va-royal-hero", start: "top top", end: "bottom top", scrub: 0.75 },
           });
-          gsap.fromTo(".va-royal-welcome .va-royal-pookalam-outer", { scale: 0.5, rotate: -44 }, {
-            scale: 1, rotate: 0, ease: "none",
-            scrollTrigger: { trigger: ".va-royal-welcome", start: "top 95%", end: "top 42%", scrub: 0.65 },
-          });
-          gsap.from(".va-royal-welcome .va-royal-pookalam-outer b", {
-            opacity: 0, scale: .35, y: 6, stagger: .045, duration: .42, ease: "power2.out",
-            scrollTrigger: { trigger: ".va-royal-welcome", start: "top 84%", once: true },
-          });
-          gsap.fromTo(".va-royal-ritual .va-royal-jasmine", { y: -28, rotate: -6 }, {
-            y: 18, rotate: 4, ease: "none",
-            scrollTrigger: { trigger: ".va-royal-ritual", start: "top bottom", end: "bottom top", scrub: 1 },
-          });
-          gsap.fromTo(".va-royal-ritual-arch", { clipPath: "inset(0 0 100% 0)" }, {
-            clipPath: "inset(0 0 0% 0)", ease: "none",
-            scrollTrigger: { trigger: ".va-royal-ritual", start: "top 86%", end: "center center", scrub: 0.75 },
-          });
-          gsap.from(".va-royal-time-line", {
-            scaleY: 0, transformOrigin: "top", ease: "none",
-            scrollTrigger: { trigger: ".va-royal-events", start: "top 80%", end: "bottom 56%", scrub: 0.5 },
-          });
-          gsap.fromTo(".va-royal-gallery-art", { clipPath: "inset(12% 0 0 0 round 46% 46% 0 0 / 36% 36% 0 0)" }, {
-            clipPath: "inset(0 0 0 0 round 46% 46% 0 0 / 36% 36% 0 0)", ease: "none",
-            scrollTrigger: { trigger: ".va-royal-gallery", start: "top 90%", end: "center 60%", scrub: 0.65 },
-          });
-          gsap.fromTo(".va-royal-venue-image", { y: -18 }, {
-            y: 18, ease: "none",
-            scrollTrigger: { trigger: ".va-royal-venue", start: "top bottom", end: "bottom top", scrub: 0.8 },
-          });
+          for (const scene of stage.querySelectorAll<HTMLElement>(".va-royal-scene")) {
+            const sequence = gsap.timeline({ defaults: { duration: 1, ease: "none" }, scrollTrigger: {
+              trigger: scene, start: "top 94%", end: "top 24%", scrub: .38,
+            } });
+            const fromTo = (selector: string, from: gsap.TweenVars, to: gsap.TweenVars, position = 0) => {
+              const elements = scene.querySelectorAll(selector);
+              if (elements.length) sequence.fromTo(elements, from, to, position);
+            };
+            fromTo("[data-royal-ink]", { strokeDashoffset: 1, strokeDasharray: 1 }, { strokeDashoffset: 0 });
+            fromTo("[data-royal-garland]", { scaleY: .1, transformOrigin: "top", rotation: -7 }, { scaleY: 1, rotation: 0, stagger: .07 });
+            fromTo("[data-royal-depth]", { yPercent: -4, scale: 1.025 }, { yPercent: 4, scale: 1.095 });
+            fromTo("[data-royal-script]", { clipPath: "inset(-16% 36% -20% -6%)" }, { clipPath: "inset(-16% -6% -20% -6%)" }, .12);
+            fromTo("[data-royal-silk]", { rotation: -13, xPercent: -12 }, { rotation: 4, xPercent: 6 });
+            fromTo(".va-royal-falling-flowers i", { yPercent: -48, rotate: -44 }, { yPercent: 90, rotate: 46 });
+          }
+          const lamp = stage.querySelector(".va-royal-lamp-scene");
+          const rangoli = stage.querySelectorAll("[data-royal-rangoli]");
+          const carpet = stage.querySelector(".va-royal-flower-carpet");
+          if (lamp && carpet && rangoli.length) {
+            gsap.fromTo(rangoli, { scale: .44, rotate: -40, svgOrigin: "72 72" }, {
+              scale: 1, rotate: 0, stagger: .08, ease: "none",
+              scrollTrigger: { trigger: carpet, start: "top 99%", end: "top 67%", scrub: .34 },
+            });
+          }
         });
       }, stage);
       revert = () => { motion.revert(); context.revert(); };
-    });
+    }).catch(() => {});
 
     return () => { cancelled = true; revert?.(); };
   }, [opened]);
@@ -310,6 +267,7 @@ export function RoyalKeralaInvitation() {
   }
 
   function skipEntrance() {
+    if (animationPhase.current === "closed") playMusic();
     video.current?.pause();
     complete();
   }
@@ -367,73 +325,14 @@ export function RoyalKeralaInvitation() {
           <a className="va-royal-continue" href="#va-royal-welcome">Discover the celebration <ArrowDown size={15} aria-hidden="true" /></a>
         </section>
 
-        <section className="va-royal-welcome va-royal-paper" id="va-royal-welcome" aria-labelledby="va-royal-welcome-title">
-          <Pookalam />
-          <p className="va-royal-kicker">A welcome from our families</p>
-          <h2 id="va-royal-welcome-title">Join us for our wedding</h2>
-          <p className="va-royal-welcome-copy">We invite you to join us in Thrissur as we marry in the presence of the people we love. Your company and blessings would mean so much to both our families.</p>
-          <div className="va-royal-families">
-            <section aria-labelledby="va-royal-groom-title">
-              <span className="va-royal-kicker">The groom</span>
-              <h3 id="va-royal-groom-title">Vishnu</h3>
-              <p>Son of Rajeev and Sreelatha</p>
-              <small>Nalukettu House, Thrissur</small>
-            </section>
-            <section aria-labelledby="va-royal-bride-title">
-              <span className="va-royal-kicker">The bride</span>
-              <h3 id="va-royal-bride-title">Arya</h3>
-              <p>Daughter of Haridas and Devika</p>
-              <small>Thamara House, Thrissur</small>
-            </section>
-          </div>
-        </section>
-
-        <section className="va-royal-ritual" aria-labelledby="va-royal-ritual-title">
-          <div className="va-royal-ritual-arch" aria-hidden="true" />
-          <Jasmine className="va-royal-jasmine-left" /><Jasmine className="va-royal-jasmine-right" />
-          <p className="va-royal-kicker" id="va-royal-ritual-title">The wedding day</p>
-          <div className="va-royal-ritual-date" aria-label="14 February 2027">
-            <strong>14</strong><span>February <i /> 2027</span>
-          </div>
-          <div className="va-royal-events">
-            <div className="va-royal-time-line" aria-hidden="true" />
-            <div>
-              <h2>Muhurtham</h2>
-              <p><time dateTime={muhurtham}>11:00 AM</time> – <time dateTime="2027-02-14T11:45:00+05:30">11:45 AM</time></p>
-              <span>Wedding ceremony</span>
-            </div>
-            <div>
-              <h2>Reception</h2>
-              <p><time dateTime="2027-02-14T18:00:00+05:30">6:00 PM</time> onwards</p>
-              <span>Evening celebration</span>
-            </div>
-          </div>
-          <a className="va-royal-ritual-link" href="#va-royal-venue">See the venue <ArrowDown size={15} aria-hidden="true" /></a>
-        </section>
-
+        <RoyalLampScene />
+        <RoyalFamiliesScene />
+        <RoyalDateChest />
+        <RoyalCeremonyScene opened={opened} muhurtham={muhurtham} />
         <Gallery />
-
-        <section className="va-royal-venue va-royal-paper" id="va-royal-venue" aria-labelledby="va-royal-venue-title">
-          <div className="va-royal-venue-image" aria-hidden="true" />
-          <div className="va-royal-venue-copy">
-            <p className="va-royal-kicker">The venue</p>
-            <h2 id="va-royal-venue-title">Sree Lakshmi Convention Centre</h2>
-            <p>Thrissur, Kerala</p>
-            <p className="va-royal-venue-events">Wedding ceremony and reception</p>
-            <small>Fictional venue for this demonstration.</small>
-          </div>
-        </section>
-
+        <RoyalVenueScene />
         <RsvpSample />
-
-        <footer className="va-royal-closing">
-          <BlessingLamp />
-          <h2>Thank you for being part of our day</h2>
-          <p>With love from both our families,</p>
-          <span>Vishnu <em>&amp;</em> Arya</span>
-          <a href="/#creations"><ArrowLeft size={15} aria-hidden="true" /> Return to Occazn</a>
-          <small>Fictional wedding invitation by Occazn.</small>
-        </footer>
+        <RoyalClosingScene opened={opened} />
       </main>
 
       {opened && (
