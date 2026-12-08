@@ -67,6 +67,7 @@ export function SacredPromise() {
             layer("[data-sacred-ink]", { strokeDashoffset: 1, strokeDasharray: 1 }, { strokeDashoffset: 0 });
             layer("[data-sacred-bloom]", { scale: .56, rotation: -12, transformOrigin: "center" }, { scale: 1, rotation: 0, stagger: .055 });
             layer("[data-sacred-silk]", { rotation: -16, xPercent: -16 }, { rotation: 2, xPercent: 7 });
+            layer("[data-sacred-family]", { clipPath: "inset(12% 0 82% 0)", yPercent: 6 }, { clipPath: "inset(0 0 0 0)", yPercent: 0, stagger: .13 });
             layer("[data-sacred-signature]", { "--signature-ink": 0 }, { "--signature-ink": 1, stagger: .1 }, .12);
           }
         });
@@ -172,7 +173,7 @@ export function SacredPromise() {
       <BibleChapter sound={() => cue("paper")} />
       <RingChapter sound={() => cue("chime")} />
       <FamilyChapter />
-      <CelebrationChapters opened={opened} />
+      <CelebrationChapters />
       <RsvpChapter />
       <Finale opened={opened} />
     </main>

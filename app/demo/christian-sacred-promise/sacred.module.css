@@ -274,7 +274,7 @@
 .familyChapter { background: radial-gradient(ellipse,#f9ebd3,#e4c9a5); }
 .familyMural {
   position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(#f1dfbdd2,#e8cbb9b6),url("/invitations/christian-sacred-promise/families.webp") center / cover;
+  background: linear-gradient(#f1dfbdd9,#e8cbb9d1),url("/invitations/christian-sacred-promise/ceremony.webp") center 38% / cover;
 }
 .familyPanel {
   position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: min(100%,48rem); margin-top: 1.52rem;
@@ -303,7 +303,6 @@
   position: absolute; inset: 0; z-index: -1;
   background: url("/invitations/christian-sacred-promise/ceremony.webp") center 61% / cover, url("/invitations/christian-sacred-promise/hero.webp") center / cover;
 }
-.ceremonyArt .sceneFilm { object-position: center 61%; }
 .eventWords { position: relative; z-index: 5; margin: -2.2rem auto 0; padding: 0 1.1rem 3.8rem; }
 .eventWords .gothicLine,.finaleWords .gothicLine { color: #e1bd81; }
 .eventWords p:not(.eventTime),.receptionWords p:not(.eventTime) { font-size: clamp(1.17rem,4vw,1.62rem); line-height: 1.19; }

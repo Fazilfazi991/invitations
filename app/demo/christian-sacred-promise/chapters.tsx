@@ -201,13 +201,13 @@ export function FamilyChapter() {
     <div className={styles.chapterHeading}><GothicLine /><h2 id="sacred-family-title">Together with our families</h2></div>
     <div className={styles.familyPanel}>
       <Botanical className={styles.familyLeft} /><Botanical className={styles.familyRight} />
-      <section aria-labelledby="sacred-joel">
+      <section aria-labelledby="sacred-joel" data-sacred-family>
         <p className={styles.eyebrow}>The groom</p>
         <h3 id="sacred-joel"><span data-sacred-signature>Joel</span><small>Varghese</small></h3>
         <p>Son of Varghese and Lissy Mathew</p>
         <address>Rosebank House, Kottayam</address>
       </section>
-      <section aria-labelledby="sacred-anna">
+      <section aria-labelledby="sacred-anna" data-sacred-family>
         <p className={styles.eyebrow}>The bride</p>
         <h3 id="sacred-anna"><span data-sacred-signature>Anna</span><small>Joseph</small></h3>
         <p>Daughter of Joseph and Mariam Kuriakose</p>
@@ -217,12 +217,11 @@ export function FamilyChapter() {
   </section>;
 }
 
-export function CelebrationChapters({ opened }: { opened: boolean }) {
+export function CelebrationChapters() {
   return <>
     <section className={styles.ceremonyChapter} data-sacred-chapter aria-labelledby="sacred-ceremony-title">
       <div className={styles.ceremonyArt} aria-hidden="true">
         <div className={styles.ceremonyPoster} data-sacred-depth />
-        <SceneFilm file="ceremony.mp4" enabled={opened} />
         <div className={styles.stainedLight} data-sacred-prism />
         <Petals />
       </div>
