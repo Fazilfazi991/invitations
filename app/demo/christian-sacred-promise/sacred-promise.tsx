@@ -2,7 +2,7 @@
 
 import { ArrowRight, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { BibleChapter, CelebrationChapters, FamilyChapter, Finale, GothicLine, media, motionQuery, RingChapter, RsvpChapter, SacredHero } from "./chapters";
+import { BibleChapter, CelebrationChapters, FamilyChapter, Finale, media, motionQuery, RingChapter, RsvpChapter, SacredHero } from "./chapters";
 import styles from "./sacred.module.css";
 
 type Phase = "cover" | "loading" | "film" | "doors" | "dissolving" | "open";
@@ -154,7 +154,6 @@ export function SacredPromise() {
           }} onEnded={finishEntrance} onError={drawDoors} />
         {(phase === "cover" || phase === "loading") && <>
           <div className={styles.gateNameplate} aria-hidden="true">
-            <GothicLine />
             <p>The Sacred Promise</p>
             <strong>J <em>&amp;</em> A</strong>
           </div>

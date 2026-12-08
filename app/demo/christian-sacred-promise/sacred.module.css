@@ -75,16 +75,17 @@
 .gateFilm { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; opacity: 0; pointer-events: none; }
 .invitation:is([data-sacred-phase="film"],[data-sacred-phase="dissolving"]) .gateFilm { opacity: 1; }
 .gateNameplate {
-  position: absolute; z-index: 3; left: 50%; top: 48%; width: min(65vw, 16rem); transform: translate(-50%, -50%);
-  display: grid; justify-items: center; text-align: center; pointer-events: none;
-  padding: 1.03rem .7rem .85rem; color: #fff2d7;
-  background: radial-gradient(ellipse at 50% 50%, #381d16d9 0%, #381d16b6 58%, transparent 75%);
-  text-shadow: 0 .2rem .55rem #1d0f0a;
+  position: absolute; z-index: 3; left: 50%; top: 56.15%; transform: translate(-50%, -50%);
+  display: grid; place-items: center; min-width: 6.5svh; min-height: 6.5svh; color: #4e2b1d;
+  text-align: center; pointer-events: none;
 }
-.gateNameplate .gothicLine { width: 4.5rem; color: #ebc781; margin-bottom: .4rem; }
-.gateNameplate p { font: 680 .58rem/1.4 var(--utility); letter-spacing: .22em; text-transform: uppercase; }
-.gateNameplate strong { font: 400 clamp(3.1rem, 14vw, 5.5rem)/.95 var(--script); margin-top: .29rem; white-space: nowrap; }
-.gateNameplate em { color: #edcb94; font-size: .68em; }
+.gateNameplate p {
+  position: absolute; top: calc(100% + .9rem); padding: .31rem .65rem .35rem; border: 1px solid #e2c08c7a; border-radius: .16rem;
+  white-space: nowrap; color: #fff2d7; background: #351d15d9; font: 680 .56rem/1.3 var(--utility);
+  letter-spacing: .18em; text-transform: uppercase; box-shadow: 0 .18rem .48rem #200f0a6e;
+}
+.gateNameplate strong { font: 400 clamp(1.08rem,3.48svh,2.55rem)/1 var(--script); white-space: nowrap; text-shadow: 0 1px #ffecc583; }
+.gateNameplate em { color: #6f3c22; font-size: .7em; }
 .gateTrigger {
   position: absolute; z-index: 4; inset: 6% 2% 15%; display: grid; align-content: end; justify-items: center;
   background: none; color: var(--cream); padding: 0;
@@ -111,8 +112,7 @@
 }
 .heroFrame::before { content: ""; position: absolute; inset: .27rem; border: 1px solid #f5d6974d; border-radius: inherit; }
 .heroWords { position: relative; z-index: 3; width: min(96%, 31rem); padding: clamp(6.4rem, 24svh, 13rem) 1.2rem 3rem; text-shadow: 0 2px 14px #241308, 0 1px 4px #180d08; }
-.invitation:not([data-sacred-phase="open"])[data-sacred-phase] .heroWords { visibility: hidden; }
-.invitation main:not([inert]) .heroWords { visibility: visible; }
+.invitation main[inert] .heroWords { visibility: hidden; }
 .heroWords .gothicLine { color: #efd39c; }
 .heroWords .eyebrow { color: #fff1cd; }
 .heroWords h1 { margin: .26rem 0 .48rem; font: 400 clamp(3.85rem,16vw,7.4rem)/.96 var(--script); white-space: nowrap; }
