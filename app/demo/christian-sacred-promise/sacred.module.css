@@ -1,0 +1,374 @@
+@font-face {
+  font-family: "Sacred Cormorant";
+  src: url("/studio/fonts/cormorant.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sacred Pinyon";
+  src: url("/studio/fonts/pinyon.woff2") format("woff2");
+  font-display: swap;
+}
+
+.invitation {
+  --ink: #432d25;
+  --rosewood: #4c271f;
+  --shadow: #241711;
+  --linen: #f6e8d4;
+  --cream: #fff0d6;
+  --gold: #b68a50;
+  --gold-light: #e2c089;
+  --display: "Sacred Cormorant", Georgia, serif;
+  --script: "Sacred Pinyon", "Sacred Cormorant", cursive;
+  --utility: system-ui, sans-serif;
+  --scene-width: min(100%, max(34rem, 61svh));
+  background: var(--shadow);
+  color: var(--ink);
+  font-family: var(--display);
+  isolation: isolate;
+  overflow: clip;
+}
+
+.invitation :is(h1,h2,h3,p,figure,blockquote,fieldset) { margin: 0; }
+.invitation :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.invitation h2 { font-size: clamp(2.7rem, 8.8vw, 5rem); font-weight: 500; line-height: .94; letter-spacing: -.047em; text-wrap: balance; }
+.invitation button { cursor: pointer; }
+.eyebrow { font: 650 .64rem/1.38 var(--utility); letter-spacing: .23em; text-transform: uppercase; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; padding: 0; clip-path: inset(50%); white-space: nowrap; }
+.gothicLine { display: block; width: 7.35rem; height: auto; margin: 0 auto .68rem; color: var(--gold); stroke: currentColor; stroke-width: 1; }
+.botanical { width: 10rem; max-width: 46%; height: auto; pointer-events: none; }
+
+.gate, .hero {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at center 45%, #68412e, #261811 70%, #1d110d 100%);
+  color: var(--cream);
+  overflow: clip;
+}
+.gate { position: fixed; z-index: 24; inset: 0; transition: opacity .22s ease; }
+.invitation[data-sacred-phase="dissolving"] .gate { opacity: 0; }
+.gateArtwork { position: relative; width: var(--scene-width); height: 100%; margin: auto; overflow: clip; background: #352117; }
+.gateBed, .gateDoors, .gateFilm, .heroArt, .heroPoster { position: absolute; inset: 0; }
+.gateBed, .heroPoster { background: url("/invitations/christian-sacred-promise/hero.webp") center / cover, #533a27; }
+.gateDoors { display: flex; overflow: hidden; perspective: 1400px; }
+.gateDoors i {
+  width: 50%;
+  height: 100%;
+  position: relative;
+  background-color: #432419;
+  overflow: clip;
+  backface-visibility: hidden;
+}
+.gateDoors i::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 200%;
+  background: url("/invitations/christian-sacred-promise/opening.webp") center / cover, repeating-linear-gradient(90deg,#4a251e 0% 12%,#724529 15% 17%,#58321f 18% 24%);
+}
+.gateDoors i:last-child::before { left: auto; right: 0; }
+.invitation[data-sacred-phase="doors"] .gateDoors i:first-child { transform-origin: left center; animation: sacred-door-left .76s cubic-bezier(.22,.72,.16,1) both; }
+.invitation[data-sacred-phase="doors"] .gateDoors i:last-child { transform-origin: right center; animation: sacred-door-right .76s cubic-bezier(.22,.72,.16,1) both; }
+@keyframes sacred-door-left { to { transform: rotateY(63deg) translateX(-13%); } }
+@keyframes sacred-door-right { to { transform: rotateY(-63deg) translateX(13%); } }
+.gateFilm { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; opacity: 0; pointer-events: none; }
+.invitation:is([data-sacred-phase="film"],[data-sacred-phase="dissolving"]) .gateFilm { opacity: 1; }
+.gateNameplate {
+  position: absolute; z-index: 3; left: 50%; top: 48%; width: min(65vw, 16rem); transform: translate(-50%, -50%);
+  display: grid; justify-items: center; text-align: center; pointer-events: none;
+  padding: 1.03rem .7rem .85rem; color: #fff2d7;
+  background: radial-gradient(ellipse at 50% 50%, #381d16d9 0%, #381d16b6 58%, transparent 75%);
+  text-shadow: 0 .2rem .55rem #1d0f0a;
+}
+.gateNameplate .gothicLine { width: 4.5rem; color: #ebc781; margin-bottom: .4rem; }
+.gateNameplate p { font: 680 .58rem/1.4 var(--utility); letter-spacing: .22em; text-transform: uppercase; }
+.gateNameplate strong { font: 400 clamp(3.1rem, 14vw, 5.5rem)/.95 var(--script); margin-top: .29rem; white-space: nowrap; }
+.gateNameplate em { color: #edcb94; font-size: .68em; }
+.gateTrigger {
+  position: absolute; z-index: 4; inset: 6% 2% 15%; display: grid; align-content: end; justify-items: center;
+  background: none; color: var(--cream); padding: 0;
+}
+.gateTrigger span {
+  display: inline-flex; align-items: center; gap: .65rem; min-height: 2.9rem; padding: .55rem .98rem;
+  border: 1px solid #d8aa72; border-radius: 4rem; background: #381f17e8; box-shadow: 0 .3rem 1.25rem #1d1209a3;
+  font: 650 .68rem/1.2 var(--utility); letter-spacing: .07em; transition: scale .18s ease;
+}
+.gateTrigger:active span { scale: .96; }
+.skip {
+  position: absolute; z-index: 6; right: max(1rem,env(safe-area-inset-right)); bottom: max(1rem,env(safe-area-inset-bottom));
+  min-height: 2.7rem; padding: .5rem .72rem; color: var(--cream); background: #2c1a13ba; border: 1px solid #e4bc8347; border-radius: 3rem;
+  font: 600 .64rem/1.35 var(--utility);
+}
+
+.hero { min-height: max(35rem,100svh); display: grid; align-items: start; justify-items: center; text-align: center; }
+.heroArt { width: var(--scene-width); margin-inline: auto; z-index: -2; overflow: clip; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#21120b05 14%,#301c126e 36%,transparent 66%,#25140cdc); pointer-events: none; }
+.heroFrame {
+  position: absolute; z-index: 1; inset: .9rem max(.9rem, calc((100% - var(--scene-width)) / 2 + .9rem));
+  border: 1px solid #fae0a06d; border-radius: 48% 48% .12rem .12rem / 23% 23% .12rem .12rem;
+  pointer-events: none;
+}
+.heroFrame::before { content: ""; position: absolute; inset: .27rem; border: 1px solid #f5d6974d; border-radius: inherit; }
+.heroWords { position: relative; z-index: 3; width: min(96%, 31rem); padding: clamp(6.4rem, 24svh, 13rem) 1.2rem 3rem; text-shadow: 0 2px 14px #241308, 0 1px 4px #180d08; }
+.invitation:not([data-sacred-phase="open"])[data-sacred-phase] .heroWords { visibility: hidden; }
+.invitation main:not([inert]) .heroWords { visibility: visible; }
+.heroWords .gothicLine { color: #efd39c; }
+.heroWords .eyebrow { color: #fff1cd; }
+.heroWords h1 { margin: .26rem 0 .48rem; font: 400 clamp(3.85rem,16vw,7.4rem)/.96 var(--script); white-space: nowrap; }
+.heroWords h1:focus { outline: 0; }
+.heroWords h1 span { display: inline-block; }
+.heroWords h1 em { font-size: .63em; color: #f7db9e; }
+.heroWords > p:last-of-type { font-size: clamp(1.18rem,4vw,1.7rem); }
+.heroWords a { display: inline-grid; place-items: center; width: 2.8rem; height: 2.8rem; margin-top: 1rem; border: 1px solid #ead6a99c; border-radius: 50%; background: #291a13a9; color: var(--cream); }
+.invitation[data-sacred-phase="open"] .heroWords h1 span { animation: sacred-calligraphy 1.32s cubic-bezier(.17,.63,.2,1) both; }
+.invitation[data-sacred-phase="open"] .heroWords h1 span:last-child { animation-delay: .16s; }
+@keyframes sacred-calligraphy { from { clip-path: inset(-26% 100% -30% -10%); transform: skewX(-7deg); } to { clip-path: inset(-26% -12% -30% -10%); transform: skewX(0); } }
+.stainedLight {
+  position: absolute; z-index: 1; inset: -24% 5% 0 -21%; transform-origin: 22% 7%; pointer-events: none;
+  background: conic-gradient(from 146deg at 17% 6%, transparent 0deg, #d77c482b 10deg, #ffe4a74a 16deg, #dcb28125 24deg, #ba797848 31deg, transparent 42deg);
+  mix-blend-mode: screen;
+}
+.sceneFilm { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; object-position: center; opacity: 0; transition: opacity .38s ease; pointer-events: none; }
+.sceneFilm[data-playing="true"] { opacity: 1; }
+
+.petals { position: absolute; z-index: 2; inset: 0; overflow: clip; pointer-events: none; }
+.petals span { position: absolute; left: calc(2% + var(--petal) * 8.4%); top: -1rem; }
+.petals i {
+  display: block; width: .43rem; height: .53rem;
+  border-radius: 82% 31% 60% 47%; background: radial-gradient(at 39% 27%, #fffaf0, #e4c5a5 70%, #b78f6d);
+  opacity: .79; box-shadow: 0 1px 2px #2a190e44;
+  animation: sacred-petal-drift calc(8s + var(--petal) * .51s) linear infinite;
+  animation-delay: calc(-.96s * var(--petal)); animation-play-state: paused;
+}
+.petals[data-visible="true"] i { animation-play-state: running; }
+.petals span:nth-child(3n) i { width: .31rem; height: .41rem; }
+@keyframes sacred-petal-drift {
+  0% { transform: translate(-.2rem, -1.2rem) rotate(-50deg); }
+  44% { transform: translate(1.65rem, 40svh) rotate(80deg); }
+  to { transform: translate(-.34rem, 104svh) rotate(230deg); }
+}
+
+.chapter { position: relative; isolation: isolate; overflow: clip; display: grid; justify-items: center; text-align: center; padding: clamp(3.1rem,8vw,5.25rem) 1.05rem; background: var(--linen); }
+.chapterHeading { position: relative; z-index: 4; width: min(100%,34rem); }
+.chapterHeading h2 { max-width: 17ch; margin-inline: auto; }
+.bibleChapter { background: radial-gradient(ellipse at 50% 42%,#fff4df,#e8cfa8 73%,#e4c69b); }
+.readingLight { position: absolute; inset: -16% 6% 0 -21%; pointer-events: none; background: conic-gradient(from 132deg at 17% 5%,transparent 3deg,#f9edc26b 25deg,#efdc8946 28deg,transparent 45deg); }
+.bookFlowers { position: absolute; left: -1rem; bottom: 0; z-index: 2; width: 8rem; opacity: .83; }
+.altar { position: relative; isolation: isolate; width: min(100%,38rem); padding: 1.55rem .36rem 0; margin-top: 1.05rem; }
+.altarCloth { position: absolute; z-index: -1; inset: 9% -5% 12%; border-radius: 50%; background: radial-gradient(ellipse, #f5ba6644, #8d5c2937 43%, transparent 67%); transition: background .4s ease; }
+.altar[data-bible-open="true"] .altarCloth { background: radial-gradient(ellipse,#fff0bcb5,#f3c78155 46%,transparent 70%); }
+.candles { position: absolute; z-index: 2; inset: -3% 1% auto; pointer-events: none; }
+.candles i { position: absolute; width: .32rem; height: 2.9rem; left: 5%; border-radius: .3rem .3rem .12rem .12rem; background: linear-gradient(90deg,#e0bc86,#fff3cb 49%,#b68d5a); box-shadow: 0 .31rem 0 -.02rem #916436; }
+.candles i:nth-child(2) { left: 10%; height: 2.45rem; top: .35rem; }
+.candles i:nth-child(3) { left: 88%; top: .38rem; height: 2.5rem; }
+.candles i:nth-child(4) { left: 94%; }
+.candles i::before { content: ""; position: absolute; width: .25rem; height: .6rem; left: .03rem; top: -.59rem; border-radius: 90% 34% 68% 48%; background: #ffecab; box-shadow: 0 0 .42rem .14rem #df8c49; transform-origin: center bottom; }
+.altar[data-bible-open="true"] .candles i::before { animation: sacred-wick .86s ease-in-out 6 alternate; }
+@keyframes sacred-wick { to { transform: skewX(10deg) scaleY(.78); box-shadow: 0 0 .66rem .22rem #e49c50; } }
+.bibleStage { position: relative; width: 100%; aspect-ratio: 1.36; perspective: 1200px; }
+.bibleVolume { position: absolute; inset: 2% 0 20%; isolation: isolate; transform: translateX(-21%); transform-style: preserve-3d; transition: transform .76s cubic-bezier(.23,.64,.17,1); }
+.altar[data-bible-open="true"] .bibleVolume { transform: translateX(0); }
+.biblePageLeft,.biblePageRight,.bibleCover,.bibleLeaf { position: absolute; top: 0; bottom: 0; width: 50%; border-radius: .27rem .36rem .36rem .27rem; }
+.biblePageLeft,.biblePageRight {
+  display: grid; place-content: center; justify-items: center; gap: .42rem; padding: .37rem .47rem;
+  background: repeating-linear-gradient(0deg,#9b693b15 0 1px,transparent 1px 9px),linear-gradient(100deg,#fff5df,#f4e1b8 92%,#a37540);
+  border: 1px solid #ba915a; box-shadow: 0 .38rem .73rem #3f2c1e4d; color: #493226;
+}
+.biblePageLeft { left: 0; opacity: 0; transition: opacity .26s ease .08s; }
+.biblePageRight { left: 50%; padding-inline: clamp(.38rem,2vw,.9rem); background: repeating-linear-gradient(0deg,#9b693b12 0 1px,transparent 1px 9px),linear-gradient(90deg,#d9bc8d,#fff5de 9% 94%,#edd8aa); }
+.altar[data-bible-open="true"] .biblePageLeft { opacity: 1; }
+.biblePageLeft span { color: #a67e49; font-size: 2.15rem; }
+.biblePageLeft .gothicLine { width: 60%; margin: 0; }
+.biblePageRight blockquote { font-size: clamp(1rem,4.35vw,2.04rem); font-weight: 600; line-height: 1.09; text-wrap: balance; }
+.biblePageRight cite { font: 700 clamp(.51rem,1.8vw,.68rem)/1.24 var(--utility); letter-spacing: .08em; font-style: normal; color: #744b29; }
+.bibleCover,.bibleLeaf { left: 50%; transform-origin: left center; transform-style: preserve-3d; }
+.bibleLeaf { z-index: 2; border: 1px solid #c99e5e; background: linear-gradient(90deg,#b48957,#fff1d3 7% 90%,#ead1a0); opacity: 0; }
+.altar[data-bible-open="true"] .bibleLeaf { animation: sacred-turn-leaf .68s cubic-bezier(.37,.71,.19,1) .18s both; }
+@keyframes sacred-turn-leaf { 0% { opacity: 1; transform: rotateY(0); } 94% { opacity: 1; } to { opacity: 0; transform: rotateY(-170deg); } }
+.bibleCover { z-index: 3; transition: transform .73s cubic-bezier(.28,.63,.18,1); }
+.altar[data-bible-open="true"] .bibleCover { transform: rotateY(-177deg); }
+.bibleFront,.bibleInside {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .38rem;
+  backface-visibility: hidden; border: 4px double #b6935c; border-radius: .26rem .37rem .37rem .25rem;
+}
+.bibleFront {
+  background: repeating-linear-gradient(25deg,#ffdf9620 0 1px,transparent 1px 7px),radial-gradient(at 50% 38%,#794530,#42251d 73%,#2b1811);
+  color: #f9e1aa; box-shadow: inset .32rem 0 .34rem #25170d99,0 .45rem .65rem #46281651;
+}
+.bibleFront span { font-size: clamp(1.08rem,4.5vw,2rem); line-height: 1; }
+.bibleFront .gothicLine,.bibleInside .gothicLine { width: 63%; margin: 0; }
+.bibleInside { background: radial-gradient(at 40% 40%,#fff7e0,#ebd6a7 72%,#c9a472); transform: rotateY(180deg); }
+.bibleControl,.ringControl { position: absolute; z-index: 5; inset: 0; display: grid; align-items: end; justify-items: center; padding: 0; background: transparent; }
+.bibleControl span,.ringControl span,.paperAction,.darkAction {
+  display: inline-flex; align-items: center; justify-content: center; gap: .56rem; min-height: 2.75rem; padding: .58rem .92rem;
+  border-radius: 3rem; border: 1px solid #af895d; font: 650 .68rem/1.24 var(--utility); letter-spacing: .075em;
+}
+.bibleControl span,.paperAction { background: #fff2d5; color: #5b3624; box-shadow: 0 .28rem .56rem #6f4a2a22; }
+.bibleControl:active span,.ringControl:active span { scale: .98; }
+.translationCredit { margin-top: .6rem !important; max-width: 48ch; color: #604738; font: 500 .62rem/1.42 var(--utility); }
+
+.ringChapter { color: #fff0d6; background: radial-gradient(ellipse at 49% 35%,#875845,#583529 55%,#3d241c 90%); }
+.ringSilk,.receptionSilk {
+  position: absolute; z-index: -1; inset: 9% -15% 8%; opacity: .34; pointer-events: none;
+  background: repeating-linear-gradient(151deg,transparent 4% 14%,#e9c6a1 15%,#b58c70 16% 17%,#e7bd97 19% 21%,transparent 23% 32%);
+  mask-image: radial-gradient(ellipse at center,#000 30%,#0007 57%,transparent 74%);
+}
+.ringFlowers { position: absolute; inset: auto -2rem 3% auto; transform: scaleX(-1); opacity: .57; }
+.ringStage { position: relative; width: min(100%,30rem); aspect-ratio: 1.22; margin: .2rem 0 .85rem; }
+.ringBox { position: absolute; inset: 13% 12% 18%; isolation: isolate; perspective: 950px; }
+.ringBoxVelvet,.ringBoxFront,.ringBoxLid { position: absolute; left: 0; right: 0; border: 3px double #b78f57; }
+.ringBoxVelvet { inset-block: 46% 13%; transform: skewX(-4deg); border-radius: .8rem; background: radial-gradient(at 50% 67%,#e7cca3,#b58d68 77%,#987051); box-shadow: 0 .4rem 1rem #1d110a65; }
+.ringBoxFront {
+  z-index: 3; inset-block: 67% 4%; display: grid; place-items: center; border-radius: .14rem .14rem .72rem .72rem;
+  background: repeating-linear-gradient(29deg,#f4dcb329 0 1px,transparent 1px 6px),linear-gradient(180deg,#f7e5c3,#d1ad80 37%,#bea078 82%,#efcf9e);
+  box-shadow: 0 .72rem .96rem #1f140d6e;
+}
+.ringBoxFront .gothicLine,.ringBoxLid .gothicLine { width: 29%; margin: 0; color: #976f46; }
+.ringBoxLid {
+  z-index: 4; inset-block: 38% 35%; transform-origin: center top; transform: rotateX(0); border-radius: 58% 58% .25rem .25rem / 75% 75% .25rem .25rem;
+  display: grid; place-items: center; background: radial-gradient(at 50% 31%,#fff0cf,#dfbf94 73%,#ab845c); box-shadow: 0 .23rem .36rem #2e201344;
+  transition: transform .66s cubic-bezier(.27,.69,.18,1), z-index 0s .28s;
+}
+.ringStage[data-rings-open="true"] .ringBoxLid { z-index: 0; transform: rotateX(118deg); }
+.ringLatch {
+  position: absolute; z-index: 5; top: 60%; left: 50%; translate: -50% -10%;
+  display: grid; place-items: center; width: 2.05rem; height: 1.92rem; border: 3px double #ad804a; border-radius: .52rem;
+  background: linear-gradient(135deg,#ffe4aa,#b47945); color: #593a21; box-shadow: 0 .19rem .24rem #65432455; transition: rotate .35s ease;
+}
+.ringStage[data-rings-open="true"] .ringLatch { rotate: 16deg; }
+.ringPair { position: absolute; z-index: 2; top: 49%; left: 50%; translate: -50%; display: flex; align-items: end; opacity: 0; transform: translateY(27%); transition: opacity .35s ease,transform .55s ease; }
+.ringPair i {
+  display: block; border: .28rem solid #cda65f; border-top-color: #fff0ae; border-bottom-color: #805725; border-radius: 50%;
+  width: clamp(1.5rem,7vw,2.65rem); height: clamp(1.4rem,6.5vw,2.25rem); transform: rotate(-17deg);
+  box-shadow: inset 0 0 .16rem #5d3a19,0 .12rem .26rem #5a341d6e;
+}
+.ringPair i + i { translate: -.31rem; transform: rotate(20deg); }
+.ringStage[data-rings-open="true"] .ringPair { opacity: 1; transform: translateY(0); transition-delay: .33s; }
+.dateInsert {
+  position: absolute; z-index: 1; top: 14%; left: 27%; width: 46%; height: 53%; display: grid; place-content: center; justify-items: center; gap: .06rem;
+  border: 3px double #a87e4a; border-radius: .76rem .76rem .12rem .12rem; background: radial-gradient(at 30% 25%,#fff3db,#e8cea2 81%,#b69164);
+  box-shadow: 0 .3rem .9rem #5237238b; color: #66412b; transform: translateY(68%) scale(.83); opacity: 0;
+  transition: transform .89s cubic-bezier(.28,.72,.18,1), opacity .48s ease;
+}
+.ringStage[data-rings-open="true"] .dateInsert { opacity: 1; transform: translateY(-51%) scale(1); transition-delay: .23s; }
+.dateInsert small { font: 680 clamp(.54rem,2vw,.72rem)/1.2 var(--utility); text-transform: uppercase; letter-spacing: .14em; }
+.dateInsert strong { font-size: clamp(2rem,9vw,4.26rem); line-height: .9; font-weight: 500; }
+.dateInsert span { font-size: clamp(.94rem,4vw,1.5rem); line-height: 1.06; }
+.ringControl span,.darkAction { background: #4b2e25e8; color: #fff0d0; border-color: #d9ad76; box-shadow: 0 .24rem .48rem #301c1a33; }
+.ringSparks { position: absolute; z-index: 3; inset: 7% 17% 18%; pointer-events: none; }
+.ringSparks i {
+  position: absolute; left: calc(18% + var(--spark) * 6%); top: 53%; width: .25rem; aspect-ratio: 1; border-radius: 50%;
+  background: #fff1be; box-shadow: 0 0 .58rem .16rem #ffbd72a6; opacity: 0;
+  animation: sacred-ring-gleam 1.25s ease-out calc(.29s + var(--spark) * .04s) both;
+}
+@keyframes sacred-ring-gleam {
+  20% { opacity: .91; }
+  to { opacity: 0; transform: translate(calc((var(--spark) - 6) * .56rem),-4.1rem) scale(.4); }
+}
+.countdown { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); width: min(100%,20rem); margin: .44rem auto .96rem; }
+.countdown span { min-width: 0; color: #f6d59f; font: 620 clamp(.55rem,2.2vw,.65rem)/1.22 var(--utility); text-transform: uppercase; letter-spacing: .09em; min-height: 3rem; }
+.countdown span + span { border-left: 1px solid #e1bc8661; }
+.countdown strong { display: block; font: 500 clamp(1.62rem,5vw,2.25rem)/1 var(--display); font-variant-numeric: tabular-nums; color: #fff0cf; }
+
+.familyChapter { background: radial-gradient(ellipse,#f9ebd3,#e4c9a5); }
+.familyMural {
+  position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(#f1dfbdd2,#e8cbb9b6),url("/invitations/christian-sacred-promise/families.webp") center / cover;
+}
+.familyPanel {
+  position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: min(100%,48rem); margin-top: 1.52rem;
+  padding: 1.24rem .54rem 1.4rem; border: 4px double #ad8658; border-radius: 40% 40% .15rem .15rem / 17% 17% .15rem .15rem;
+  background: radial-gradient(ellipse,#fff0d6,#f1dbb9 85%); box-shadow: 0 .5rem 1rem #7f593043;
+}
+.familyPanel section { position: relative; z-index: 2; padding: .65rem clamp(.25rem,2vw,1rem); }
+.familyPanel section + section { border-left: 1px solid #a985587a; }
+.familyPanel .eyebrow { color: #704a35; }
+.familyPanel h3 { margin: .56rem 0 .41rem; font: 400 clamp(2.45rem,8.2vw,4.45rem)/1 var(--script); }
+.familyPanel h3 small { display: block; color: #613f2d; font: 600 clamp(1rem,3.65vw,1.5rem)/1.1 var(--display); }
+.familyPanel section > p:not(.eyebrow) { font-size: clamp(1.03rem,3.6vw,1.35rem); line-height: 1.16; }
+.familyPanel address { font-size: clamp(.94rem,3.3vw,1.18rem); line-height: 1.15; font-style: normal; color: #684b37; margin-top: .36rem; }
+.familyLeft,.familyRight { position: absolute; inset: auto auto .02rem 0; width: 6rem; opacity: .36; }
+.familyRight { inset-inline: auto 0; transform: scaleX(-1); }
+.invitation [data-sacred-signature] { position: relative; display: inline-block; }
+.invitation [data-sacred-signature]::after {
+  content: ""; position: absolute; left: 4%; right: 2%; bottom: 0; height: .18rem; border-top: 1px solid #c79d65;
+  border-radius: 50%; transform: scaleX(var(--signature-ink,1)); transform-origin: left center; pointer-events: none;
+}
+
+.ceremonyChapter { position: relative; isolation: isolate; overflow: clip; background: #3c261c; color: #fff0d6; text-align: center; }
+.ceremonyArt { position: relative; isolation: isolate; width: min(100%,50rem); aspect-ratio: .97; margin: auto; overflow: clip; background: #60432d; }
+.ceremonyArt::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; background: linear-gradient(180deg,#3c261c70,transparent 22% 66%,#3c261c 100%); }
+.ceremonyPoster {
+  position: absolute; inset: 0; z-index: -1;
+  background: url("/invitations/christian-sacred-promise/ceremony.webp") center 61% / cover, url("/invitations/christian-sacred-promise/hero.webp") center / cover;
+}
+.ceremonyArt .sceneFilm { object-position: center 61%; }
+.eventWords { position: relative; z-index: 5; margin: -2.2rem auto 0; padding: 0 1.1rem 3.8rem; }
+.eventWords .gothicLine,.finaleWords .gothicLine { color: #e1bd81; }
+.eventWords p:not(.eventTime),.receptionWords p:not(.eventTime) { font-size: clamp(1.17rem,4vw,1.62rem); line-height: 1.19; }
+.eventTime { margin: .7rem 0 .44rem !important; color: #f4c991; font-size: clamp(1.85rem,6vw,2.8rem); font-weight: 600; line-height: 1; font-variant-numeric: lining-nums; }
+.eventWords .darkAction { margin-top: 1.02rem; }
+.receptionChapter { background: radial-gradient(ellipse,#fff0d3,#e6cba6 85%); padding-top: 2.3rem; }
+.receptionSilk { background: linear-gradient(148deg,transparent 25%,#ead8c0 28%,#ad977e 33%,#f8e6d1 40%,#ba9b82 45%,transparent 59%); opacity: .55; }
+.receptionArt {
+  width: min(100%,38rem); aspect-ratio: 1.28;
+  border: 4px double #ad8451; border-radius: 48% 48% .18rem .18rem / 28% 28% .18rem .18rem;
+  background: url("/invitations/christian-sacred-promise/reception.webp") center 55% / cover, url("/invitations/christian-sacred-promise/hero.webp") center / cover;
+  box-shadow: 0 .7rem 1.15rem #704a2f52;
+}
+.receptionFlowers { position: absolute; width: 8.9rem; inset: auto auto 2% -.9rem; opacity: .65; }
+.receptionWords { position: relative; z-index: 3; margin-top: 1.3rem; }
+.receptionWords .eventTime { color: #875938; }
+.receptionWords small { display: block; margin-top: .78rem; color: #674a35; font-size: .94rem; }
+
+.rsvpChapter { background: radial-gradient(ellipse,#f4e5c8,#e0c39a); }
+.rsvpFlowers { position: absolute; inset: 3% -1rem auto auto; transform: scaleX(-1); opacity: .54; }
+.rsvpPaper { position: relative; z-index: 2; width: min(100%,34rem); display: grid; justify-items: center; padding: 1.9rem .8rem; border-block: 4px double #a77c52; background: radial-gradient(ellipse,#fff2da,#f5e4c7bb); }
+.rsvpPaper > p { font-size: clamp(1.16rem,3.8vw,1.42rem); margin: .64rem 0 1rem; }
+.rsvpPaper fieldset { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .82rem; border: 0; padding: 0; }
+.rsvpPaper label { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .41rem; font-size: 1.16rem; cursor: pointer; }
+.rsvpPaper input { width: 1rem; height: 1rem; accent-color: #754c33; }
+.rsvpPaper button[type="submit"] { margin-top: .46rem; }
+.rsvpPaper small { margin-top: .79rem; color: #664936; font: 550 .68rem/1.36 var(--utility); }
+.rsvpFeedback { display: grid; justify-items: center; gap: .36rem; font-size: 1.25rem; line-height: 1.17; }
+.textAction { color: #633d27; text-decoration: underline; text-underline-offset: .19rem; min-height: 2.75rem; font-size: 1.03rem; }
+
+.finaleChapter {
+  position: relative; isolation: isolate; overflow: clip; min-height: max(36rem,87svh); display: grid; justify-items: center; align-items: start; text-align: center;
+  padding: clamp(5.4rem,21svh,12rem) 1.23rem max(4rem,env(safe-area-inset-bottom)); background: #3b281f; color: #fff0cf;
+}
+.finalePoster,.finaleFilm { position: absolute; inset: 0; width: var(--scene-width); margin-inline: auto; z-index: -3; }
+.finalePoster {
+  background: url("/invitations/christian-sacred-promise/finale.webp") center 58% / cover,url("/invitations/christian-sacred-promise/hero.webp") center / cover;
+}
+.finaleFilm { object-position: center 58%; z-index: -2; }
+.finaleChapter::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg,#2c1b1378,#301b1591 46%,transparent 67%,#2d1b136b); pointer-events: none; }
+.finaleWords { position: relative; z-index: 4; width: min(100%,30rem); text-shadow: 0 2px 14px #20100a; }
+.finaleWords h2 { font: 400 clamp(3.25rem,12vw,6.25rem)/.98 var(--script); letter-spacing: 0; margin: .46rem 0; }
+.finaleWords p { font-size: clamp(1.09rem,3.65vw,1.43rem); line-height: 1.2; text-wrap: balance; }
+.finaleWords .darkAction { margin-top: 1rem; }
+.finaleWords small { display: block; margin-top: .53rem; color: #f4deba; }
+.musicButton {
+  position: fixed; z-index: 20; right: max(.9rem,env(safe-area-inset-right)); bottom: max(1rem,env(safe-area-inset-bottom)); display: grid; place-items: center;
+  width: 2.94rem; height: 2.94rem; border-radius: 50%; border: 1px solid #e2bb81; background: #42291fee; color: #ffe9c0; box-shadow: 0 .23rem .68rem #3e1f1060;
+}
+
+@media (min-width: 46rem) {
+  .ceremonyArt { aspect-ratio: 1.38; }
+  .chapter { padding-inline: 2rem; }
+  .familyPanel { padding-block: 2rem; }
+  .ringChapter { padding-bottom: 4.6rem; }
+  .finaleChapter::after { background: linear-gradient(90deg,#3b281f,#29190e26 35% 65%,#3b281f),linear-gradient(180deg,#2c1b134a,#301b1583 44%,transparent 68%,#2d1b136b); }
+}
+
+@media (max-width: 22.5rem) {
+  .heroWords h1 { font-size: 3.65rem; }
+  .biblePageRight blockquote { font-size: .96rem; }
+  .ringStage { aspect-ratio: 1.1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invitation *, .invitation *::before, .invitation *::after { animation: none !important; transition: none !important; }
+  .petals, .ringSparks, .bibleLeaf { display: none; }
+}
