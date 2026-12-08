@@ -2,7 +2,8 @@
 
 import { Mic, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { GlitterSurface, useLocalBlow } from "../magic-interaction";
+import { useLocalBlow } from "../magic-interaction";
+import { RubyGlitter } from "./glitter";
 import styles from "./ruby.module.css";
 
 const assets = "/invitations/ruby-romance";
@@ -58,7 +59,6 @@ export function RubyExperience({ children }: { children: ReactNode }) {
   const volumeFrame = useRef(0);
   const [mounted, setMounted] = useState(false);
   const [phase, setPhase] = useState<Phase>("cover");
-  const [progress, setProgress] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [soundReady, setSoundReady] = useState(false);
   const opened = phase === "entered";
@@ -79,6 +79,7 @@ export function RubyExperience({ children }: { children: ReactNode }) {
   function fallback() {
     if (phaseRef.current !== "loading" && phaseRef.current !== "film") return;
     video.current?.pause();
+    if (phaseRef.current === "loading") accent(effects.current, "curtain");
     change("curtain");
     timer.current = window.setTimeout(unlock, 720);
   }
@@ -125,7 +126,6 @@ export function RubyExperience({ children }: { children: ReactNode }) {
     }
     stop();
     progressRef.current = 1;
-    setProgress(1);
     setSoundReady(true);
     beginMusic(animate);
     if (!animate || !window.matchMedia(motionQuery).matches) {
@@ -133,7 +133,6 @@ export function RubyExperience({ children }: { children: ReactNode }) {
       return;
     }
     accent(effects.current, "glitter");
-    accent(effects.current, "curtain");
     const player = video.current;
     change("loading");
     if (!player || player.error || !player.canPlayType("video/mp4")) {
@@ -147,12 +146,12 @@ export function RubyExperience({ children }: { children: ReactNode }) {
   function advance(amount: number) {
     if (phaseRef.current !== "cover") return;
     progressRef.current = Math.min(1, progressRef.current + amount);
-    setProgress(progressRef.current);
     if (progressRef.current >= 1) enter(true);
   }
 
   function playFilm() {
     if (phaseRef.current !== "loading") return;
+    accent(effects.current, "curtain");
     change("film");
     const duration = video.current?.duration ?? 0;
     timer.current = window.setTimeout(finishFilm, Number.isFinite(duration) && duration > 0 ? duration * 1000 + 600 : 4300);
@@ -183,11 +182,10 @@ export function RubyExperience({ children }: { children: ReactNode }) {
     const sceneCue = new Audio();
     sceneCue.volume = 0.38;
     const playSceneCue = (event: MouseEvent) => {
-      const summary = event.target instanceof Element ? event.target.closest("summary") : null;
-      const details = summary?.parentElement;
-      if (!(details instanceof HTMLDetailsElement) || details.open || audio.current?.paused !== false) return;
-      const cue = details.dataset.sceneSound;
-      const file = cue === "box" ? "clasp" : cue === "bloom" || cue === "paper" ? cue : null;
+      if (!(event.target instanceof Element) || audio.current?.paused !== false) return;
+      const details = event.target.closest("summary")?.parentElement;
+      const file = event.target.closest('[data-box-cue="true"]') ? "clasp"
+        : details instanceof HTMLDetailsElement && !details.open && details.dataset.sceneSound === "paper" ? "paper" : null;
       if (!file) return;
       sceneCue.src = assets + "/" + file + ".mp3";
       void sceneCue.play().catch(() => {});
@@ -238,12 +236,13 @@ export function RubyExperience({ children }: { children: ReactNode }) {
             <div className={styles.curtain} aria-hidden="true"><i /><i /></div>
             <video ref={video} className={styles.film} src={assets + "/curtain-reveal.mp4"} muted playsInline preload="metadata" aria-hidden="true"
               onPlaying={playFilm} onEnded={finishFilm} onError={fallback} />
+            <RubyGlitter clearing={phase !== "cover"} onTap={() => { if (mounted) tapReveal(); }} onSweep={delta => {
+              if (!mounted) return;
+              if (!effects.current) prepareSound();
+              advance(delta);
+            }} />
             {phase === "cover" && (
               <>
-                <GlitterSurface variant="ruby" progress={progress} active={mounted} onTap={tapReveal} onSweep={delta => {
-                  if (!effects.current) prepareSound();
-                  advance(delta);
-                }} />
                 <div className={styles.gateCopy}>
                   <p>The Ruby Romance</p>
                   <span>Blow a little magic...</span>

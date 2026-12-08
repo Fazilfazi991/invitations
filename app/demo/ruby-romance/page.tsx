@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowDown, ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 import { RubyExperience, WeddingCountdown, WeddingRsvp } from "./experience";
-import { DateJewelleryBox, LetterEnvelope, RoseGarden, RubySceneMotion } from "./scenes";
+import { DateJewelleryBox, LetterEnvelope, RoseGarden, RubyFilm, RubySceneMotion } from "./scenes";
 import styles from "./scenes.module.css";
 
 const assets = "/invitations/ruby-romance";
@@ -79,6 +79,7 @@ export default function RubyRomance() {
           <div className={styles.heroImage} aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={assets + "/hero.webp"} alt="" data-scene-depth />
+            <RubyFilm file="living-stage.mp4" className={styles.sceneFilm} />
           </div>
           <Silk />
           <Petals />
@@ -92,30 +93,29 @@ export default function RubyRomance() {
           </div>
         </section>
 
-        <RoseGarden petals={<Petals />} flourish={<Flourish />} />
+        <RoseGarden />
 
         <section className={styles.story} data-ruby-scene aria-labelledby="ruby-story-title">
-          <Silk />
+          <div className={styles.storySilk} aria-hidden="true">
+            <canvas width={288} height={512} data-bloom-frames="silk-frames.webp" data-frame-count="16" />
+          </div>
           <header>
             <Flourish />
             <h2 id="ruby-story-title">Our love story</h2>
           </header>
-          <div className={styles.storyThread} aria-hidden="true">
-            <svg viewBox="0 0 360 650" fill="none" preserveAspectRatio="none">
-              <path data-scene-ink pathLength="1" d="M191 2C235 69 56 77 74 179s242 88 208 231c-20 86-165 115-101 239" />
-              <path data-scene-ink pathLength="1" d="M191 2C271 80 35 90 71 190s237 93 197 213c-20 61-165 146-87 246" />
-            </svg>
-          </div>
           <div className={styles.chapters}>
             {chapters.map(({ name, image, alt, text }, index) => (
               <article className={styles.chapter} key={name} data-ruby-scene>
-                <figure className={styles.photograph} data-scene-photo>
+                <figure className={styles.photoLetter}>
+                  <span className={styles.photoSleeve} aria-hidden="true" />
+                  <div className={styles.photograph} data-scene-photo>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={assets + "/" + image} alt={alt} width={640} height={800} loading="lazy" />
+                    <img src={assets + "/" + image} alt={alt} width={640} height={800} loading="lazy" />
+                  </div>
                 </figure>
                 <div className={styles.chapterWriting}>
                   <p className={styles.eyebrow}>Chapter {index + 1}</p>
-                  <h3>{name}</h3>
+                  <h3 data-scene-writing>{name}</h3>
                   <p>{text}</p>
                 </div>
               </article>
@@ -171,7 +171,9 @@ export default function RubyRomance() {
         <WeddingRsvp />
 
         <footer className={styles.finale} data-ruby-scene aria-label="From Aditya and Meera">
-          <div className={styles.finaleArt} data-scene-depth aria-hidden="true" />
+          <div className={styles.finaleArt} data-scene-depth aria-hidden="true">
+            <RubyFilm file="candlelit-finale.mp4" className={styles.sceneFilm} />
+          </div>
           <Silk />
           <Petals />
           <GoldGlints />

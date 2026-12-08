@@ -14,11 +14,16 @@ test("Ruby opens by touch after microphone denial and the wedding date stays ins
   await page.getByRole("button", { name: "Tap to reveal", exact: true }).tap();
   await expect(page.getByRole("heading", { name: "Aditya & Meera" })).toBeVisible();
 
-  const clasp = page.locator("summary[data-ruby-date-toggle]");
+  const clasp = page.locator("[data-ruby-date-toggle]");
+  const box = page.locator("[data-box-phase]");
+  const before = await box.evaluate(element => ({ width: element.clientWidth, height: element.clientHeight }));
   await clasp.tap();
   await expect(page.getByRole("table", { name: /wedding is on Sunday the 21st/i })).toBeVisible();
-  const openBox = await clasp.boundingBox();
-  expect(openBox?.height).toBeGreaterThan(350);
+  expect(await box.evaluate(element => ({ width: element.clientWidth, height: element.clientHeight }))).toEqual(before);
+  await clasp.tap();
+  await expect(box).toHaveAttribute("data-box-phase", "closed");
+  await clasp.tap();
+  await expect(box).toHaveAttribute("data-box-phase", "revealed");
 
   await page.locator("summary[data-ruby-letter-toggle]").tap();
   await expect(page.getByText("Dear family and friends,")).toBeVisible();
