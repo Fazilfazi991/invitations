@@ -15,6 +15,8 @@ type LibraryItem = {
 };
 
 export const invitationLibrary: readonly LibraryItem[] = [
+  { slug: "ruby-romance", href: "/demo/ruby-romance", assetPath: "/invitations/ruby-romance", title: "The Ruby Romance", categories: ["Wedding"], description: "Sweep away ruby glitter, part the velvet curtains and unfold Aditya and Meera’s wedding letter.", alt: "Ruby velvet curtains framed by red roses and antique gold" },
+  { slug: "birthday-magic", href: "/demo/birthday-magic", assetPath: "/invitations/birthday-magic", title: "The Birthday Magic", categories: ["Birthday"], description: "Open Kiara’s ribbon-tied gift, pop pastel balloons and blow out five birthday candles.", alt: "A rose-pink gift with a satin bow in a pastel illustrated salon" },
   { slug: "vishnu-arya-royal", href: "/demo/vishnu-arya-royal", assetPath: "/invitations/vishnu-arya/royal", title: "Royal Kerala Wedding", categories: ["Wedding", "Hindu"], description: "Pass through emerald doors into a jasmine-draped Kerala mandapam.", alt: "Ornamental emerald doors framed by jasmine and brass lamps" },
   { slug: "vishnu-arya-traditional", href: "/demo/vishnu-arya-traditional", assetPath: "/invitations/vishnu-arya/traditional", title: "Traditional Love Story", categories: ["Wedding", "Hindu"], description: "Unfold a rosewood and lotus-painted folio, from the couple’s story to their wedding letter.", alt: "Carved rosewood doors decorated with jasmine and a lotus motif" },
   { slug: "the-pink-dream", title: "The Pink Dream", categories: ["Birthday"], description: "A couture dollhouse, a ribbon-wrapped surprise, and a birthday cake reveal.", alt: "An original rose-pink couture birthday palace" },

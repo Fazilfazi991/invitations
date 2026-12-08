@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowDown, ArrowUpRight, CalendarDays, Heart, MapPin, MessageCircle } from "lucide-react";
+import { AtmosphereFilm } from "../atmosphere-film";
 import { RubyExperience, WeddingCountdown, WeddingRsvp } from "./experience";
 import styles from "./ruby.module.css";
 
@@ -146,6 +147,7 @@ export default function RubyRomance() {
       <WeddingRsvp />
 
       <footer className={styles.closing} aria-label="From Aditya and Meera">
+        <AtmosphereFilm invitation="ruby-romance" />
         <Petals />
         <Flourish className={styles.flourish} />
         <p>We’ll save you a seat.</p>

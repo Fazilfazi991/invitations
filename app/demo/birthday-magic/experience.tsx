@@ -2,6 +2,7 @@
 
 import { ArrowDown, CakeSlice, CalendarDays, Gift, MapPin, Mic, Music2, Sparkles, VolumeX, Wind } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { AtmosphereFilm } from "../atmosphere-film";
 import { GlitterSurface, useLocalBlow } from "../magic-interaction";
 import { Bow, Butterfly, Sprinkles } from "./illustrations";
 import styles from "./birthday.module.css";
@@ -400,6 +401,7 @@ export function BirthdayExperience() {
         <BirthdayCake sound={sound} />
         <PartyDetails />
         <footer className={styles.closing} aria-labelledby="birthday-farewell">
+          <AtmosphereFilm invitation="birthday-magic" />
           <span className={styles.thread} aria-hidden="true" data-birthday-thread />
           <Butterfly className={styles.closingButterfly} />
           <p className={styles.eyebrow}>With love, Kiara</p>
