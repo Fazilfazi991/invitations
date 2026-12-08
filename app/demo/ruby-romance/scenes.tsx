@@ -249,8 +249,10 @@ export function RubySceneMotion() {
     let destroyed = false;
     let initialized = false;
     let cleanup: (() => void) | undefined;
+    const preference = window.matchMedia(motionQuery);
     const start = () => {
-      if (initialized || invitation.dataset.rubyPhase !== "entered") return;
+      const phase = invitation.dataset.rubyPhase;
+      if (initialized || !preference.matches || (phase !== "film" && phase !== "entered")) return;
       initialized = true;
       void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
         if (destroyed) return;
@@ -296,10 +298,12 @@ export function RubySceneMotion() {
     };
     const changeObserver = new MutationObserver(start);
     changeObserver.observe(invitation, { attributes: true, attributeFilter: ["data-ruby-phase"] });
+    preference.addEventListener("change", start);
     start();
     return () => {
       destroyed = true;
       changeObserver.disconnect();
+      preference.removeEventListener("change", start);
       cleanup?.();
     };
   }, []);

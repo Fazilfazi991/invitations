@@ -234,7 +234,7 @@
   transform: rotate(-7deg);
 }
 .chapter:nth-child(even) .photograph { transform: rotate(7deg); }
-.photograph img { width: 100%; height: 100%; object-fit: cover; display: block; background: #3e1319 url("/invitations/ruby-romance/portrait.webp") center / cover; }
+.photograph img { width: 100%; height: 100%; object-fit: cover; display: block; background: #3e1319; }
 .chapterWriting { padding-block: .35rem; }
 .chapterWriting h3 { color: #ffdcb0; font: 400 clamp(1.94rem, 6.9vw, 3.8rem)/1.03 var(--script); margin-block: .48rem .35rem; padding: .1em .04em .13em; }
 .chapterWriting > p:last-child { color: #ffedd9; font-size: clamp(1.02rem, 3.9vw, 1.48rem); font-weight: 600; line-height: 1.19; }
