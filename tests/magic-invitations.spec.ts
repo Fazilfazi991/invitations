@@ -24,6 +24,17 @@ test("Ruby opens by touch after microphone denial and the wedding date stays ins
   await expect(page.getByText("Dear family and friends,")).toBeVisible();
 });
 
+test("Ruby keeps the invitation openable when either reveal video fails", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.route(/\/invitations\/ruby-romance\/(curtain|date)-reveal\.mp4$/, route => route.abort());
+  await page.goto("/demo/ruby-romance");
+  await page.getByRole("button", { name: "Tap to reveal", exact: true }).tap();
+  await expect(page.getByRole("heading", { name: "Aditya & Meera" })).toBeVisible({ timeout: 3000 });
+
+  await page.locator("[data-ruby-date-toggle]").tap();
+  await expect(page.locator('[data-box-phase="revealed"] time')).toHaveText("21", { timeout: 3000 });
+});
+
 test("Birthday opens by tapping the gift ribbon and guests can tap all five candles", async ({ page }) => {
   await page.goto("/demo/birthday-magic");
   const gift = page.getByRole("button", { name: "Tap to unwrap" });

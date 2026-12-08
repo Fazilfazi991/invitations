@@ -79,13 +79,13 @@ export function RubyExperience({ children }: { children: ReactNode }) {
     if (phaseRef.current !== "loading" && phaseRef.current !== "film") return;
     video.current?.pause();
     change("curtain");
-    timer.current = window.setTimeout(unlock, 1280);
+    timer.current = window.setTimeout(unlock, 720);
   }
 
   function finishFilm() {
     if (phaseRef.current !== "film") return;
     change("dissolve");
-    timer.current = window.setTimeout(unlock, 340);
+    timer.current = window.setTimeout(unlock, 180);
   }
 
   function prepareSound() {
@@ -139,7 +139,7 @@ export function RubyExperience({ children }: { children: ReactNode }) {
       fallback();
       return;
     }
-    timer.current = window.setTimeout(fallback, 4200);
+    timer.current = window.setTimeout(fallback, 1350);
     void player.play().catch(fallback);
   }
 
@@ -154,7 +154,7 @@ export function RubyExperience({ children }: { children: ReactNode }) {
     if (phaseRef.current !== "loading") return;
     change("film");
     const duration = video.current?.duration ?? 0;
-    timer.current = window.setTimeout(finishFilm, Number.isFinite(duration) && duration > 0 ? duration * 1000 + 900 : 13500);
+    timer.current = window.setTimeout(finishFilm, Number.isFinite(duration) && duration > 0 ? duration * 1000 + 600 : 4300);
   }
 
   useEffect(() => {
@@ -235,7 +235,7 @@ export function RubyExperience({ children }: { children: ReactNode }) {
         <section className={styles.gate} aria-label="Open Aditya and Meera’s invitation">
           <div className={styles.gateStage}>
             <div className={styles.curtain} aria-hidden="true"><i /><i /></div>
-            <video ref={video} className={styles.film} src={assets + "/opening.mp4"} muted playsInline preload="none" aria-hidden="true"
+            <video ref={video} className={styles.film} src={assets + "/curtain-reveal.mp4"} muted playsInline preload="metadata" aria-hidden="true"
               onPlaying={playFilm} onEnded={finishFilm} onError={fallback} />
             {phase === "cover" && (
               <>

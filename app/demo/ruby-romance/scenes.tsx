@@ -6,60 +6,11 @@ import styles from "./scenes.module.css";
 const assets = "/invitations/ruby-romance";
 const motionQuery = "(prefers-reduced-motion: no-preference)";
 const roseMessage = "If I could choose again, I’d still find my way to you.";
-const rosePositions = [
-  ["18%", "59%", "0.66", "-20deg"],
-  ["26%", "76%", "0.88", "19deg"],
-  ["51%", "50%", "1.18", "13deg"],
-  ["68%", "72%", "0.84", "-13deg"],
-  ["81%", "59%", "0.75", "18deg"],
-];
-
-function Rose({ index }: { index: number }) {
-  const [left, top, scale, rotation] = rosePositions[index];
-  return (
-    <div className={styles.roseAnchor} style={{ left, top, transform: `rotate(${rotation}) scale(${scale})` }}>
-      <svg className={styles.rose} viewBox="0 0 180 180" aria-hidden="true">
-        <defs>
-          <radialGradient id={`ruby-outer-${index}`} cx=".47" cy=".36" r=".64">
-            <stop stopColor="#bd2f50" />
-            <stop offset=".48" stopColor="#831229" />
-            <stop offset=".92" stopColor="#440813" />
-            <stop offset="1" stopColor="#a43f4a" />
-          </radialGradient>
-          <radialGradient id={`ruby-inner-${index}`} cx=".46" cy=".32" r=".6">
-            <stop stopColor="#dc6f6a" />
-            <stop offset=".58" stopColor="#9a2440" />
-            <stop offset="1" stopColor="#5d0b24" />
-          </radialGradient>
-        </defs>
-        <g className={styles.bloom} data-scene-bloom>
-          <path fill="#433528" d="M43 96C21 90 17 65 8 63c30-1 44 7 49 22M113 136c5 24 25 26 44 27-7-22-20-36-34-38M139 70c19-12 29-24 33-45-20 7-38 17-45 36" />
-          <g fill={`url(#ruby-outer-${index})`} stroke="#ab394348" strokeWidth="1.5">
-            <path d="M96 84C58 68 38 33 56 22c25-15 59-19 76 9 8 17-11 49-36 53Z" />
-            <path d="M91 101C55 116 33 118 22 86s8-54 32-52c17 5 39 38 37 67Z" />
-            <path d="M91 93c28-38 53-52 68-34 20 26 13 65-12 68-21 2-52-11-56-34Z" />
-            <path d="M83 96c21-7 56-1 62 25 5 18-17 38-48 42-20 3-36-24-33-47 1-10 6-17 19-20Z" />
-            <path d="M94 108c-4 24-18 42-43 34-24-8-37-42-18-57 17-13 44-3 61 23Z" />
-          </g>
-          <g data-scene-rose-petals fill={`url(#ruby-inner-${index})`} stroke="#dd756744" strokeWidth="1.3">
-            <path d="M92 107C60 108 41 89 49 65c9-29 41-39 59-20 12 13 9 47-16 62Z" />
-            <path d="M77 97c1-34 18-56 45-45 26 9 28 38 12 56-13 17-42 15-57-11Z" />
-            <path d="M72 80c9 0 19 1 33 15 13 12 11 29-7 36-17 7-42-1-48-19-6-22 4-29 22-32Z" />
-            <path d="M89 106c-17-9-17-30-6-40 12-11 34-4 41 6 11 17-9 32-35 34Z" />
-            <path fill="#651125" d="M86 96c-5-7-2-16 5-19 10-6 23-1 20 10-3 9-13 15-25 9Z" />
-            <path fill="#d26369" d="M87 94c2-9 11-16 17-10 4 3-7 10-17 10Z" />
-          </g>
-        </g>
-      </svg>
-    </div>
-  );
-}
-
 export function RoseGarden({ petals, flourish }: { petals: ReactNode; flourish: ReactNode }) {
   return (
     <section className={styles.garden} id="ruby-rose-garden" data-ruby-scene aria-labelledby="ruby-garden-title">
       <div className={styles.gardenArt} data-scene-depth aria-hidden="true">
-        <video data-bloom-film muted playsInline preload="none" />
+        <canvas width={288} height={512} data-bloom-frames />
       </div>
       <svg className={styles.vines} viewBox="0 0 380 570" preserveAspectRatio="none" aria-hidden="true">
         <g fill="none" stroke="currentColor">
@@ -68,7 +19,6 @@ export function RoseGarden({ petals, flourish }: { petals: ReactNode; flourish: 
         </g>
       </svg>
       {petals}
-      <div className={styles.bloomBed} aria-hidden="true">{rosePositions.map((_, index) => <Rose key={index} index={index} />)}</div>
       <canvas data-scene-sparks className={styles.sparkCanvas} aria-hidden="true" />
       <header>
         {flourish}
@@ -131,9 +81,9 @@ export function DateJewelleryBox() {
       return;
     }
     setPhase("loading");
-    if (!player.hasAttribute("src")) player.src = assets + "/box-opening.mp4";
+    if (!player.hasAttribute("src")) player.src = assets + "/date-reveal.mp4";
     if (player.readyState > 0) player.currentTime = 0;
-    watchdog.current = window.setTimeout(finish, 2800);
+    watchdog.current = window.setTimeout(finish, 1250);
     void player.play().catch(finish);
   }
 
@@ -146,7 +96,7 @@ export function DateJewelleryBox() {
             if (!details.current?.open) return;
             window.clearTimeout(watchdog.current);
             setPhase("opening");
-            watchdog.current = window.setTimeout(finish, 5600);
+            watchdog.current = window.setTimeout(finish, 3400);
           }} onEnded={finish} onError={finish} />
         </span>
         <span className={styles.boxClosed}>Open the jewellery box</span>
@@ -187,51 +137,38 @@ export function LetterEnvelope() {
 
 type Spark = { x: number; y: number; dx: number; dy: number; age: number; limit: number; radius: number };
 
-function attachBloomFilm(film: HTMLVideoElement, garden: HTMLElement) {
-  let progress = 0;
-  let lastSeek = -1;
-  const position = () => {
-    if (!Number.isFinite(film.duration) || film.readyState < 2 || film.seeking) return;
-    const next = Math.max(0, Math.min(film.duration - .045, film.duration * progress));
-    if (Math.abs(lastSeek - next) < .085) return;
-    film.currentTime = next;
-    lastSeek = next;
-  };
-  const show = () => {
-    if (film.readyState < 2 || film.seeking) return;
-    film.dataset.bloomReady = "true";
-    position();
-  };
-  const hide = () => { delete film.dataset.bloomReady; };
+function attachBloomFrames(canvas: HTMLCanvasElement, garden: HTMLElement) {
+  const context = canvas.getContext("2d", { alpha: false });
+  if (!context) return;
+  const art = new Image();
+  let frame = 0;
+  let drawn = -1;
+  function draw() {
+    if (!art.complete || !art.naturalWidth || drawn === frame) return;
+    const { width, height } = canvas;
+    context!.drawImage(art, (frame % 4) * width, Math.floor(frame / 4) * height, width, height, 0, 0, width, height);
+    drawn = frame;
+    canvas.dataset.ready = "true";
+  }
+  art.onload = draw;
   const observer = new IntersectionObserver(entries => {
     if (!entries.some(entry => entry.isIntersecting)) return;
-    film.src = assets + "/rose-bloom.mp4";
-    film.preload = "auto";
+    art.src = assets + "/rose-frames.webp";
     observer.disconnect();
-  }, { rootMargin: "240px 0px" });
+  }, { rootMargin: "320px 0px" });
   observer.observe(garden);
-  film.addEventListener("loadeddata", show);
-  film.addEventListener("canplay", show);
-  film.addEventListener("seeked", show);
-  film.addEventListener("error", hide);
   return {
-    update(value: number) {
-      progress = value;
-      position();
+    update(progress: number) {
+      frame = Math.round(progress * 15);
+      draw();
     },
     detach() {
       observer.disconnect();
-      film.removeEventListener("loadeddata", show);
-      film.removeEventListener("canplay", show);
-      film.removeEventListener("seeked", show);
-      film.removeEventListener("error", hide);
-      film.removeAttribute("src");
-      film.load();
-      hide();
+      art.onload = null;
+      delete canvas.dataset.ready;
     },
   };
 }
-
 function attachSparkCanvas(canvas: HTMLCanvasElement) {
   const garden = canvas.parentElement;
   const context = canvas.getContext("2d");
@@ -240,10 +177,9 @@ function attachSparkCanvas(canvas: HTMLCanvasElement) {
   let frame = 0;
   let rect = canvas.getBoundingClientRect();
   let now = 0;
-  let last = 0;
   function resize() {
     rect = canvas.getBoundingClientRect();
-    const density = Math.min(window.devicePixelRatio, 1.5);
+    const density = 1;
     canvas.width = Math.round(rect.width * density);
     canvas.height = Math.round(rect.height * density);
     context!.setTransform(density, 0, 0, density, 0, 0);
@@ -283,10 +219,8 @@ function attachSparkCanvas(canvas: HTMLCanvasElement) {
     frame = requestAnimationFrame(draw);
   }
   function pointer(event: PointerEvent) {
-    if (event.timeStamp - last < 42) return;
-    last = event.timeStamp;
     rect = canvas.getBoundingClientRect();
-    emit(event.clientX - rect.left, event.clientY - rect.top, event.type === "pointerdown" ? 20 : 3);
+    emit(event.clientX - rect.left, event.clientY - rect.top, 16);
   }
   function bloom() {
     emit(rect.width * .5, rect.height * .56, 26);
@@ -294,12 +228,10 @@ function attachSparkCanvas(canvas: HTMLCanvasElement) {
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
   resize();
-  garden.addEventListener("pointermove", pointer, { passive: true });
   garden.addEventListener("pointerdown", pointer, { passive: true });
   garden.addEventListener("ruby-bloom", bloom);
   return () => {
     observer.disconnect();
-    garden.removeEventListener("pointermove", pointer);
     garden.removeEventListener("pointerdown", pointer);
     garden.removeEventListener("ruby-bloom", bloom);
     cancelAnimationFrame(frame);
@@ -329,35 +261,32 @@ export function RubySceneMotion() {
           for (const scene of wrapper.querySelectorAll<HTMLElement>("[data-ruby-scene]")) {
             const parts = (selector: string) => [...scene.querySelectorAll(selector)].filter(node => node.closest("[data-ruby-scene]") === scene);
             const canvas = scene.querySelector<HTMLCanvasElement>("[data-scene-sparks]");
-            const film = scene.querySelector<HTMLVideoElement>("[data-bloom-film]");
-            const bloom = film ? attachBloomFilm(film, scene) : undefined;
+            const frames = scene.querySelector<HTMLCanvasElement>("[data-bloom-frames]");
+            const bloom = frames ? attachBloomFrames(frames, scene) : undefined;
             if (canvas) detach.push(attachSparkCanvas(canvas));
             if (bloom) detach.push(bloom.detach);
             const openingScene = scene.querySelector("h1") !== null;
-            const camera = gsap.timeline({ scrollTrigger: { trigger: scene, start: openingScene ? "top top" : "top bottom", end: "bottom top", scrub: .55 } });
-            const detail = gsap.timeline({
-              scrollTrigger: { trigger: scene, start: "top 82%", end: "top 22%", scrub: .55,
+            const timeline = gsap.timeline({
+              scrollTrigger: { trigger: scene, start: openingScene ? "top top" : "top 94%", end: openingScene ? "bottom top" : "top 17%", scrub: true,
                 onEnter: canvas ? () => scene.dispatchEvent(new Event("ruby-bloom")) : undefined,
                 onUpdate: bloom ? trigger => bloom.update(trigger.progress) : undefined },
             });
-            const animate = (timeline: gsap.core.Timeline, selector: string, from: gsap.TweenVars, to: gsap.TweenVars) => {
+            const animate = (selector: string, from: gsap.TweenVars, to: gsap.TweenVars) => {
               const elements = parts(selector);
               if (elements.length) timeline.fromTo(elements, from, { ...to, duration: 1, ease: "none" }, 0);
             };
-            animate(camera, "[data-scene-depth]", { yPercent: openingScene ? 0 : -5, scale: openingScene ? 1 : 1.045 }, { yPercent: 6, scale: 1.15 });
-            animate(camera, "[data-scene-silk]", { yPercent: -24, xPercent: -15, rotation: -12 }, { yPercent: 32, xPercent: 19, rotation: 14, stagger: .08 });
-            animate(camera, "[data-scene-petal]", { y: -55, x: -25, rotation: -80 }, { y: 238, x: 36, rotation: 126, stagger: .055 });
-            animate(detail, "[data-scene-ink]", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, stagger: .08 });
-            animate(detail, "[data-scene-bloom]", { scale: .22, rotation: -32, svgOrigin: "90 90" }, { scale: 1, rotation: 0, stagger: .095 });
-            animate(detail, "[data-scene-rose-petals]", { scale: .52, rotation: -55, svgOrigin: "90 90" }, { scale: 1, rotation: 0, stagger: .08 });
-            animate(detail, "[data-scene-script]", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)" });
-            animate(detail, '[data-scene-curtain="left"]', { xPercent: 0 }, { xPercent: -28 });
-            animate(detail, '[data-scene-curtain="right"]', { xPercent: 0 }, { xPercent: 28 });
-            animate(camera, "[data-scene-photo]", { xPercent: -11, yPercent: 13, rotationY: 25, rotationZ: -11 }, { xPercent: 7, yPercent: -13, rotationY: -20, rotationZ: 7 });
+            animate("[data-scene-depth]", { yPercent: 0, scale: openingScene ? 1 : 1.015 }, { yPercent: 2.5, scale: 1.055 });
+            animate("[data-scene-ink]", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0 });
+            animate("[data-scene-petal]", { y: -16, rotation: -24 }, { y: 64, rotation: 42 });
+            animate('[data-scene-curtain="left"]', { xPercent: 0 }, { xPercent: -19 });
+            animate('[data-scene-curtain="right"]', { xPercent: 0 }, { xPercent: 19 });
+            animate("[data-scene-photo]", { yPercent: 7, rotation: -6 }, { yPercent: 0, rotation: 3 });
           }
           return () => detach.forEach(dispose => dispose());
         }, wrapper);
-        const refresh = () => ScrollTrigger.refresh();
+        const refresh = (event: Event) => {
+          if (event.target instanceof HTMLElement && event.target.querySelector("[data-ruby-letter-toggle]")) ScrollTrigger.refresh(true);
+        };
         wrapper.addEventListener("toggle", refresh, true);
         cleanup = () => {
           wrapper.removeEventListener("toggle", refresh, true);

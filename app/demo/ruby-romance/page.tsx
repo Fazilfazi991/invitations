@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ArrowDown, ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
-import { AtmosphereFilm } from "../atmosphere-film";
 import { RubyExperience, WeddingCountdown, WeddingRsvp } from "./experience";
 import { DateJewelleryBox, LetterEnvelope, RoseGarden, RubySceneMotion } from "./scenes";
 import styles from "./scenes.module.css";
@@ -50,12 +49,12 @@ function Flourish() {
 
 function Petals() {
   return <div className={styles.petals} aria-hidden="true">
-    {Array.from({ length: 9 }, (_, index) => <span key={index}><i data-scene-petal /></span>)}
+    {Array.from({ length: 4 }, (_, index) => <span key={index}><i data-scene-petal /></span>)}
   </div>;
 }
 
 function Silk() {
-  return <div className={styles.silk} aria-hidden="true"><i data-scene-silk /><i data-scene-silk /></div>;
+  return <div className={styles.silk} aria-hidden="true"><i /><i /></div>;
 }
 
 function GoldGlints() {
@@ -79,7 +78,7 @@ export default function RubyRomance() {
         <section className={styles.hero} data-ruby-scene aria-labelledby="ruby-names">
           <div className={styles.heroImage} aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={assets + "/hero.webp"} alt="" fetchPriority="high" data-scene-depth />
+            <img src={assets + "/hero.webp"} alt="" data-scene-depth />
           </div>
           <Silk />
           <Petals />
@@ -116,7 +115,7 @@ export default function RubyRomance() {
                 </figure>
                 <div className={styles.chapterWriting}>
                   <p className={styles.eyebrow}>Chapter {index + 1}</p>
-                  <h3 data-scene-script>{name}</h3>
+                  <h3>{name}</h3>
                   <p>{text}</p>
                 </div>
               </article>
@@ -173,7 +172,6 @@ export default function RubyRomance() {
 
         <footer className={styles.finale} data-ruby-scene aria-label="From Aditya and Meera">
           <div className={styles.finaleArt} data-scene-depth aria-hidden="true" />
-          <AtmosphereFilm invitation="ruby-romance" />
           <Silk />
           <Petals />
           <GoldGlints />
@@ -183,7 +181,7 @@ export default function RubyRomance() {
           <div className={styles.finaleText}>
             <Flourish />
             <p>We’ll save you a seat.</p>
-            <strong data-scene-script>Aditya &amp; Meera</strong>
+            <strong>Aditya &amp; Meera</strong>
             <div className={styles.closingLinks}>
               <a href={shareUrl} target="_blank" rel="noopener noreferrer">Share on WhatsApp <MessageCircle size={15} aria-hidden="true" /></a>
               <a href="/#creations">Explore invitations by Occazn <ArrowUpRight size={14} aria-hidden="true" /></a>
