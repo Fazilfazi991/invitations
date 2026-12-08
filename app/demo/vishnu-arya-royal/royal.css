@@ -1,0 +1,550 @@
+@font-face {
+  font-family: "VA Royal Cormorant";
+  src: url("/invitations/farhan-fathima/cormorant.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+.va-royal {
+  --emerald: #15392f;
+  --deep: #081f19;
+  --ivory: #f7f0e0;
+  --gold: #d6ae6f;
+  --ink: #13372d;
+  --type: "VA Royal Cormorant", Georgia, serif;
+  --utility: "Trebuchet MS", sans-serif;
+  --foyer: url("/invitations/vishnu-arya/royal/hero.webp");
+  --doors: url("/invitations/vishnu-arya/royal/opening.webp");
+  --hero-shade: linear-gradient(180deg, #06181100 65%, #071e164f 83%, #071b14df 100%);
+  color: var(--ink);
+  background: var(--ivory);
+  font-family: var(--type);
+  overflow: clip;
+  position: relative;
+}
+
+.va-royal :focus-visible { outline-color: currentColor; }
+.va-royal h1:focus { outline: none; }
+.va-royal p, .va-royal h1, .va-royal h2, .va-royal h3, .va-royal figure, .va-royal fieldset { margin: 0; }
+.va-royal h2 { font-size: clamp(3rem, 7.4vw, 5.35rem); font-weight: 500; letter-spacing: -.055em; line-height: .89; }
+.va-royal-kicker {
+  font: 700 .64rem/1.35 var(--utility);
+  letter-spacing: .26em;
+  text-transform: uppercase;
+}
+
+.va-royal-entrance, .va-royal-hero {
+  background: var(--deep);
+  color: var(--ivory);
+  min-height: 36rem;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.va-royal-entrance {
+  min-height: 0;
+  height: 100dvh;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  transition: opacity .52s cubic-bezier(.3, .08, .4, 1);
+}
+
+.va-royal-entrance[data-phase="dissolving"] { opacity: 0; }
+
+.va-royal-entrance-bed, .va-royal-door::before, .va-royal-hero-art {
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.va-royal-entrance-bed {
+  position: absolute;
+  inset: 0;
+  background-image: var(--hero-shade), var(--foyer);
+}
+
+.va-royal-doors {
+  position: absolute;
+  display: flex;
+  inset: 0;
+  perspective: 1500px;
+  background: none;
+}
+
+.va-royal-door {
+  width: 50%;
+  height: 100%;
+  position: relative;
+  background-color: #0b2c21;
+  overflow: hidden;
+  backface-visibility: hidden;
+  will-change: transform;
+  transition: transform 1.5s cubic-bezier(.52, .04, .22, 1), opacity 1.3s ease;
+}
+
+.va-royal-door::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 200%;
+  background-image: linear-gradient(180deg, #05130d44, #05130d06 34%, #05130d10 58%, #05130da0), var(--doors);
+}
+
+.va-royal-door-left { transform-origin: left; border-right: 1px solid #473c23; }
+.va-royal-door-right { transform-origin: right; }
+.va-royal-door-right::before { left: -100%; }
+.va-royal-entrance[data-phase="doors"] .va-royal-door-left { transform: rotateY(-79deg) translateX(-28%); opacity: 0; }
+.va-royal-entrance[data-phase="doors"] .va-royal-door-right { transform: rotateY(79deg) translateX(28%); opacity: 0; }
+
+.va-royal-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease;
+}
+.va-royal-film[data-visible="true"] { opacity: 1; }
+
+.va-royal-cover-copy {
+  position: absolute;
+  top: max(4.6rem, calc(env(safe-area-inset-top) + 2rem));
+  left: 50%;
+  width: min(88vw, 38rem);
+  transform: translateX(-50%);
+  text-align: center;
+  text-shadow: 0 1px 18px #000a;
+  transition: opacity .3s;
+}
+.va-royal-cover-copy[aria-hidden="true"] { opacity: 0; }
+.va-royal-cover-copy .va-royal-kicker { color: #fff1cc; }
+.va-royal-cover-names {
+  font-size: clamp(2.5rem, 9vw, 4.3rem);
+  font-weight: 600;
+  letter-spacing: -.055em;
+  line-height: .98;
+  margin-top: .62rem !important;
+}
+.va-royal-cover-names em { color: #f8d18f; font-weight: 400; }
+
+.va-royal-open-button {
+  width: min(17rem, calc(100% - 2rem));
+  position: absolute;
+  top: 59%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: .83rem;
+  padding: .65rem 0;
+  color: #fff4d3;
+  font: 700 .68rem/1.4 var(--utility);
+  text-transform: uppercase;
+  letter-spacing: .19em;
+  filter: drop-shadow(0 3px 12px #0c1f14b8);
+}
+.va-royal-open-button[hidden] { display: none; }
+.va-royal-open-button span {
+  display: grid;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: center;
+  width: 5.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #f8d597;
+  box-shadow: 0 0 0 6px #eac07924, inset 0 0 0 4px #8a6b3d80, 0 .6rem 1.6rem #071a147d;
+  background: radial-gradient(circle at 37% 25%, #335f48, #133a2c 60%, #0b271c);
+  color: #fff3d1;
+  font: 500 2rem/1 var(--type);
+  letter-spacing: -.2em;
+  padding-right: .32em;
+  transition: box-shadow .2s ease, scale .15s ease;
+}
+.va-royal-open-button span em { padding: 0 .17em; color: #edbd74; font-size: .72em; }
+.va-royal-open-button:hover span { box-shadow: 0 0 0 9px #eac07937, inset 0 0 0 4px #8a6b3d80, 0 .6rem 1.6rem #071a147d; }
+.va-royal-open-button:active span { scale: .97; }
+.va-royal-skip {
+  position: absolute;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  min-height: 2.65rem;
+  padding: .52rem .8rem;
+  color: #fff4d6;
+  border-radius: 3rem;
+  background: #091d16a3;
+  font: 700 .68rem/1.25 var(--utility);
+}
+
+.va-royal-hero {
+  position: relative;
+  min-height: max(36rem, 100svh);
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  text-align: center;
+}
+.va-royal-hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: var(--foyer);
+  background-position: center center;
+  transform-origin: center top;
+}
+.va-royal-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hero-shade);
+}
+.va-royal-hero-frame {
+  position: absolute;
+  inset: max(1rem, env(safe-area-inset-top)) .85rem .85rem;
+  border: 1px solid #f3ca817d;
+  border-radius: 48% 48% .35rem .35rem / 24% 24% .35rem .35rem;
+  pointer-events: none;
+}
+.va-royal-hero-frame::before {
+  content: "";
+  position: absolute;
+  inset: .28rem;
+  border: 1px solid #e8bc7142;
+  border-radius: inherit;
+}
+.va-royal-hero-copy {
+  position: relative;
+  z-index: 1;
+  width: min(94vw, 39rem);
+  margin-top: clamp(5.35rem, 15svh, 11rem);
+  color: #321f0e;
+  text-shadow: 0 1px 12px #ffe1a788;
+}
+.va-royal[data-ready="true"][data-open="false"] .va-royal-hero-copy { visibility: hidden; }
+.va-royal[data-open="true"] .va-royal-hero-copy > * {
+  animation: va-royal-hero-type .78s cubic-bezier(.16, 1, .3, 1) both;
+}
+.va-royal[data-open="true"] .va-royal-hero-copy h1 { animation-delay: .09s; }
+.va-royal[data-open="true"] .va-royal-hero-date { animation-delay: .17s; }
+.va-royal[data-open="true"] .va-royal-countdown { animation-delay: .25s; }
+@keyframes va-royal-hero-type { from { opacity: 0; transform: translateY(.68rem); } }
+.va-royal-hero-copy .va-royal-kicker { color: #4d3219; }
+.va-royal-hero h1 {
+  margin: .38rem 0 .48rem;
+  font-size: clamp(3.22rem, 11.8vw, 5.2rem);
+  line-height: .88;
+  letter-spacing: -.077em;
+  font-weight: 600;
+}
+.va-royal-hero h1 em { font-weight: 400; color: #7a4b23; font-size: .76em; }
+.va-royal-closing > span em { font-weight: 400; color: #e8bd78; font-size: .76em; }
+.va-royal-hero-date { font-size: clamp(1.32rem, 4.3vw, 2.02rem); }
+.va-royal-hero-petals { position: absolute; inset: 0; pointer-events: none; overflow: clip; }
+.va-royal-hero-petals i {
+  position: absolute;
+  width: .4rem;
+  height: .6rem;
+  border-radius: 92% 16% 65% 54%;
+  left: calc(9% + var(--fall-index) * 17%);
+  top: -1rem;
+  opacity: .8;
+  background: #fff0c2;
+  filter: blur(.35px);
+  animation: va-royal-petal calc(11s + var(--fall-index) * 1.4s) linear infinite;
+  animation-delay: calc(-1.36s * var(--fall-index) - 2s);
+}
+@keyframes va-royal-petal { to { transform: translate(3.4rem, 104svh) rotate(230deg); } }
+
+.va-royal-countdown {
+  margin: .9rem auto 0;
+  display: flex;
+  justify-content: center;
+  width: fit-content;
+  padding: .45rem .75rem;
+  border-top: 1px solid #70472047;
+  border-bottom: 1px solid #70472047;
+}
+.va-royal-countdown div { width: clamp(2.85rem, 13.3vw, 5.25rem); }
+.va-royal-countdown div + div { border-left: 1px solid #70472047; }
+.va-royal-countdown strong { display: block; font-size: clamp(1.6rem, 6vw, 2.25rem); line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; }
+.va-royal-countdown span { display: block; margin-top: .2rem; color: #4d3219; font: 600 .54rem/1.2 var(--utility); letter-spacing: .14em; text-transform: uppercase; }
+.va-royal-continue, .va-royal-ritual-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 2.75rem;
+  color: #f7dbac;
+  font: 700 .62rem/1.25 var(--utility);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.va-royal-continue { position: absolute; bottom: 1.75rem; z-index: 2; }
+
+.va-royal-paper {
+  background:
+    radial-gradient(ellipse at 12% 26%, #e3ca9636, transparent 40%),
+    radial-gradient(ellipse at 89% 78%, #c3a36b1f, transparent 44%),
+    var(--ivory);
+}
+.va-royal-paper .va-royal-kicker { color: #69512b; }
+.va-royal-welcome {
+  position: relative;
+  z-index: 1;
+  padding: 5rem 1.25rem 4.8rem;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+}
+.va-royal-welcome .va-royal-pookalam { margin: -7.2rem auto 2rem; }
+.va-royal-welcome h2 { max-width: 14ch; margin-top: 1.14rem; }
+.va-royal-welcome-copy { max-width: 33ch; color: #365346; font-size: clamp(1.29rem, 3.8vw, 1.62rem); line-height: 1.32; margin-top: 1.4rem !important; }
+
+.va-royal-pookalam {
+  width: 5rem;
+  aspect-ratio: 1;
+  border: 1px solid #a27c44;
+  border-radius: 50%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #eed4a6 25%, #f8e4ba 25% 48%, #ab7b49 49% 51%, #f4e8ca 51% 68%, #c39961 68% 70%, #f4e8cf 70%);
+  color: #82552d;
+  box-shadow: 0 .25rem .5rem #2e1c1630;
+}
+.va-royal-pookalam-outer { position: absolute; inset: .4rem; border: 1px dotted #88683e; border-radius: 50%; }
+.va-royal-pookalam-outer i { position: absolute; inset: 0; transform: rotate(calc(var(--petal-index) * 30deg)); }
+.va-royal-pookalam-outer b {
+  display: block;
+  position: absolute;
+  width: .43rem;
+  height: .9rem;
+  top: .22rem;
+  left: 50%;
+  margin-left: -.2rem;
+  border-radius: 90% 74% 32% 35%;
+  background: var(--flower, #a66640);
+  border: 1px solid #77552c5c;
+}
+.va-royal-pookalam-outer i:nth-child(2n) { --flower: #3e7250; }
+.va-royal-pookalam-heart {
+  width: 29%;
+  height: 29%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f7e3b7 18%, #9b5a39 20% 36%, #e2b466 38% 55%, #4e7151 57%);
+  border: 1px solid #a56b39;
+}
+
+.va-royal-families {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 48rem);
+  gap: 0;
+  margin-top: 2.6rem;
+  border-block: 1px solid #ab885f6d;
+}
+.va-royal-families section { padding: 1.45rem .3rem 1.7rem; }
+.va-royal-families section + section { border-left: 1px solid #ab885f6d; }
+.va-royal-families h3 { font-size: clamp(2rem, 6.5vw, 4rem); font-weight: 600; line-height: 1; letter-spacing: -.045em; margin: .44rem 0 .4rem; }
+.va-royal-families p { font-size: clamp(1.13rem, 3.1vw, 1.45rem); line-height: 1.19; }
+.va-royal-families small { display: block; font-size: clamp(.97rem, 2.9vw, 1.16rem); line-height: 1.2; color: #4c6054; margin-top: .34rem; }
+
+.va-royal-ritual {
+  text-align: center;
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  padding: 4.3rem 1.15rem 3.25rem;
+  color: var(--ivory);
+  background:
+    radial-gradient(ellipse at 50% 28%, #285440, transparent 65%),
+    linear-gradient(155deg, #162f27, #0a2219 66%, #092019);
+}
+.va-royal-ritual-arch {
+  position: absolute;
+  inset: 1.1rem max(1.05rem, calc((100% - 60rem) / 2)) .25rem;
+  z-index: -1;
+  border: 1px solid #c69e6280;
+  border-bottom: 0;
+  border-radius: 47% 47% 0 0 / 28% 28% 0 0;
+}
+.va-royal-ritual-arch::after {
+  content: "";
+  position: absolute;
+  inset: .36rem;
+  border: 1px solid #c79b5b40;
+  border-bottom: 0;
+  border-radius: inherit;
+}
+.va-royal-ritual .va-royal-kicker { color: #f1ce94; }
+.va-royal-ritual-date { padding: .5rem 0 1.7rem; }
+.va-royal-ritual-date strong { display: block; font-size: clamp(6rem, 27vw, 12rem); font-weight: 300; letter-spacing: -.115em; line-height: .82; text-indent: -.095em; }
+.va-royal-ritual-date span { display: flex; justify-content: center; align-items: center; gap: .9rem; font-size: 1.8rem; color: #f2d39f; }
+.va-royal-ritual-date i { width: .31rem; aspect-ratio: 1; background: #deae67; transform: rotate(45deg); }
+.va-royal-jasmine { position: absolute; top: 1rem; width: 1.35rem; height: 9rem; z-index: -1; }
+.va-royal-jasmine-left { left: max(2.3rem, calc((100% - 49rem) / 2)); }
+.va-royal-jasmine-right { right: max(2.3rem, calc((100% - 49rem) / 2)); }
+.va-royal-jasmine::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1px; background: #c69e6290; }
+.va-royal-jasmine i {
+  position: absolute;
+  top: calc(var(--bud-index) * .55rem + 2.3rem);
+  left: .24rem;
+  width: .84rem;
+  height: .68rem;
+  border-radius: 50% 35% 54% 48%;
+  transform: rotate(24deg);
+  border: 1px solid #a7845b;
+  background: radial-gradient(ellipse at 25% 24%, #fff1c5, #e3bb88 78%);
+  filter: drop-shadow(0 2px 1px #172c1c);
+}
+.va-royal-jasmine i:nth-child(2n) { left: .48rem; transform: rotate(-27deg); }
+.va-royal-events { position: relative; max-width: 39rem; margin: 0 auto; display: grid; gap: 1.65rem; }
+.va-royal-events > div:not(.va-royal-time-line) { position: relative; }
+.va-royal-time-line { position: absolute; inset: 0 auto 0 50%; width: 1px; background: #bb975256; }
+.va-royal-events h2 { font-size: clamp(2.85rem, 10vw, 4.1rem); }
+.va-royal-events p { font-size: clamp(1.35rem, 4vw, 1.8rem); line-height: 1.25; margin-top: .25rem; color: #f4d49e; }
+.va-royal-events span { font-size: 1.05rem; font-style: italic; }
+.va-royal-ritual-link { margin-top: 1.4rem; }
+
+.va-royal-gallery {
+  padding: 5rem 1.15rem;
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  justify-items: center;
+}
+.va-royal-gallery-copy { text-align: center; max-width: 28rem; }
+.va-royal-gallery-copy h2 { margin-top: .9rem; }
+.va-royal-gallery-copy > p:last-child { font-size: 1.34rem; line-height: 1.3; margin: 1.2rem auto 0; max-width: 26ch; color: #385548; }
+.va-royal-gallery-figure { width: min(100%, 29rem); }
+.va-royal-gallery-art {
+  aspect-ratio: 5 / 6;
+  width: 100%;
+  border-radius: 46% 46% 0 0 / 36% 36% 0 0;
+  background: #c9b98f;
+  overflow: hidden;
+  position: relative;
+}
+.va-royal-gallery-art::after { content: ""; position: absolute; inset: .32rem; border: 1px solid #eed6a279; border-radius: inherit; pointer-events: none; }
+.va-royal-gallery-art img { width: 100%; height: 100%; object-fit: cover; animation: va-royal-image .42s ease-out both; }
+@keyframes va-royal-image { from { opacity: .6; transform: scale(1.024); } }
+.va-royal-gallery figcaption { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 3rem; align-items: center; gap: .6rem; margin-top: .8rem; }
+.va-royal-gallery figcaption button { min-height: 3rem; border: 1px solid #97734380; display: grid; place-items: center; border-radius: 50%; transition: background-color .15s; }
+.va-royal-gallery figcaption button:hover { background: #ddc49455; }
+.va-royal-gallery figcaption span { text-align: center; font-size: clamp(1.12rem, 3vw, 1.5rem); font-weight: 600; line-height: 1.05; }
+.va-royal-gallery figcaption small { display: block; color: #775837; margin-bottom: .2rem; font: 700 .62rem/1.4 var(--utility); letter-spacing: .13em; }
+
+.va-royal-venue { position: relative; display: grid; min-height: 23rem; isolation: isolate; text-align: center; color: #fff4dc; overflow: hidden; }
+.va-royal-venue-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, #092419e5, #10342bb2 50%, #092419d9), var(--foyer) center 57% / cover;
+}
+.va-royal-venue-copy { display: grid; justify-items: center; align-content: center; padding: 3.25rem 1.3rem; margin: 1rem; border: 1px solid #e7bd7380; border-radius: 40% 40% .3rem .3rem / 24% 24% .3rem .3rem; }
+.va-royal-venue .va-royal-kicker { color: #eacb8f; }
+.va-royal-venue h2 { font-size: clamp(2.45rem, 7vw, 4.9rem); max-width: 12ch; margin: .8rem 0 .6rem; }
+.va-royal-venue-copy p:not(.va-royal-kicker) { font-size: clamp(1.33rem, 3.8vw, 1.62rem); }
+.va-royal-venue-copy small { margin-top: .55rem; font: 600 .67rem/1.4 var(--utility); color: #f5dca8; }
+
+.va-royal-rsvp { text-align: center; padding: 4.4rem 1rem 4.8rem; display: grid; justify-items: center; }
+.va-royal-rsvp .va-royal-pookalam { width: 3.65rem; margin-bottom: 1.2rem; }
+.va-royal-rsvp .va-royal-pookalam-outer b { height: .62rem; width: .3rem; margin-left: -.15rem; top: .16rem; }
+.va-royal-rsvp h2 { margin-top: .65rem; }
+.va-royal-rsvp-note { font-size: 1.17rem; color: #435c50; margin: .85rem 0 1.3rem !important; max-width: 30ch; line-height: 1.33; }
+.va-royal-rsvp fieldset { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem .9rem; padding: 0 .2rem .65rem; }
+.va-royal-rsvp label { display: inline-flex; gap: .4rem; align-items: center; min-height: 2.75rem; font-size: 1.15rem; line-height: 1; cursor: pointer; }
+.va-royal-rsvp input { width: 1rem; height: 1rem; accent-color: #294b3b; }
+.va-royal-solid-button {
+  display: inline-flex;
+  min-height: 2.8rem;
+  gap: .6rem;
+  align-items: center;
+  color: var(--ivory);
+  background: var(--emerald);
+  border-radius: 4rem;
+  padding: .6rem 1.1rem;
+  font: 700 .73rem/1.25 var(--utility);
+  letter-spacing: .025em;
+}
+.va-royal-rsvp-result p { font-size: 1.28rem; font-weight: 600; }
+.va-royal-text-button { min-height: 2.75rem; font-size: 1.1rem; text-decoration: underline; text-underline-offset: .24em; }
+
+.va-royal-closing {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 3.2rem 1.1rem max(3rem, env(safe-area-inset-bottom));
+  color: var(--ivory);
+  background: radial-gradient(ellipse at 50% 15%, #3b5836 0%, #142e24 52%, #0a2018 84%);
+}
+.va-royal-closing h2 { margin: 1rem 0 .68rem; max-width: 14ch; font-size: clamp(2.3rem, 7.4vw, 4.4rem); }
+.va-royal-closing > p { color: #ead4aa; font-size: 1.17rem; }
+.va-royal-closing > span { font-size: clamp(2.75rem, 11vw, 4.8rem); font-weight: 600; letter-spacing: -.06em; line-height: 1.12; }
+.va-royal-closing > a { display: inline-flex; align-items: center; gap: .54rem; min-height: 2.7rem; margin-top: 1.18rem; color: #ffe2aa; font: 650 .7rem/1.3 var(--utility); }
+.va-royal-closing > small { color: #e7d5b5; font-size: .9rem; }
+.va-royal-lamp { position: relative; width: 4.9rem; height: 5.15rem; margin-top: .1rem; }
+.va-royal-lamp i { position: absolute; display: block; }
+.va-royal-lamp-halo { width: 160%; height: 160%; top: -57%; left: -30%; border-radius: 50%; background: radial-gradient(ellipse, #eed38d6b, #edbd4b18 44%, transparent 67%); }
+.va-royal-lamp-flame { inset: 9% auto auto 50%; width: .58rem; height: 1.08rem; transform: translateX(-50%) rotate(8deg); border-radius: 94% 20% 79% 58%; background: radial-gradient(ellipse at bottom, #fff7bd, #e1a84f 90%); box-shadow: 0 0 .8rem #ffd57b; }
+.va-royal-lamp-bowl { inset: 29% 9% auto; height: 15%; border-radius: 17% 17% 75% 75%; background: linear-gradient(#fae5a7, #c58d3b 39%, #8e541e); }
+.va-royal-lamp-stem { inset: 38% auto 12% 50%; width: .58rem; transform: translateX(-50%); background: linear-gradient(90deg, #936327, #efd283 54%, #9a6526); border-radius: .2rem; }
+.va-royal-lamp-foot { inset: auto 20% 7%; height: 13%; border-radius: 62% 62% 17% 17%; background: linear-gradient(#f0d087, #ac742e); }
+
+.va-royal-music {
+  position: fixed;
+  z-index: 20;
+  right: max(1.1rem, env(safe-area-inset-right));
+  bottom: max(1.1rem, env(safe-area-inset-bottom));
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #f1ce94aa;
+  color: #fff3d7;
+  background: #113528ed;
+  box-shadow: 0 .25rem 1rem #09241b44;
+}
+
+@media (max-width: 43.99rem) {
+  .va-royal-events > div:not(.va-royal-time-line) { background: linear-gradient(90deg, transparent, #183c2f 35% 65%, transparent); }
+}
+
+@media (max-width: 22.5rem) {
+  .va-royal-hero h1 { font-size: 2.9rem; }
+}
+
+@media (min-width: 44rem) {
+  .va-royal-entrance, .va-royal-hero {
+    --scene-width: min(100%, max(34rem, 60vh));
+    background: radial-gradient(ellipse at 50% 40%, #514838, #0b241b 62%, #081e17 88%);
+  }
+  .va-royal-entrance-bed, .va-royal-doors, .va-royal-film, .va-royal-hero-art {
+    inset-inline: calc((100% - var(--scene-width)) / 2);
+    width: var(--scene-width);
+  }
+  .va-royal-hero-frame { inset: 1.4rem calc((100% - var(--scene-width)) / 2 + .9rem); }
+  .va-royal-hero-copy { width: calc(var(--scene-width) - 2rem); margin-top: clamp(5.1rem, 14svh, 10rem); }
+  .va-royal-hero h1 { font-size: clamp(4rem, 7.3vh, 4.65rem); }
+  .va-royal-countdown div { width: clamp(3.9rem, 7.9vh, 4.75rem); }
+  .va-royal-continue { bottom: 2.1rem; }
+  .va-royal-welcome { padding-top: 6rem; }
+  .va-royal-welcome .va-royal-pookalam { margin-top: -8.2rem; }
+  .va-royal-ritual { padding: 5rem 1.4rem 3.7rem; }
+  .va-royal-events { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .va-royal-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.1rem; padding: 6rem max(2rem, calc((100% - 63rem) / 2)); }
+  .va-royal-gallery-copy { text-align: left; }
+  .va-royal-gallery-copy > p:last-child { margin-inline: 0; }
+  .va-royal-venue { min-height: 28rem; }
+  .va-royal-venue-copy { margin: 1.2rem max(1.3rem, calc((100% - 48rem) / 2)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .va-royal *, .va-royal *::before, .va-royal *::after { animation: none !important; transition: none !important; }
+  .va-royal-hero-petals { display: none; }
+}

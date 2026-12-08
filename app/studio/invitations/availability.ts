@@ -3,9 +3,10 @@ import { join } from "node:path";
 import { invitationLibrary } from "./library";
 
 export function availableInvitations() {
-  return invitationLibrary.flatMap(({ slug }) => {
-    const route = join(process.cwd(), "app", "creations", slug, "page.tsx");
-    const assets = join(process.cwd(), "public", "studio", "collection", slug);
-    return [route, join(assets, "cover.webp"), join(assets, "preview.mp4"), join(assets, "soundtrack.mp3")].every(existsSync) ? [slug] : [];
+  return invitationLibrary.flatMap(({ slug, href, assetPath }) => {
+    const route = join(process.cwd(), "app", (href ?? `/creations/${slug}`).slice(1), "page.tsx");
+    const assets = join(process.cwd(), "public", (assetPath ?? `/studio/collection/${slug}`).slice(1));
+    const media = assetPath ? ["opening.webp", "preview.mp4"] : ["cover.webp", "preview.mp4", "soundtrack.mp3"];
+    return [route, ...media.map(file => join(assets, file))].every(existsSync) ? [slug] : [];
   });
 }

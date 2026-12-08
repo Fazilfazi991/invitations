@@ -6,13 +6,17 @@ type Category = Exclude<(typeof invitationCategories)[number], "All Invitations"
 
 type LibraryItem = {
   slug: string;
+  href?: string;
+  assetPath?: string;
   title: string;
   categories: readonly Category[];
   description: string;
   alt: string;
 };
 
-export const invitationLibrary = [
+export const invitationLibrary: readonly LibraryItem[] = [
+  { slug: "vishnu-arya-royal", href: "/demo/vishnu-arya-royal", assetPath: "/invitations/vishnu-arya/royal", title: "Royal Kerala Wedding", categories: ["Wedding", "Hindu"], description: "Pass through emerald doors into a jasmine-draped Kerala mandapam.", alt: "Ornamental emerald doors framed by jasmine and brass lamps" },
+  { slug: "vishnu-arya-traditional", href: "/demo/vishnu-arya-traditional", assetPath: "/invitations/vishnu-arya/traditional", title: "Traditional Love Story", categories: ["Wedding", "Hindu"], description: "Unfold a rosewood and lotus-painted folio, from the couple’s story to their wedding letter.", alt: "Carved rosewood doors decorated with jasmine and a lotus motif" },
   { slug: "the-pink-dream", title: "The Pink Dream", categories: ["Birthday"], description: "A couture dollhouse, a ribbon-wrapped surprise, and a birthday cake reveal.", alt: "An original rose-pink couture birthday palace" },
   { slug: "our-love-story", title: "Our Love Story", categories: ["Wedding"], description: "Open a love letter, leaf through memories, and scratch to reveal the date.", alt: "A romantic illustrated scene from a couple’s story" },
   { slug: "the-royal-nikkah", title: "The Royal Nikkah", categories: ["Wedding", "Muslim"], description: "Enter an illuminated palace and unfold a letter framed in jasmine.", alt: "Carved emerald palace doors illuminated by amber lanterns" },
@@ -25,4 +29,4 @@ export const invitationLibrary = [
   { slug: "home-sweet-home", title: "Home Sweet Home", categories: ["Other Occasions"], description: "Open the front door and follow a garden path into a housewarming.", alt: "A welcoming illustrated house and garden" },
   { slug: "heavens-little-blessing", title: "Heaven’s Little Blessing", categories: ["Christian", "Other Occasions"], description: "Follow a dove through luminous clouds to a baptism invitation.", alt: "White doves and light in a gold and ivory baptism illustration" },
   { slug: "destination-forever", title: "Destination Forever", categories: ["Wedding", "Other Occasions"], description: "Open a stamped passport, follow the route, and reveal the wedding boarding pass.", alt: "An illustrated passport and destination from a travel invitation" },
-] as const satisfies readonly LibraryItem[];
+] as const;

@@ -6,12 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { invitationCategories, invitationLibrary } from "./library";
 import styles from "./collection-gallery.module.css";
 
-function CollectionPreview({ slug, alt, title }: { slug: string; alt: string; title: string }) {
+function CollectionPreview({ slug, assetPath, alt, title }: { slug: string; assetPath?: string; alt: string; title: string }) {
   const stage = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
   const [sound, setSound] = useState(false);
-  const path = `/studio/collection/${slug}`;
+  const path = assetPath ?? `/studio/collection/${slug}`;
 
   useEffect(() => {
     const screen = stage.current;
@@ -61,7 +61,7 @@ function CollectionPreview({ slug, alt, title }: { slug: string; alt: string; ti
 
   return (
     <div className={styles.media} ref={stage}>
-      <img src={`${path}/cover.webp`} alt={alt} width={540} height={960} loading="lazy" decoding="async" />
+      <img src={`${path}/${assetPath ? "opening" : "cover"}.webp`} alt={alt} width={540} height={960} loading="lazy" decoding="async" />
         <video ref={video} muted={!sound} playsInline loop preload="none" aria-hidden="true" data-ready={ready}
           onPlaying={(event) => {
             const film = event.currentTarget;
@@ -99,7 +99,7 @@ export function CollectionGallery({ readySlugs }: { readySlugs: readonly string[
           <div className={styles.copy}>
             <h4>{item.title}</h4>
             <p>{item.description}</p>
-            <Link href={`/creations/${item.slug}`} prefetch={false} aria-label={`Experience the Invitation · ${item.title}`}>
+            <Link href={item.href ?? `/creations/${item.slug}`} prefetch={false} aria-label={`Experience the Invitation · ${item.title}`}>
               Experience the Invitation <ArrowUpRight size={16} aria-hidden />
             </Link>
           </div>
