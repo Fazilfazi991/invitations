@@ -181,7 +181,7 @@ export function TraditionalExperience({ children }: { children: ReactNode }) {
           <button type="button" className={styles.skip} onClick={() => enter(false)}>Read without animation</button>
         </section>
       )}
-      <audio ref={audio} src="/invitations/vishnu-arya/kerala-wedding.mp3" preload="none" loop
+      <audio ref={audio} src="/invitations/vishnu-arya/traditional/soundtrack.mp3" preload="none" loop
         onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setPlaying(false)} />
       {opened && (
         <button className={styles.music} type="button" aria-label={playing ? "Mute music" : "Play music"}
