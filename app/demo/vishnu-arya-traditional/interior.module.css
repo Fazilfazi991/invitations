@@ -134,9 +134,11 @@
   content: "";
   pointer-events: none;
 }
-.lotusScene::after { background: linear-gradient(180deg, #2a12139e, transparent 20% 44%, #271011dc 75%, #241012fa 100%); }
+.lotusScene::after { background: linear-gradient(180deg, #2a12137d, transparent 20% 63%, #2710115c 81%, #241012d9 100%); }
 .finale::after { background: radial-gradient(ellipse at center, #241012db, #24101232 84%), linear-gradient(0deg, #2a1617bd, transparent 62%); }
 .lotusContent, .finaleContent { position: relative; width: min(100%, 37rem); }
+.lotusContent { isolation: isolate; }
+.lotusContent::before { content: ""; position: absolute; inset: -16% -6% -5%; z-index: -1; pointer-events: none; background: radial-gradient(ellipse, #25100bb8 5%, transparent 71%); }
 .lotusButton { display: inline-flex; align-items: center; gap: .45rem; padding: .58rem 1.05rem; margin-block: .9rem 0; border-color: #e7b880; border-radius: 99px; background: #35191adf; color: #ffead1; font: 700 .75rem/1.2 var(--small); }
 .lotusButton[aria-disabled="true"] { cursor: default; }
 .lotusNote { height: 5.3rem; margin-top: .75rem; display: grid; place-items: center; }
@@ -225,7 +227,7 @@
 
 .letterScene { padding-top: clamp(5.2rem, 10vw, 8rem); background: radial-gradient(ellipse at center 30%, #f8e1c6, #e9bbab 79%); }
 .letterInner { width: min(100%, 37rem); margin: auto; }
-.letter { width: min(100%, 29rem); margin: 1.65rem auto 0; }
+.letter { width: min(100%, 29rem); margin: 2.55rem auto 0; }
 .letter summary { min-height: 44px; display: grid; justify-items: center; list-style: none; cursor: pointer; }
 .letter summary::-webkit-details-marker { display: none; }
 .envelope {
@@ -293,7 +295,7 @@
 }
 .waxSeal { position: absolute; z-index: 4; inset: 45% auto auto 50%; display: grid; place-items: center; width: clamp(2.1rem,11vw,3.15rem); aspect-ratio: 1; transform: translate(-50%,-50%); border: 2px solid #c08665; border-radius: 50%; background: #7e3e44; color: #f8d7aa; font: 400 clamp(.87rem,5vw,1.34rem)/1 var(--signature); letter-spacing: .03em; transition: transform 380ms ease-out, opacity 300ms ease-out; }
 .waxSeal > span { display: none; }
-.letter[open] .envelopeFlap { transform: rotateX(150deg) scaleY(.84); opacity: .68; }
+.letter[open] .envelopeFlap { transform: rotateX(142deg) scaleY(.43); opacity: .83; }
 .letter[open] .ribbonBand { transform: translateX(14%) rotate(-9deg); opacity: 0; }
 .letter[open] .ribbonBow { transform: translate(-37%,-32%) rotate(23deg) scale(.64); opacity: 0; }
 .letter[open] .letterJasmine { transform: translate(-5%,8%) rotate(-10deg); opacity: .78; }
