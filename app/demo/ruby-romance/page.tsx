@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { ArrowDown, ArrowUpRight, CalendarDays, Heart, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, CalendarDays, Heart, MapPin, MessageCircle } from "lucide-react";
 import { RubyExperience, WeddingCountdown, WeddingRsvp } from "./experience";
 import styles from "./ruby.module.css";
 
 const assets = "/invitations/ruby-romance";
+const invitationUrl = "https://occazn.com/demo/ruby-romance";
+const shareUrl = "https://wa.me/?text=" + encodeURIComponent("Aditya & Meera’s wedding invitation\n" + invitationUrl);
 const weddingDate = "2027-02-21";
 const venue = "The Emberglass Conservatory";
 const events = [
@@ -14,7 +16,7 @@ const events = [
 export const metadata: Metadata = {
   title: "Aditya & Meera · The Ruby Romance | Occazn",
   description: "Blow a little ruby glitter away and step inside Aditya and Meera’s wedding invitation.",
-  alternates: { canonical: "https://occazn.com/demo/ruby-romance" },
+  alternates: { canonical: invitationUrl },
   openGraph: {
     title: "Aditya & Meera · The Ruby Romance",
     description: "A ruby-red wedding invitation by Occazn.",
@@ -148,7 +150,10 @@ export default function RubyRomance() {
         <Flourish className={styles.flourish} />
         <p>We’ll save you a seat.</p>
         <strong>Aditya &amp; Meera</strong>
-        <a href="/#creations">Explore invitations by Occazn <ArrowUpRight size={14} aria-hidden="true" /></a>
+        <div className={styles.closingLinks}>
+          <a href={shareUrl} target="_blank" rel="noopener noreferrer">Share on WhatsApp <MessageCircle size={15} aria-hidden="true" /></a>
+          <a href="/#creations">Explore invitations by Occazn <ArrowUpRight size={14} aria-hidden="true" /></a>
+        </div>
       </footer>
     </RubyExperience>
   );

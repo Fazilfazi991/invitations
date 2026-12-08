@@ -170,7 +170,7 @@
 }
 .root[data-ruby-phase="entered"] .heroText { animation: welcome .91s cubic-bezier(.18,.73,.28,1) .08s both; }
 @keyframes welcome { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
-.heroFlourish { color: var(--gold); width: clamp(7rem, 28vw, 11rem); margin-bottom: .15rem; }
+.heroFlourish { display: block; color: var(--gold); width: clamp(7rem, 28vw, 11rem); margin: 0 auto .15rem; }
 .heroText h1 { font: 400 clamp(3.25rem, 12.4vw, 7rem)/.97 "Ruby Pinyon", cursive; }
 .heroText h1:focus { outline: none; }
 .heroText h1 em { color: #f1c58c; font-style: normal; }
@@ -224,7 +224,7 @@
   border-radius: 80% 18% 70% 27%;
 }
 .chapterWrap, .dateFrame { margin: 0 auto; max-width: 43rem; }
-.flourish { color: #c89161; margin-bottom: .8rem; }
+.flourish { display: block; color: #c89161; margin: 0 auto .8rem; }
 .root details summary { list-style: none; cursor: pointer; }
 .root details summary::-webkit-details-marker { display: none; }
 .letter {
@@ -406,7 +406,8 @@
 }
 .closing p { color: #ffd5ac; font-size: 1.52rem; }
 .closing strong { font: 400 clamp(3rem, 12vw, 5.8rem)/1.07 "Ruby Pinyon", cursive; }
-.closing a { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; color: #f4bf93; font-size: 1.1rem; margin-top: .65rem; }
+.closingLinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.15rem; margin-top: .65rem; }
+.closing a { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; color: #f4bf93; font-size: 1.1rem; }
 .music {
   position: fixed;
   z-index: 21;
