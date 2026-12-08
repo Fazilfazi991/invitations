@@ -260,9 +260,25 @@
 
 .cakeChapter { padding-block: clamp(3.5rem, 8.5vw, 7.4rem); background: linear-gradient(#e9d7f0, #f4dce8 20%, #fff1e2 100%); }
 .cakeAura { position: absolute; z-index: -1; inset: 2rem -2rem; background: radial-gradient(ellipse at 50% 63%, #fff9dbe0, #fde3ed66 33%, transparent 64%); }
-.cakeStage { display: grid; place-items: center; position: relative; width: min(100%, 27rem); min-height: clamp(15.7rem, 52vw, 22rem); margin-inline: auto; }
-.cake { position: relative; display: grid; justify-items: center; align-self: end; margin-bottom: 1.4rem; width: clamp(13.3rem, 51vw, 22rem); }
-.candles { width: 66%; display: flex; align-items: end; justify-content: space-around; gap: .22rem; height: clamp(2.75rem, 8vw, 4.25rem); }
+.cakeStage { display: grid; place-items: center; position: relative; width: min(100%, 27rem); margin-inline: auto; }
+.cake { position: relative; width: min(100%, 23rem); aspect-ratio: 3 / 4; margin-block: -1rem -.4rem; }
+.cakeArtwork {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: radial-gradient(ellipse 67% 70% at 50% 54%, #000 62%, transparent 91%);
+}
+.candles {
+  position: absolute;
+  inset: 37.6% 23% auto;
+  height: clamp(2.3rem, 7.5vw, 3.7rem);
+  transform: translateY(-100%);
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  gap: .22rem;
+}
 .candles > i {
   position: relative;
   flex: 0 1 .65rem;
@@ -291,39 +307,6 @@
 .candles > i:nth-child(2n) b { animation-delay: -.4s; }
 .candles > i[data-lit="false"] b { opacity: 0; animation: none; transform: scale(.35); }
 @keyframes flicker { to { transform: rotate(6deg) scaleY(.85); } }
-.topTier, .bottomTier {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  min-height: clamp(2.95rem, 12.4vw, 5.3rem);
-  border: 1px solid #ec9fb282;
-  border-radius: 10% 10% 8% 8% / 23% 23% 17% 17%;
-  box-shadow: inset 0 .65rem .5rem #fff5e86c, inset -.32rem -.5rem .88rem #dc91aa46;
-}
-.topTier { width: 72%; background: linear-gradient(#ffe5e4, #f5becd); }
-.bottomTier { width: 96%; background: linear-gradient(#f9dbe1, #ebabc1 69%, #eeadc3); }
-.topTier i, .bottomTier i {
-  width: clamp(.35rem, 2vw, .8rem);
-  aspect-ratio: 1;
-  margin-top: .32rem;
-  border-radius: 50%;
-  background: #fff3e4;
-  box-shadow: 0 .1rem .1rem #b86c876e;
-}
-.topTier::after, .bottomTier::after {
-  position: absolute;
-  content: "";
-  inset: auto 4% 16%;
-  height: 11%;
-  border-radius: 50%;
-  border-bottom: 1px dotted #9e5b786f;
-}
-.cakeStand { position: relative; width: 100%; height: clamp(1.65rem, 6vw, 2.4rem); }
-.cakeStand::before, .cakeStand::after { content: ""; position: absolute; background: linear-gradient(90deg,#b57951,#f7d39e,#b47d54); }
-.cakeStand::before { inset: 0 0 auto; height: .43rem; border-radius: 0 0 53% 53%; }
-.cakeStand::after { width: 35%; left: 32.5%; height: .35rem; bottom: 0; border-radius: 80% 80% 0 0; }
-.cakeStand i { position: absolute; width: 14%; left: 43%; inset-block: .35rem 0; background: linear-gradient(90deg,#aa6b4a,#eec891,#ad7759); }
 .cakeStatus { margin-top: .68rem !important; }
 .confetti { position: absolute; left: 50%; top: 48%; pointer-events: none; }
 .confetti i {
@@ -380,7 +363,7 @@
   background: linear-gradient(#f8e9e8, #ecd1e5 74%, #e7cce3);
 }
 .closingButterfly { width: 4.5rem; margin-bottom: .9rem; rotate: -13deg; }
-.closing > p:last-child { width: min(100%, 24rem); }
+.closing > p:not(.eyebrow) { width: min(100%, 24rem); }
 .closing .share { margin-top: .75rem; text-decoration: none; }
 .thread { height: 2rem; width: 1px; background: #986b7e; position: absolute; top: 0; left: 50%; }
 .soundToggle {

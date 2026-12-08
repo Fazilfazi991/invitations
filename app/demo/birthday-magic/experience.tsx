@@ -135,14 +135,14 @@ function BirthdayCake({ sound }: { sound: (cue: Cue) => void }) {
       </div>
       <div className={styles.cakeStage}>
         <div className={styles.cake} aria-hidden="true">
+          {/* The original cake illustration leaves the top clear for interactive flames. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className={styles.cakeArtwork} src={`${media}/cake.webp`} alt="" width={720} height={960} loading="lazy" />
           <div className={styles.candles}>
             {balloonColors.map((shade, index) => (
               <i key={shade} data-lit={index < candles} data-color={shade}><b /><span /></i>
             ))}
           </div>
-          <div className={styles.topTier}><i /><i /><i /></div>
-          <div className={styles.bottomTier}><i /><i /><i /><i /><i /></div>
-          <div className={styles.cakeStand}><i /></div>
         </div>
         {candles === 0 && <Sprinkles />}
       </div>
