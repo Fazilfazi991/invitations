@@ -28,8 +28,11 @@ test("Ruby keeps the invitation openable when either reveal video fails", async 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.route(/\/invitations\/ruby-romance\/(curtain|date)-reveal\.mp4$/, route => route.abort());
   await page.goto("/demo/ruby-romance");
+  // A reload can restore the position of the previous visit behind the cover.
+  await page.evaluate(() => window.scrollTo({ top: 900, behavior: "instant" }));
   await page.getByRole("button", { name: "Tap to reveal", exact: true }).tap();
   await expect(page.getByRole("heading", { name: "Aditya & Meera" })).toBeVisible({ timeout: 3000 });
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
 
   await page.locator("[data-ruby-date-toggle]").tap();
   await expect(page.locator('[data-box-phase="revealed"] time')).toHaveText("21", { timeout: 3000 });

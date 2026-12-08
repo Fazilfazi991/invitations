@@ -72,6 +72,7 @@ export function RubyExperience({ children }: { children: ReactNode }) {
 
   function unlock() {
     video.current?.pause();
+    window.scrollTo({ top: 0, behavior: "instant" });
     change("entered");
   }
 
