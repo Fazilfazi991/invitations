@@ -1,0 +1,443 @@
+@font-face {
+  font-family: Ruby Cormorant;
+  src: url("/studio/fonts/cormorant.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Ruby Pinyon;
+  src: url("/studio/fonts/pinyon.woff2") format("woff2");
+  font-display: swap;
+}
+
+.root {
+  --velvet: #220712;
+  --ink: #16080e;
+  --wine: #450e24;
+  --gold: #e1b779;
+  --paper: #f5debc;
+  --ivory: #fff2da;
+  --body: #f6dac9;
+  --stage: min(100%, 56.25svh);
+  color: var(--ivory);
+  background: var(--ink);
+  font-family: "Ruby Cormorant", Georgia, serif;
+  color-scheme: dark;
+  isolation: isolate;
+}
+.root *, .root *::before, .root *::after { box-sizing: border-box; }
+.root ::selection { background: #8a2846; color: #fff4e0; }
+.root :focus-visible { outline: 2px solid #ffd797; outline-offset: 5px; }
+.root h1, .root h2, .root h3, .root p, .root figure { margin: 0; }
+.root button { cursor: pointer; }
+.root button:disabled { cursor: default; }
+.root a { color: inherit; text-underline-offset: .3em; }
+.root h2 {
+  font: 600 clamp(2.8rem, 8vw, 5.1rem)/.96 "Ruby Cormorant", Georgia, serif;
+  letter-spacing: -.032em;
+  text-wrap: balance;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.content { overflow-x: clip; }
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  touch-action: none;
+}
+.gateStage, .heroImage {
+  position: relative;
+  width: var(--stage);
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+.gateStage { max-width: 100%; }
+.curtain, .curtain i, .film { position: absolute; inset: 0; width: 100%; height: 100%; }
+.curtain i {
+  background: #250610 url("/invitations/ruby-romance/opening.webp") center / cover no-repeat;
+  transform-origin: center;
+}
+.curtain i:first-child { clip-path: inset(0 50% 0 0); }
+.curtain i:last-child { clip-path: inset(0 0 0 50%); }
+.film {
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .26s ease;
+}
+.root[data-ruby-phase="film"] .film { opacity: 1; }
+.root[data-ruby-phase="dissolve"] .curtain, .root[data-ruby-phase="curtain"] .film { opacity: 0; }
+.root[data-ruby-phase="curtain"] .curtain i:first-child { animation: leftCurtain 1.28s cubic-bezier(.25,.76,.30,1) both; }
+.root[data-ruby-phase="curtain"] .curtain i:last-child { animation: rightCurtain 1.28s cubic-bezier(.25,.76,.30,1) both; }
+@keyframes leftCurtain { to { transform: translateX(-52%) scaleX(.82); opacity: .68; } }
+@keyframes rightCurtain { to { transform: translateX(52%) scaleX(.82); opacity: .68; } }
+.gateCopy {
+  position: absolute;
+  z-index: 2;
+  left: .5rem;
+  right: .5rem;
+  top: max(13svh, 2.4rem);
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 4px 20px #130308, 0 1px 3px #130308;
+}
+.gateCopy p { font: 400 clamp(3.3rem, 13vw, 6rem)/.94 "Ruby Pinyon", cursive; }
+.gateCopy span { display: block; margin-top: .82rem; font-size: clamp(1.28rem, 4.8vw, 1.55rem); font-weight: 600; }
+.gateControls {
+  z-index: 3;
+  position: absolute;
+  bottom: max(8svh, calc(env(safe-area-inset-bottom) + 1.3rem));
+  inset-inline: .7rem;
+  display: grid;
+  justify-items: center;
+  gap: .26rem;
+  text-align: center;
+}
+.micButton, .tapButton, .skip, .scrollLink, .music, .rsvpButton, .response button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 44px;
+  color: var(--ivory);
+}
+.micButton, .rsvpButton {
+  padding: .55rem 1.15rem;
+  border: 1px solid #e2b77a99;
+  border-radius: 2px;
+  background: #250710ef;
+  box-shadow: 0 6px 18px #10030959;
+  font: 600 1.08rem/1.2 "Ruby Cormorant", Georgia, serif;
+}
+.tapButton, .skip, .response button {
+  border: 0;
+  background: transparent;
+  padding: .34rem .75rem;
+  font: 600 1.06rem/1.15 "Ruby Cormorant", Georgia, serif;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.tapButton { text-shadow: 0 2px 6px #17030b, 0 1px 2px #17030b; }
+.micNote {
+  min-height: 2.18rem;
+  font: 500 .72rem/1.42 system-ui, sans-serif;
+  max-width: 31ch;
+  text-wrap: balance;
+  text-shadow: 0 1px 6px #130308, 0 1px 3px #130308;
+}
+.skip {
+  position: absolute;
+  z-index: 3;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #1a070ee8;
+  border-radius: 3px;
+}
+
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 25rem;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 35%, #471423, #26090e 54%, #150810 86%);
+}
+.heroImage { position: absolute; inset: 0; margin-inline: auto; z-index: -2; }
+.heroImage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.heroText {
+  width: min(100% - 2.1rem, 39rem);
+  margin-top: clamp(4.65rem, 20svh, 13rem);
+  text-align: center;
+  text-shadow: 0 3px 15px #210811, 0 1px 9px #220711;
+  opacity: 0;
+}
+.root[data-ruby-phase="entered"] .heroText { animation: welcome .91s cubic-bezier(.18,.73,.28,1) .08s both; }
+@keyframes welcome { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
+.heroFlourish { color: var(--gold); width: clamp(7rem, 28vw, 11rem); margin-bottom: .15rem; }
+.heroText h1 { font: 400 clamp(3.25rem, 12.4vw, 7rem)/.97 "Ruby Pinyon", cursive; }
+.heroText h1:focus { outline: none; }
+.heroText h1 em { color: #f1c58c; font-style: normal; }
+.heroText p { margin-top: .58rem; color: #ffe6c7; font-size: clamp(1.38rem, 5vw, 2rem); font-weight: 600; }
+.scrollLink {
+  width: 44px;
+  margin-top: .75rem;
+  border: 1px solid #f6d29aa1;
+  border-radius: 50%;
+  background: #28070fbf;
+}
+.petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.petals i {
+  display: block;
+  position: absolute;
+  width: .55rem;
+  height: 1.02rem;
+  top: 19%;
+  left: 12%;
+  border-radius: 80% 20% 75% 25%;
+  background: #bf5268;
+  opacity: .3;
+  transform: rotate(-37deg);
+}
+.petals i:nth-child(2) { top: 23%; left: 80%; width: .45rem; }
+.petals i:nth-child(3) { top: 47%; left: 67%; width: .38rem; }
+.petals i:nth-child(4) { top: 9%; left: 49%; height: .68rem; }
+.petals i:nth-child(5) { top: 37%; left: 7%; width: .44rem; }
+.petals i:nth-child(6) { top: 52%; left: 88%; height: .65rem; }
+.petals i:nth-child(7) { top: 70%; left: 26%; width: .31rem; }
+
+.letterSection, .families, .dateSection, .programme, .rsvp, .closing {
+  position: relative;
+  scroll-margin-top: 1rem;
+}
+.letterSection, .dateSection, .programme, .rsvp { padding: clamp(4rem, 10vw, 8rem) 1.25rem; }
+.letterSection {
+  background: linear-gradient(#180912 0%, #3b0d21 43%, #2e0b19 84%, #210a15 100%);
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+}
+.silk {
+  position: absolute;
+  z-index: -1;
+  width: 93%;
+  height: 40%;
+  inset: 22% -10% auto auto;
+  transform-origin: 62% 30%;
+  background: radial-gradient(ellipse at 63% 19%, #b1294b6b 0%, #560e2a44 45%, transparent 72%);
+  border-radius: 80% 18% 70% 27%;
+}
+.chapterWrap, .dateFrame { margin: 0 auto; max-width: 43rem; }
+.flourish { color: #c89161; margin-bottom: .8rem; }
+.root details summary { list-style: none; cursor: pointer; }
+.root details summary::-webkit-details-marker { display: none; }
+.letter {
+  --envelope: #681730;
+  width: min(100%, 27rem);
+  margin: 1.65rem auto 0;
+  text-align: left;
+}
+.letter summary {
+  display: grid;
+  place-items: center;
+  gap: .46rem;
+  align-content: center;
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(9rem, 33vw, 13rem);
+  padding: 1rem;
+  border: 1px solid #cc885767;
+  background: var(--envelope);
+  color: #ffe0b9;
+  overflow: hidden;
+  box-shadow: 0 13px 30px #1b070d63;
+}
+.envelopeFlap {
+  position: absolute;
+  inset: 0 0 16%;
+  z-index: -1;
+  clip-path: polygon(0 0,100% 0,50% 96%);
+  transform-origin: top center;
+  background: linear-gradient(148deg, #a14153, #7a243d 52%, #561226);
+  transition: transform .56s cubic-bezier(.2,.82,.2,1), opacity .38s;
+}
+.letter[open] .envelopeFlap { transform: scaleY(-.7); opacity: .52; }
+.waxSeal {
+  display: grid;
+  place-items: center;
+  width: 3.08rem;
+  height: 3.08rem;
+  border-radius: 49% 51% 46% 54%;
+  border: 1px solid #e7a06d8f;
+  color: #fae2b8;
+  background: radial-gradient(circle at 30% 25%, #a94a55, #79233b 60%, #541223);
+  box-shadow: 0 4px 7px #2f0710;
+  transition: transform .5s cubic-bezier(.22,.77,.24,1);
+}
+.letter[open] .waxSeal { transform: rotate(-18deg) scale(.78); }
+.letter summary > span:last-child, .letterClosed, .calendarSummary span { font-weight: 700; font-size: 1.15rem; }
+.letterOpen, .dateOpen, .letter[open] .letterClosed, .calendar[open] .dateClosed { display: none; }
+.letter[open] .letterOpen, .calendar[open] .dateOpen { display: inline; }
+.letterPaper {
+  position: relative;
+  margin: -.08rem .38rem 0;
+  padding: clamp(1.3rem, 6vw, 2.7rem);
+  color: #3c1421;
+  background: linear-gradient(155deg, #f8e8cd, #efdbc0);
+  outline: 1px solid #a46b5266;
+  outline-offset: -.44rem;
+  box-shadow: 0 10px 20px #19040e6b;
+  animation: letterRise .6s cubic-bezier(.22,.84,.27,1) both;
+}
+@keyframes letterRise { from { opacity: 0; transform: translateY(-.66rem); clip-path: inset(0 0 78% 0); } to { opacity: 1; transform: translateY(0); clip-path: inset(0); } }
+.letterPaper p { font-size: clamp(1.22rem, 5vw, 1.42rem); line-height: 1.25; margin-bottom: .9rem; font-weight: 600; }
+.letterPaper > span { display: block; font: 400 2.1rem/.98 "Ruby Pinyon", cursive; margin-top: 1.29rem; }
+
+.families {
+  display: grid;
+  align-items: center;
+  background: linear-gradient(#210a15 0%, #17090f 59%, #230a18 100%);
+  padding: 2.4rem 1.2rem clamp(4.1rem, 8vw, 6.6rem);
+}
+.portrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  width: min(29rem, 100%);
+  margin-inline: auto !important;
+  border-radius: 48% 48% 1px 1px / 29% 29% 1px 1px;
+  background: #210a15 url("/invitations/ruby-romance/hero.webp") center / cover;
+  outline: 1px solid #a97559;
+  outline-offset: -.42rem;
+}
+.portrait img { display: block; width: 100%; height: 108%; margin-top: -4%; object-fit: cover; object-position: center 45%; }
+.familyText { width: min(100%, 31rem); margin: 2.2rem auto 0; text-align: center; }
+.familyPair { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1.45rem; }
+.familyPair > div { padding: .45rem .35rem; }
+.familyPair > div + div { border-left: 1px solid #c48c5d59; }
+.familyPair h3 { color: #f6c796; font-size: clamp(1.85rem, 6.5vw, 2.62rem); font-weight: 600; }
+.familyPair p { line-height: 1.17; font-size: clamp(1.14rem, 4.1vw, 1.39rem); color: var(--body); }
+
+.dateSection { text-align: center; background: linear-gradient(#230a18, #661630 46%, #330e22 100%); }
+.dateFrame { position: relative; isolation: isolate; padding: clamp(2rem, 7vw, 3.6rem) .9rem; }
+.dateFrame::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid #c8986294;
+  border-radius: 46% 46% .2rem .2rem / 18% 18% .2rem .2rem;
+  clip-path: inset(0 0 calc((1 - var(--ruby-draw, 1)) * 100%) 0);
+}
+.calendar { width: min(100%, 20.4rem); margin: 1.25rem auto 0; }
+.calendarSummary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  width: fit-content;
+  margin: 0 auto;
+  padding: .42rem .9rem;
+  background: #270b17;
+  border: 1px solid #be8b6775;
+  color: #ffe2bb;
+}
+.calendarInside { margin-top: .65rem; padding: .82rem .44rem; background: #f6e4c9; color: #481727; animation: letterRise .48s cubic-bezier(.22,.84,.27,1) both; }
+.calendarInside > p { margin-bottom: .35rem; font-size: 1.58rem; font-weight: 700; }
+.calendarInside > p span { font-size: 1.28rem; font-weight: 600; }
+.calendarInside table { width: 100%; table-layout: fixed; font: 600 .76rem/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.calendarInside th { font-weight: 700; padding-bottom: .2rem; }
+.calendarInside td { height: 1.65rem; }
+.markedDate { display: inline-grid; place-items: center; width: 1.48rem; height: 1.48rem; border-radius: 50%; background: #76203f; color: #fff2dd; }
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 22rem);
+  margin: 1.55rem auto 0;
+  font: 500 clamp(.64rem, 2.7vw, .8rem)/1.14 system-ui, sans-serif;
+  color: #fbd6ad;
+}
+.countdown > span + span { border-left: 1px solid #dda77969; }
+.countdown strong { display: block; color: var(--ivory); font: 600 clamp(1.55rem, 6.7vw, 2.8rem)/1 "Ruby Cormorant", Georgia, serif; font-variant-numeric: tabular-nums; margin-bottom: .18rem; }
+.weddingToday { margin-top: 1.18rem !important; font-size: 1.27rem; }
+
+.programme { text-align: center; background: linear-gradient(#330e22, #230a16 55%, #1e0911); }
+.itinerary {
+  position: relative;
+  list-style: none;
+  padding: 0;
+  width: min(100%, 34rem);
+  margin: 1.55rem auto 0;
+  text-align: left;
+}
+.itinerary::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 clamp(5.05rem, 23vw, 7.3rem);
+  width: 1px;
+  background: #d4a26e79;
+  transform-origin: top;
+  transform: scaleY(var(--ruby-draw, 1));
+}
+.itinerary li { display: grid; grid-template-columns: clamp(4.7rem, 22vw, 7rem) minmax(0, 1fr); gap: 1.1rem; padding: .83rem 0; }
+.itinerary time { color: #f4c288; line-height: 1; font-size: clamp(1.15rem, 4.4vw, 1.65rem); font-weight: 700; }
+.itinerary time span { display: block; margin-top: .19rem; font: 600 .66rem/1.1 system-ui, sans-serif; }
+.itinerary h3, .venue h3 { color: var(--ivory); font-size: clamp(1.62rem, 6.8vw, 2.35rem); font-weight: 600; line-height: .98; }
+.itinerary p, .venue p, .rsvp > p { color: var(--body); font-size: clamp(1.14rem, 4.4vw, 1.36rem); line-height: 1.21; margin-top: .35rem; }
+.venue { border-top: 1px solid #9e67504f; width: min(100%, 34rem); margin: 1.7rem auto 0; padding: 1.55rem 0 0; }
+.venue svg { display: inline-block; color: var(--gold); margin-bottom: .55rem; }
+.venue small { color: #deb29b; display: block; margin-top: .48rem; font: 500 .72rem/1.34 system-ui, sans-serif; }
+
+.rsvp { text-align: center; background: linear-gradient(#1e0911, #380e22 55%, #290b19); }
+.rsvp > p { margin-top: .66rem; }
+.rsvp form, .response { max-width: 25rem; margin: 1rem auto 0; }
+.rsvp fieldset { border: 0; margin: 0 0 .68rem; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.18rem; }
+.rsvp label { display: inline-flex; gap: .44rem; align-items: center; min-height: 44px; font-size: 1.18rem; }
+.rsvp input { accent-color: #f0be82; }
+.response p { font-size: 1.4rem; color: #ffdbac; }
+.closing {
+  min-height: 22rem;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  isolation: isolate;
+  padding: 3rem 1.15rem max(4rem, calc(env(safe-area-inset-bottom) + 1.5rem));
+  background:
+    linear-gradient(0deg, #12050de8, #1e0712b3 53%, #290b19 100%),
+    url("/invitations/ruby-romance/hero.webp") center 63% / cover;
+}
+.closing p { color: #ffd5ac; font-size: 1.52rem; }
+.closing strong { font: 400 clamp(3rem, 12vw, 5.8rem)/1.07 "Ruby Pinyon", cursive; }
+.closing a { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; color: #f4bf93; font-size: 1.1rem; margin-top: .65rem; }
+.music {
+  position: fixed;
+  z-index: 21;
+  bottom: max(.65rem, calc(env(safe-area-inset-bottom) + .38rem));
+  right: max(.65rem, calc(env(safe-area-inset-right) + .38rem));
+  min-width: 44px;
+  border: 1px solid #ba875993;
+  border-radius: 50%;
+  background: #2b0818ef;
+  box-shadow: 0 4px 11px #1a050e80;
+}
+
+@media (min-width: 48rem) {
+  .gate { background: radial-gradient(ellipse at center, transparent 18%, #200d15 64%, #16080e); }
+  .root:is([data-ruby-phase="curtain"],[data-ruby-phase="dissolve"]) .gate { background: none; }
+  .gateCopy p { font-size: clamp(3.2rem, 10svh, 6rem); }
+  .heroText h1 { font-size: clamp(3.3rem, 10svh, 6.45rem); }
+  .families { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 2.2rem; padding-inline: max(2rem, calc((100vw - 66rem) / 2)); }
+  .familyText { margin-top: 0; }
+}
+@media (max-width: 47.99rem) {
+  .root { --stage: 100%; }
+}
+@media (max-height: 550px) {
+  .gateCopy { top: 8svh; }
+  .gateCopy p { font-size: clamp(2.4rem, 11svh, 4rem); }
+  .gateControls { bottom: max(1rem, env(safe-area-inset-bottom)); }
+  .heroText { margin-top: 18svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root *, .root *::before, .root *::after { animation-duration: 0.001s !important; animation-delay: 0s !important; transition-duration: 0.001s !important; }
+  .root[data-ruby-phase="entered"] .heroText { opacity: 1; }
+  .petals { display: none; }
+}
