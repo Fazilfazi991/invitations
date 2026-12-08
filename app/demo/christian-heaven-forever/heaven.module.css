@@ -1,0 +1,407 @@
+@font-face {
+  font-family: Heaven Serif;
+  src: url("/invitations/farhan-fathima/cormorant.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Heaven Script;
+  src: url("/invitations/farhan-fathima/pinyon.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+.root {
+  --ink: #36334e;
+  --plum: #58516e;
+  --accent: #676487;
+  --line: #9a91ad;
+  --pearl: #fffdf8;
+  --paper: #f6f3f7;
+  --haze: #dfe8f1;
+  --serif: "Heaven Serif", Georgia, serif;
+  --script: "Heaven Script", Georgia, serif;
+  --control: system-ui, sans-serif;
+  --stage: min(100%, max(56.25svh, 29rem));
+  position: relative;
+  min-height: 100svh;
+  isolation: isolate;
+  overflow: clip;
+  color: var(--ink);
+  background: var(--paper);
+  font: 500 1.28rem/1.4 var(--serif);
+}
+.root h1, .root h2, .root h3, .root p, .root dl, .root dd, .root blockquote { margin: 0; }
+.root h2 { font-weight: 500; line-height: .99; font-size: clamp(2.85rem, 8vw, 5.8rem); letter-spacing: -.034em; text-wrap: balance; }
+.root :focus-visible { outline: 2px solid #655889; outline-offset: 5px; }
+.root h1:focus { outline: none; }
+.root [id] { scroll-margin-top: 1.15rem; }
+.root a { text-underline-offset: .23em; }
+.root button { cursor: pointer; }
+.root button:disabled { cursor: default; }
+.root ::selection { color: #fff; background: #71658c; }
+.kicker { font: 600 .64rem/1.35 var(--control); text-transform: uppercase; letter-spacing: .16em; }
+.content[inert] { max-height: 100svh; overflow: hidden; }
+.content[inert] .heroNames { opacity: 0; }
+.gate, .hero { min-height: 100svh; position: relative; }
+.gate {
+  position: absolute;
+  display: grid;
+  inset: 0 0 auto;
+  z-index: 6;
+  height: 100svh;
+  isolation: isolate;
+  justify-items: center;
+  overflow: clip;
+  background: radial-gradient(ellipse at center, #d8dae8, #e8e9f2);
+  touch-action: none;
+}
+.gateStage { position: absolute; width: var(--stage); margin-inline: auto; height: 100%; inset: 0; overflow: hidden; }
+.gateArtwork, .gateStage video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gateArtwork { background: #ece7ef url("/invitations/christian-heaven-forever/opening.webp") center / cover no-repeat; }
+.gateStage video { object-fit: cover; object-position: center; opacity: 0; transition: opacity .28s ease-out; }
+.root[data-heaven-phase="film"] .gateStage video { opacity: 1; }
+.root[data-heaven-phase="veil"] .gate { background: transparent; }
+.root[data-heaven-phase="veil"] .gateArtwork { animation: gateVeil .65s cubic-bezier(.42,.13,.24,1) both; }
+@keyframes gateVeil { to { transform: translateY(-26%) scale(1.04); opacity: 0; clip-path: inset(0 0 100%); } }
+.gateTitle, .openBow, .skip { position: absolute; z-index: 2; }
+.gateTitle {
+  top: max(13svh, calc(env(safe-area-inset-top) + 2.25rem));
+  inset-inline: max(1rem, calc((100% - 23rem) / 2));
+  text-align: center;
+  color: #383358;
+  text-shadow: 0 1px 12px #fffdfb;
+}
+.gateTitle > p:last-child { margin-top: .42rem; font: 400 clamp(2.6rem, 10vw, 5.25rem)/1.12 var(--script); }
+.gateTitle em { font-size: .71em; }
+.openBow {
+  top: 41%;
+  width: min(69%, 22rem);
+  height: 22%;
+  border: 0;
+  border-radius: 44%;
+  background: transparent;
+}
+.bowLabel {
+  position: absolute;
+  top: 122%;
+  left: 50%;
+  translate: -50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .52rem;
+  min-height: 48px;
+  padding: .63rem 1.05rem;
+  border: 1px solid #aca0bf;
+  border-radius: 99px;
+  color: #4c4167;
+  background: #fffbf7ef;
+  box-shadow: 0 6px 16px #51416e26;
+  font: 650 .73rem/1.2 var(--control);
+  white-space: nowrap;
+}
+.openBow:active, .sound:active, .albumControls button:not(:disabled):active, .action:active { transform: scale(.96); }
+.bowMark { position: relative; width: 23px; height: 17px; }
+.bowMark i { position: absolute; display: block; height: 12px; width: 11px; top: 1px; left: 0; transform: rotate(14deg); border: 1px solid #8673a3; border-radius: 62% 20% 31% 49%; background: #ede0fa; }
+.bowMark i + i { left: auto; right: 0; transform: rotate(-14deg) scaleX(-1); }
+.skip {
+  bottom: max(3.2%, calc(env(safe-area-inset-bottom) + .55rem));
+  min-height: 44px;
+  padding: .3rem .55rem;
+  border: 0;
+  border-radius: 4px;
+  background: #fffaf6e5;
+  color: #4b4262;
+  font: 650 .7rem/1 var(--control);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.sound {
+  position: fixed;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 47px;
+  height: 47px;
+  inset: auto max(.95rem,env(safe-area-inset-right)) max(.95rem,env(safe-area-inset-bottom)) auto;
+  border: 1px solid #a49ab8;
+  border-radius: 50%;
+  background: #fffaf5;
+  color: #514864;
+  box-shadow: 0 7px 19px #5a456c31;
+}
+.hero { display: grid; justify-items: center; align-items: start; isolation: isolate; overflow: clip; background: radial-gradient(ellipse at 50% 24%, #f9e7e9, #d7e2ef 75%); }
+.filmBackdrop { position: absolute; inset: 0; z-index: -3; overflow: hidden; pointer-events: none; }
+.hero .filmBackdrop { width: var(--stage); margin-inline: auto; }
+.filmBackdrop img, .filmBackdrop video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.filmBackdrop video { opacity: 0; transition: opacity .45s ease-out; }
+.filmBackdrop video[data-playing="true"] { opacity: 1; }
+.hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: linear-gradient(180deg,#fbf5f7e8 2%,#f8edefbd 22%,#f6e8eb5c 45%,transparent 65%);
+  pointer-events: none;
+}
+.heroNames {
+  width: min(100%, 43rem);
+  padding: max(15svh, 4.25rem) 1rem 0;
+  text-align: center;
+  text-shadow: 0 2px 13px #fffbf8, 0 2px 13px #fffbf8;
+}
+.heroNames h1 { font: 400 clamp(3.28rem, 13vw, 7.5rem)/1.03 var(--script); margin: .35rem 0 .7rem; color: #493865; }
+.heroNames h1 em { font-size: .64em; }
+.heroNames > p:last-of-type { font-size: clamp(1.12rem, 4vw, 1.65rem); line-height: 1.2; }
+.root[data-heaven-phase="open"] .heroNames h1 { animation: heroInk .84s cubic-bezier(.31,.28,.23,1) both; }
+@keyframes heroInk { from { clip-path: inset(-30% 100% -35% -10%); } to { clip-path: inset(-30% -10% -35% -10%); } }
+.scrollLink { display: grid; width: 44px; height: 44px; place-items: center; margin: 1rem auto 0; border: 1px solid #9381aa; border-radius: 50%; color: var(--ink); background: #fbf5fcda; }
+
+.verse, .albumScene, .dateScene, .letterScene, .ceremony, .reception, .replyScene, .finale {
+  position: relative;
+  isolation: isolate;
+  padding-inline: max(1.2rem, calc((100% - 67rem) / 2));
+}
+.verse, .albumScene, .dateScene, .letterScene, .replyScene { padding-block: clamp(4.2rem, 9vw, 8rem); }
+.sceneTitle { position: relative; text-align: center; width: min(100%, 43rem); margin: 0 auto 1.55rem; }
+.arch { position: absolute; z-index: -1; inset: 1.1rem 0; margin: auto; width: min(100%, 53rem); height: calc(100% - 2.2rem); color: #a79ab6; pointer-events: none; }
+.pearls { position: absolute; inset: 0; pointer-events: none; overflow: clip; z-index: 1; }
+.pearls i {
+  position: absolute;
+  top: 6%;
+  left: 13%;
+  width: .48rem;
+  aspect-ratio: 1;
+  border-radius: 50% 52% 46% 52%;
+  background: radial-gradient(circle at 29% 25%,#fff 12%,#eadceb 45%,#a69bb8 76%);
+  opacity: .7;
+  box-shadow: 0 2px 5px #76678f64;
+}
+.pearls i:nth-child(2) { left: 20%; top: 30%; width: .58rem; }
+.pearls i:nth-child(3) { left: 35%; top: 17%; }
+.pearls i:nth-child(4) { left: 61%; top: 13%; width: .59rem; }
+.pearls i:nth-child(5) { left: 75%; top: 28%; }
+.pearls i:nth-child(6) { left: 86%; top: 13%; width: .35rem; }
+.pearls i:nth-child(7) { left: 91%; top: 45%; }
+.pearls i:nth-child(8) { left: 14%; top: 55%; width: .34rem; }
+.butterfly { position: absolute; z-index: 1; top: 24%; width: clamp(2.4rem,8vw,4.4rem); color: #79658d; opacity: .88; pointer-events: none; }
+.butterfly[data-position="left"] { left: max(7%,calc((100% - 45rem) / 2)); }
+.butterfly[data-position="right"] { right: max(7%,calc((100% - 45rem) / 2)); top: 56%; }
+.root[data-heaven-phase="open"] .hero .butterfly { animation: drift 6.7s ease-in-out infinite alternate; }
+.root[data-heaven-phase="open"] .hero .butterfly[data-position="right"] { animation-delay: -3.4s; }
+@keyframes drift { from { transform: translate(-10px,11px) rotate(-13deg); } to { transform: translate(13px,-20px) rotate(13deg); } }
+
+.verse { display: grid; place-items: center; min-height: clamp(34rem, 85svh, 51rem); background: #e6dfec; overflow: clip; text-align: center; }
+.verseArt {
+  position: absolute;
+  z-index: -3;
+  width: min(100%, 52rem);
+  inset: 0;
+  margin: auto;
+  background: url("/invitations/christian-heaven-forever/verse-arch.webp") center 48% / cover no-repeat, url("/invitations/christian-heaven-forever/hero.webp") center 42% / cover no-repeat;
+  opacity: .78;
+}
+.verse::before { position: absolute; z-index: -2; inset: 0; content: ""; background: radial-gradient(ellipse at center,#fbf5f4f5 14%,#f5ecf3cf 41%,#e7dfec47 84%); }
+.verseCopy { width: min(100%, 41rem); }
+.verseCopy h2 { font-size: clamp(1.65rem, 5vw, 2.4rem); margin-bottom: .7rem; color: #56506e; }
+.verseCopy blockquote { color: #503f67; font: 400 clamp(2.8rem, 11vw, 5.9rem)/1.09 var(--script); margin-block: .6rem .7rem; }
+.verseCopy p { color: #4d455f; }
+.verseCopy p span { font-size: .78em; }
+.verseCopy small { display: block; max-width: 45ch; margin: .95rem auto 0; color: #564e65; font: .64rem/1.42 var(--control); }
+
+.albumScene { background: radial-gradient(ellipse at 50% 28%,#fff8f4,#e5e0ee 90%); }
+.albumBook {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(0,.84fr);
+  width: min(100%, 57rem);
+  margin: auto;
+  gap: 1px;
+  padding: .63rem;
+  border-radius: .48rem .35rem .35rem .48rem;
+  background: linear-gradient(89deg,#817195,#d3c3da 8%,#a497ba 45%,#77658f 51%,#c9b8d2 68%,#9280a7);
+  box-shadow: 0 20px 38px -20px #4d3d6f96;
+}
+.albumBook::after { position: absolute; inset: 1rem; outline: 1px solid #eee2efe3; content: ""; pointer-events: none; }
+.albumPhoto { position: relative; display: grid; isolation: isolate; aspect-ratio: .87; touch-action: pan-y; perspective: 950px; background: #e2dce9 url("/invitations/christian-heaven-forever/hero.webp") center / cover; }
+.albumPhoto img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center 47%; -webkit-user-drag: none; }
+.albumTurn { position: absolute; display: block; inset: 0; overflow: hidden; transform-origin: 100% 50%; pointer-events: none; animation: leafNext .64s cubic-bezier(.42,.1,.29,1) both; }
+.albumTurn[data-direction="-1"] { animation-name: leafBack; transform-origin: 0 50%; }
+.albumTurn::after { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg, #68567951, transparent 45%, #fcf2e166); }
+@keyframes leafNext { from { rotate: y 0deg; opacity: 1; } 75%, to { rotate: y 107deg; opacity: 0; } }
+@keyframes leafBack { from { rotate: y 0deg; opacity: 1; } 75%, to { rotate: y -107deg; opacity: 0; } }
+.albumCopy { display: grid; align-content: center; min-height: 12rem; padding: clamp(1.32rem,5vw,3.25rem); background: linear-gradient(90deg,#d9cee3,#fffbf9 12%,#faf1f8 89%,#eadcf1); }
+.albumCopy h3 { font: 400 clamp(2.2rem,7vw,4.1rem)/1.12 var(--script); color: #544367; animation: heroInk .56s ease-out both; }
+.albumCopy p { color: #51495f; font-size: clamp(1.16rem,3vw,1.44rem); line-height: 1.32; margin-top: .55rem; }
+.albumControls { text-align: center; display: flex; justify-content: center; align-items: center; gap: .9rem; margin: 1.05rem auto 0; color: #594b6f; font: 630 .72rem/1 var(--control); }
+.albumControls button, .action {
+  display: inline-grid; place-items: center;
+  min-width: 44px; min-height: 44px;
+  border: 1px solid #b5a7c9; border-radius: 99px;
+  color: var(--ink); background: #fcf8ff; transition: transform .15s ease-out;
+}
+.albumControls button:disabled { opacity: .42; background: transparent; }
+
+.dateScene { text-align: center; min-height: 40rem; background: radial-gradient(ellipse at 50% 45%, #fffcf5,#ece5f3 64%,#dfe5ef); }
+.dateObject { width: min(100%, 31rem); aspect-ratio: 1.16; margin: auto; position: relative; isolation: isolate; perspective: 1000px; }
+.dateBlooms { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.dateBlooms svg {
+  position: absolute; bottom: 24%; left: 0; width: 25%; height: 48%;
+  transform: translate(13%,20%) rotate(19deg) scale(.56);
+  transform-origin: center bottom;
+  opacity: 0; transition: transform .67s .25s ease-out, opacity .43s .26s ease-out;
+}
+.dateBlooms svg + svg { left: auto; right: 0; transform: scaleX(-1) translate(13%,20%) rotate(19deg) scale(.56); }
+.dateScene[data-envelope-open="true"] .dateBlooms svg { opacity: 1; transform: translate(-14%,-11%) rotate(-6deg) scale(1); }
+.dateScene[data-envelope-open="true"] .dateBlooms svg + svg { transform: scaleX(-1) translate(-14%,-11%) rotate(-6deg) scale(1); }
+.dateBacking, .dateFlap, .datePocket { position: absolute; inset: 38% 4% 9%; pointer-events: none; border-radius: .17rem; }
+.dateBacking { background: linear-gradient(145deg,#c5b3d9,#a38bbd); border: 1px solid #a18fba; box-shadow: 0 16px 30px -15px #685690a1; }
+.dateFlap {
+  z-index: 3;
+  inset: 38% 4% 14%;
+  clip-path: polygon(0 0,100% 0,50% 79%);
+  background: linear-gradient(156deg,#f9f2fa,#d8c9e7 64%,#bcabd3);
+  transform-origin: center top;
+  transition: transform .53s cubic-bezier(.3,.11,.36,1), opacity .28s ease-out, z-index .3s step-end;
+}
+.datePocket {
+  z-index: 2;
+  border: 1px solid #b49ecb;
+  clip-path: polygon(0 0,50% 66%,100% 0,100% 100%,0 100%);
+  background: linear-gradient(32deg,#d9cde9 30%,#fcf5fb 31%,#eadeef 65%,#f0e7f7 65.5%);
+}
+.dateCard {
+  position: absolute; z-index: 1; inset: 8% 12% 23%;
+  display: grid; place-content: center; justify-items: center;
+  border: 1px solid #c6b4d2; background: #fffcf6;
+  box-shadow: 0 0 0 3px #f5eafa inset;
+  color: #523e6b;
+  transform: translateY(40%) scale(.83);
+  clip-path: inset(0 0 91%);
+  opacity: 0;
+  transition: transform .68s ease-out,clip-path .68s ease-out,opacity .25s;
+}
+.dateCard p { font-size: clamp(.95rem,3vw,1.17rem); }
+.dateCard time { display: block; line-height: 1.08; font-size: clamp(1.12rem,4vw,1.78rem); text-wrap: balance; }
+.dateCard b { display: block; font-size: 2em; font-weight: 500; line-height: .87; }
+.dateControl {
+  position: absolute; z-index: 5; inset: 49% 5% 10%;
+  display: grid; align-content: end; justify-items: center;
+  border: 0; background: transparent;
+  color: #493c63;
+}
+.dateControl span {
+  position: absolute; top: 19%; left: 50%; translate: -50%;
+  display: grid; grid-auto-flow: column; gap: .11em; align-items: center; justify-content: center;
+  border: 2px solid #b5a1c4; border-radius: 50%;
+  width: clamp(2.8rem, 13vw, 4.1rem); aspect-ratio: 1;
+  background: radial-gradient(circle at 30% 22%,#fffbef,#e6d7ef); color: #563e70;
+  font: 400 clamp(.9rem,4vw,1.45rem)/1 var(--script);
+  transition: transform .42s ease-out;
+}
+.dateControl em { font-size: .62em; }
+.dateControl::after {
+  content: "Lift the pearl seal";
+  display: block;
+  color: #645477;
+  font: 650 .66rem/1.35 var(--control);
+  transform: translateY(1.55rem);
+}
+.dateScene[data-envelope-open="true"] .dateControl::after { content: "Close the envelope"; }
+.dateScene[data-envelope-open="true"] .dateFlap { transform: rotateX(162deg); opacity: .38; z-index: 0; }
+.dateScene[data-envelope-open="true"] .dateCard { transform: translateY(-6%) scale(1); opacity: 1; clip-path: inset(-4% -3%); transition-delay: .17s; }
+.dateScene[data-envelope-open="true"] .dateControl span { transform: translate(128%, 46%) rotate(22deg) scale(.73); }
+.dateDetails { min-height: 6.8rem; margin: .6rem auto 0; }
+.dateDetails[inert] { visibility: hidden; }
+.countdown { width: min(100%,24rem); display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 0 auto; text-align: center; }
+.countdown div { display: flex; flex-direction: column-reverse; gap: .15rem; }
+.countdown div + div { border-left: 1px solid #a89ab8; }
+.countdown dt { font: 600 .61rem/1.2 var(--control); }
+.countdown dd { margin: 0; font-size: clamp(1.74rem,7vw,2.45rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.link { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; color: inherit; margin-top: .4rem; font-size: 1.02rem; text-decoration: underline; }
+
+.letterScene { text-align: center; overflow: clip; background: radial-gradient(ellipse at 50% 22%,#fbf4f4,#e7deec 75%); }
+.letter { width: min(100%, 31rem); margin-inline: auto; position: relative; z-index: 2; }
+.letter summary { display: grid; justify-items: center; list-style: none; cursor: pointer; min-height: 44px; }
+.letter summary::-webkit-details-marker { display: none; }
+.letterCover { position: relative; display: block; width: 100%; aspect-ratio: 2.02; perspective: 650px; margin-bottom: .65rem; isolation: isolate; border: 1px solid #b8a6c9; background: linear-gradient(125deg,#d5c8e6,#faf2f6 67%,#c8b8de); box-shadow: 0 13px 24px -15px #55416d; }
+.letterCover::after { position: absolute; inset: 4.8%; content: ""; border: 1px solid #ac98be7d; pointer-events: none; }
+.letterFold { position: absolute; inset: 0 0 24%; clip-path: polygon(0 0,100% 0,50% 93%); background: linear-gradient(155deg,#f8edf7,#c8b5da 86%); transform-origin: top center; transition: transform .44s .12s ease-out; }
+.letterRibbon { position: absolute; inset: 43% 0 auto; height: 15%; background: linear-gradient(180deg,#a992c1 4%,#e8d8f2 31%,#b9a3ce 72%,#9178ab 98%); transform: rotate(-5deg); transition: transform .53s ease-out,opacity .31s ease-out; }
+.letterSeal { position: absolute; left: 50%; top: 47%; transform: translate(-50%,-50%); display: grid; place-items: center; width: clamp(2.2rem,12vw,3.2rem); aspect-ratio: 1; border-radius: 50%; background: #f7e8f1; border: 1px solid #af91bb; color: #634a7e; font: 400 clamp(1rem,4.1vw,1.3rem)/1 var(--script); transition: transform .43s ease-out,opacity .3s; }
+.letter[open] .letterFold { transform: rotateX(107deg) scaleY(.74); }
+.letter[open] .letterRibbon { transform: translateX(26%) rotate(12deg); opacity: 0; }
+.letter[open] .letterSeal { transform: translate(48%,24%) rotate(17deg) scale(.67); opacity: 0; }
+.letterOpened, .letter[open] .letterClosed { display: none; }
+.letter[open] .letterOpened { display: inline; }
+.letterClosed, .letterOpened { font: 640 .75rem/1.3 var(--control); min-height: 36px; }
+.letterPaper { padding: clamp(1.3rem,5vw,2.15rem); text-align: left; color: #483852; background: #fffcf6; border: 1px solid #ccb9d2; box-shadow: 0 12px 24px -16px #64517d; transform-origin: top center; animation: paperFold .64s cubic-bezier(.27,.18,.22,1) both; }
+@keyframes paperFold { from { transform: translateY(-25%) rotateX(-34deg) scaleY(.5); clip-path: inset(0 0 100%); opacity: .4; } to { transform: none; clip-path: inset(0); opacity: 1; } }
+.letterPaper > p + p { margin-top: .62rem; }
+.familyNames { display: grid; gap: .7rem; border-block: 1px solid #dfd0e5; padding-block: .82rem; margin-block: 1rem !important; }
+.familyNames dt { color: #614778; font: 400 clamp(1.8rem,6vw,2.35rem)/1.1 var(--script); }
+.familyNames dd { line-height: 1.25; font-size: 1.07rem; }
+.letterPaper .signoff { font: 400 clamp(1.7rem,6vw,2.45rem)/1.15 var(--script); color: #624478; }
+
+.veils { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.veils i { position: absolute; display: block; inset: -12% auto 0 0; width: 32%; background: linear-gradient(80deg,#9a88b6 5%,#ede2f3 26%,#a799bf 41%,#ece2f2a6 61%,transparent 89%); opacity: .78; mask-image: linear-gradient(85deg,#000 31%,transparent); }
+.veils i + i { inset: -12% 0 0 auto; background: linear-gradient(280deg,#9a88b6 5%,#ede2f3 26%,#a799bf 41%,#ece2f2a6 61%,transparent 89%); mask-image: linear-gradient(275deg,#000 31%,transparent); }
+.ceremony, .reception, .finale {
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  min-height: clamp(35rem,80svh,54rem);
+  overflow: clip;
+  text-align: center;
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+.ceremony { background: #e9e2e9; }
+.reception { background: #d6ccdf; }
+.ceremonyArt, .receptionArt {
+  position: absolute; z-index: -3; inset: -5% 0; width: min(100%,58rem); margin-inline: auto;
+  background-position: center 45%; background-size: cover; background-repeat: no-repeat; pointer-events: none;
+}
+.ceremonyArt { background-image: url("/invitations/christian-heaven-forever/chapel-ceremony.webp"),url("/invitations/christian-heaven-forever/hero.webp"); }
+.receptionArt { background-image: url("/invitations/christian-heaven-forever/garden-reception.webp"),url("/invitations/christian-heaven-forever/garden-finale.webp"); }
+.ceremony::after,.reception::after,.finale::after { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+.ceremony::after { background: linear-gradient(180deg,#e6dce86c,transparent 33%,#f8eff5d9 56%,#f4eaf2 88%); }
+.reception::after { background: linear-gradient(180deg,#dbcfe783,transparent 35%,#e9deecd1 53%,#e3d7e9 88%); }
+.eventText { position: relative; width: min(100%,38rem); }
+.eventText > svg { display: inline-block; margin-block: 0 .66rem; color: #665480; }
+.eventText h3 { font-size: clamp(1.82rem,5.6vw,2.75rem); font-weight: 500; line-height: 1; margin-block: .68rem .25rem; }
+.eventText h2 { font-size: clamp(2.8rem,8vw,5.15rem); }
+.eventText h2 + p { margin-top: .54rem; font-weight: 650; }
+.eventNote { margin: .6rem auto 0 !important; max-width: 32ch; color: #514760; }
+.replyScene { min-height: 26rem; background: radial-gradient(ellipse at center,#fef6f3,#e9e1ef 86%); text-align: center; }
+.replyInner { position: relative; max-width: 31rem; margin-inline: auto; padding-inline: .72rem; }
+.replyInner > p { margin-top: .7rem; }
+.replyInner fieldset { margin: .6rem 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1rem; border: 0; padding: 0; }
+.replyInner label { display: inline-flex; align-items: center; gap: .42rem; min-height: 44px; font-size: 1.04rem; }
+.replyInner input { width: 1.02rem; height: 1.02rem; accent-color: #8a6e9f; }
+.action { background: #e6d9ee; padding: .42rem .92rem; font: 650 .74rem/1.18 var(--control); }
+.replyStatus { min-height: 1.75rem; margin-top: .36rem !important; color: #57406c; }
+.screenReader { position: absolute;width: 1px;height: 1px;overflow: hidden;clip-path: inset(50%);white-space: nowrap; }
+.finale { align-items: center; min-height: 84svh; color: #fcf0fb; background: #302944; }
+.finale .filmBackdrop { width: min(100%,59rem); margin-inline: auto; }
+.finale::after { background: radial-gradient(ellipse at center,#2d203fe0,#3025447a 60%,#2c243760); }
+.finaleText { position: relative; width: min(100%,38rem); z-index: 2; }
+.finaleText > svg { display: inline-block; margin-bottom: .68rem; color: #e5cdec; }
+.finaleText h2 { font: 400 clamp(3.45rem,10vw,6.25rem)/1.13 var(--script); color: #ffeff8; }
+.finaleText p { max-width: 36ch; margin: .8rem auto 0; }
+.finaleText .finaleNames { font: 400 clamp(2rem,7vw,3rem)/1.16 var(--script); color: #f1d4ee; }
+.finaleText .demo { color: #e6d2ea; font: 500 .68rem/1.45 var(--control); }
+.noScript { position: absolute; z-index: 10; inset: 0; display: grid; align-content: center; padding: 2rem; text-align: center; background: var(--paper); }
+@media (max-width: 44rem) {
+  .albumBook { grid-template-columns: 1fr; }
+  .albumPhoto { aspect-ratio: 1.08; }
+  .albumCopy { min-height: 10.35rem; background: linear-gradient(180deg,#ddd0e6,#fffaf8 12%,#faf1f8 95%,#e5d7eb); }
+}
+@media (min-width: 48rem) {
+  .verseArt,.ceremonyArt,.receptionArt,.finale .filmBackdrop { mask-image: linear-gradient(90deg,transparent,#000 11% 89%,transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root[data-heaven-phase="open"] :is(.heroNames h1,.hero .butterfly),.albumTurn,.albumCopy h3,.letterPaper { animation: none; }
+  .albumTurn,.veils { display: none; }
+  .dateFlap,.dateCard,.dateControl span,.dateBlooms svg,.letterFold,.letterRibbon,.letterSeal,.filmBackdrop video,.gateStage video { transition: none; }
+}
