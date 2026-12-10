@@ -349,7 +349,7 @@ export function BirthdayExperience() {
 
   return (
     <div ref={root} className={styles.invite} data-birthday-magic data-open={open}>
-      <audio ref={track} src={`${media}/soundtrack.mp3`} loop preload="none" aria-hidden="true" />
+      <audio ref={track} src={`${media}/happy-birthday.mp3`} loop preload="auto" aria-hidden="true" />
       <audio ref={cuePlayer} preload="none" aria-hidden="true" />
       {!open && (
         <section className={styles.gate} aria-label="Birthday invitation opening" data-phase={phase}>
